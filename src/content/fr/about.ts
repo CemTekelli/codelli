@@ -5,7 +5,7 @@ const about = {
       'Vous parlez à celui qui construit. Cem Tekelli conçoit et installe des IA pour les entreprises belges, depuis Bruxelles.',
   },
   title: 'Vous parlez à celui qui construit',
-  text: 'Cem Tekelli a fondé Codelli à Bruxelles. Il conçoit et installe tout lui-même, sans sous-traitant.',
+  text: 'Cem Tekelli a fondé Codelli à Bruxelles. Il conçoit et installe tout, sans sous-traitant.',
   job: 'Fondateur de Codelli',
   rows: [
     { name: 'Avant Codelli', text: 'Cinq ans chez IBM, DXC Technology et RTBF.' },

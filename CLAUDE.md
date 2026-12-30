@@ -41,7 +41,7 @@ src/
   articles/{fr,nl,en} articles en Markdown
   pages/             un fichier par type de page : il donne ses 3 adresses
   views/             une vue par page, commune aux 3 langues
-  components/        sections (HeroFilm, Problems, Cost, Path, Trio, Letter)
+  components/        sections (HeroFilm, Problems, Cost, Path, Who, Trio, Letter)
   scripts/           tout le JavaScript du navigateur
   layouts/Base.astro la seule mise en page (head, en-tête, pied, cookies)
   cost.ts            hypothèses du calcul de l'accueil
@@ -55,9 +55,11 @@ src/
 
 **Prix.** Uniquement dans `config.ts`. Attention, l'article `integrer-chatbot-ia-pme-belgique` les cite en toutes lettres.
 
-**Problèmes.** `Problems.astro` sert à l'accueil et à la page avocats. Une ligne : le problème dit par le client, ce qui arrive, deux contrôles, un brouillon, une question, oui ou non. Ce sont des `<details>`, la liste marche sans JavaScript.
+**Problèmes.** `Problems.astro` sert à l'accueil et à la page avocats. Une ligne : le problème dit par le client, ce qui arrive, deux contrôles, un brouillon, une question, oui ou non. Ce sont des boutons radio, le choix marche sans JavaScript (`:has()`).
 
-**Calcul.** `cost.ts` : 46 semaines, et 48 € de l'heure par défaut (coût horaire moyen en Belgique, Eurostat, 2024, à mettre à jour avec la note des trois `home.ts`). Le calcul montre ce que le problème coûte, jamais ce que l'IA rapporterait. Sous 8 000 € par an, il dit que l'IA ne se justifie pas : à garder.
+**Le fil de l'accueil.** Les titres se répondent, à garder dans cet ordre : quel problème vous coûte le plus cher ? combien vous coûte-t-il ? comment on le règle, qui s'en occupe ? on parle de votre problème ? Le problème choisi en haut est repris par le calcul.
+
+**Calcul.** `cost.ts` : deux curseurs par problème, dans l'ordre de `stage.items`, les libellés sont dans `home.cost.items`. 48 € de l'heure est le coût horaire moyen en Belgique (Eurostat, 2024, à mettre à jour avec la note des trois `home.ts`), les autres valeurs de départ sont des exemples et la page le dit. Le calcul montre ce que le problème coûte, jamais ce que l'IA rapporterait. Sous 8 000 € par an, il dit que l'IA ne se justifie pas : à garder.
 
 **Dates des démonstrations.** `{{53|long}}` veut dire 53 jours après le lundi de la semaine en cours. Écrit à la construction, remis à jour à la visite. Aucune date de démonstration en dur.
 

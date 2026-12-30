@@ -92,7 +92,7 @@ ${list(about.rows.map((x) => `${x.name} : ${x.text}`))}
 
 ${plain(booking.text)} ${plain(booking.calendar.duration)}
 
-${plain(home.proof.quote)} ${home.proof.name}, ${home.proof.role}
+${plain(home.proof.quote)} ${home.proof.name}, ${home.proof.role}. ${plain(home.proof.context)}
 `;
   });
   return `${parts.join('\n---\n\n')}

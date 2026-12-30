@@ -30,7 +30,7 @@
   --ease: cubic-bezier(0.65, 0, 0.1, 1);
   --side: clamp(20px, 4.4vw, 64px);
   --gap: 16px;
-  --pad: clamp(80px, 9.4vw, 148px);
+  --pad: clamp(72px, 8vw, 124px);
   --h2: clamp(36px, 5.2vw, 80px);
   --thirds: repeat(3, minmax(0, 1fr));
 }
@@ -73,18 +73,12 @@ mark { background: var(--pale); color: inherit; font-weight: 600; padding: 2px 0
 .white { background: #fff; }
 .ink { background: var(--ink); color: #fff; }
 .blue { background: var(--cobalt); color: #fff; }
-.head { display: grid; grid-template-columns: var(--thirds); gap: 22px var(--gap); align-items: last baseline; margin-bottom: clamp(36px, 4.4vw, 64px); }
-.head h2 { grid-column: span 2; }
-.head p { max-width: 26em; }
+.head { margin-bottom: clamp(34px, 3.8vw, 60px); }
+.head p { margin-top: 18px; max-width: 26em; font-size: clamp(18px, 1.4vw, 21px); line-height: 1.4; }
 .note { font-size: 14px; color: var(--grey); }
 .on-dark .note { color: #b3b7bd; }
 .on-dark .on-light .note { color: var(--grey); }
 .after { margin-top: 20px; }
-@media (max-width: 860px) {
-  .head { grid-template-columns: minmax(0, 1fr); }
-  .head h2 { grid-column: auto; }
-}
-
 /* Les sections ont leur propre marge en haut : un lien vers l'une d'elles s'arrête à son bord. */
 .band[id] { scroll-margin-top: -104px; }
 
@@ -127,17 +121,19 @@ input[type='range']::-moz-range-thumb { width: 15px; height: 38px; background: v
 .opens::after { content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: 0; background: var(--bar, var(--ink)); }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .opens > :first-child { animation: opens linear both; animation-timeline: view(); animation-range: entry 0% entry-crossing 78%; }
-    .opens::after { animation: opens-bar linear both; animation-timeline: view(); animation-range: entry 0% entry-crossing 78%; }
+    .opens > :first-child { animation: opens linear both; animation-timeline: view(); animation-range: cover 0% cover 60svh; }
+    .opens::after { animation: opens-bar linear both; animation-timeline: view(); animation-range: cover 0% cover 60svh; }
+    /* Le pied de page finit de s'ouvrir quand on arrive en bas, même s'il est court. */
+    .opens.last > :first-child, .opens.last::after { animation-range: entry 0% entry 90%; }
   }
 }
+/* L'ouverture reste dans la marge : aucun texte n'est jamais coupé. */
 @keyframes opens {
-  from { clip-path: inset(0 7.5vw 0 4.4vw round min(50vh, 30vw) 0 0 0); }
+  from { clip-path: inset(0 3.4vw 0 2vw round clamp(80px, 13vw, 190px) 0 0 0); }
   to { clip-path: inset(0 0 0 0 round 0 0 0 0); }
 }
 @keyframes opens-bar {
-  from { width: 2.6vw; right: 4vw; }
-  70% { width: 1.6vw; right: 0.8vw; }
+  from { width: 1.7vw; right: 0.9vw; }
   to { width: 0; right: 0; }
 }
 

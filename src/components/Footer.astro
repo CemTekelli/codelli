@@ -16,7 +16,7 @@ const { lang, quiet = false, under = '#fff' } = Astro.props;
 const { site } = content(lang);
 const year = new Date().getFullYear();
 ---
-<div class="opens no-print" style={`--under:${under};--bar:var(--cobalt)`}>
+<div class="opens last no-print" style={`--under:${under};--bar:var(--cobalt)`}>
   <footer class="on-dark" aria-label={site.footer.label}>
     {!quiet && (
       <div class="call">
@@ -53,7 +53,7 @@ const year = new Date().getFullYear();
 <style>
   footer { padding: clamp(72px, 9vw, 150px) var(--side) 20px; background: var(--cobalt); color: #fff; }
   .call { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px var(--gap); align-items: end; margin-bottom: clamp(80px, 11vw, 190px); }
-  h2 { font-size: clamp(52px, 9.4vw, 160px); line-height: 0.92; }
+  h2 { font-size: clamp(46px, 8vw, 136px); line-height: 0.94; }
   .call p { margin-bottom: 20px; font-size: clamp(20px, 1.8vw, 27px); }
   .plan { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 32px var(--gap); padding-bottom: 32px; }
   .mark :global(svg) { width: 148px; height: auto; }

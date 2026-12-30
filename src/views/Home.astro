@@ -9,17 +9,18 @@ import HeroFilm from '../components/HeroFilm.astro';
 import Problems from '../components/Problems.astro';
 import Cost from '../components/Cost.astro';
 import Path from '../components/Path.astro';
+import Who from '../components/Who.astro';
 
 const { lang } = Astro.props as { lang: Lang };
 const { site, home } = content(lang);
-const { hero, proof } = home;
+const { hero } = home;
 ---
 <Base lang={lang} paths={PAGES.home} page="home" {...home.meta} data={[organization(lang), website(lang), person(lang), ...offers(lang)]}>
   <section class="hero">
     <div class="words">
       <h1 set:html={atComma(hero.title)} />
       <p>{hero.text}</p>
-      <a class="btn big" href={url('booking', lang)}><span>{site.book}</span></a>
+      <div class="actions"><a class="btn big" href={url('booking', lang)}><span>{site.book}</span></a><a class="link" href="#problemes">{hero.see}</a></div>
     </div>
     <HeroFilm lang={lang} />
   </section>
@@ -28,12 +29,7 @@ const { hero, proof } = home;
   <Cost lang={lang} />
   <Path lang={lang} />
 
-  <section class="band white">
-    <figure>
-      <blockquote>{proof.quote}</blockquote>
-      <figcaption><strong>{proof.name}</strong><br />{proof.role}</figcaption>
-    </figure>
-  </section>
+  <Who lang={lang} />
 </Base>
 
 <style>
@@ -44,10 +40,8 @@ const { hero, proof } = home;
   @media (max-width: 900px) {
     .hero { min-height: 0; padding: 116px var(--side) 0; }
     .words { width: auto; }
+    .link { display: none; } /* les exemples sont juste en dessous */
     h1 { font-size: min(14.2vw, 84px); }
     h1:lang(nl) { font-size: min(12.6vw, 84px); }
   }
-  figure { max-width: 1120px; }
-  blockquote { font-size: clamp(28px, 4vw, 60px); font-weight: 600; font-stretch: 106%; line-height: 1.06; letter-spacing: -0.038em; text-wrap: balance; }
-  figcaption { margin-top: 26px; }
 </style>

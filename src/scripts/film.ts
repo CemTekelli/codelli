@@ -7,7 +7,7 @@ const number = film.querySelector<HTMLElement>('[data-count]')!;
 const replay = film.querySelector<HTMLButtonElement>('button')!;
 const [from, to] = number.dataset.count!.split('-').map(Number) as [number, number];
 
-const tags = [...film.querySelectorAll<HTMLElement>('.tags li')];
+const tags = [...film.querySelectorAll<HTMLElement>('.tags:not(.done) li')];
 /** Place de chaque étiquette à l'image `f` (24 par seconde), entre deux repères. */
 const stick = (f: number) =>
   tags.forEach((tag, i) => {

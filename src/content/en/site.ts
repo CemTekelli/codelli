@@ -13,7 +13,7 @@ const site: Site = {
     languages: 'Language',
   },
   book: 'Book a call',
-  closing: { title: 'Shall we talk?', text: '30 minutes, free.', city: 'Brussels' },
+  closing: { title: 'Shall we talk about your problem?', text: '30 minutes, free.', city: 'Brussels' },
   footer: {
     label: 'Footer',
     about: 'About',

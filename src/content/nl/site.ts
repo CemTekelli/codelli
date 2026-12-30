@@ -13,7 +13,7 @@ const site: Site = {
     languages: 'Taal',
   },
   book: 'Plan een gesprek',
-  closing: { title: 'Praten we erover?', text: '30 minuten, gratis.', city: 'Brussel' },
+  closing: { title: 'Praten we over uw probleem?', text: '30 minuten, gratis.', city: 'Brussel' },
   footer: {
     label: 'Voettekst',
     about: 'Over ons',

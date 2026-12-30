@@ -1,7 +1,8 @@
 ---
 /**
- * Une liste de problèmes. Ouvrir une ligne montre ce qui arrive, ce que l'IA prépare, et la décision.
- * Ce sont des <details> : la liste marche sans JavaScript. Sur grand écran l'exemple se place à droite, sur téléphone dessous.
+ * Une question et ses réponses : le visiteur choisit son problème, l'exemple montre ce qui arrive,
+ * ce que l'IA prépare, et la décision. Le choix est fait de boutons radio : il marche sans JavaScript,
+ * et le calcul de l'accueil (Cost.astro) suit la même réponse.
  */
 import type { Lang } from '../i18n/routes.ts';
 import type { Stage } from '../content/types.ts';
@@ -15,57 +16,67 @@ const { lang, stage: s } = Astro.props;
 const html = (t: string) => withDates(t, lang);
 ---
 <section class="band white" id="problemes">
-  <h2>{s.title}</h2>
-  <div class="list demo" id="problems">
-    {s.items.map((x, i) => (
-      <details name="probleme" open={i === 0}>
-        <summary><h3>{x.tab}</h3></summary>
-        <div class="scene">
-          <div class="col arrives">
-            <h4>{s.steps.arrives}{x.trade && <span>{' '}{x.trade}</span>}</h4>
-            <div class="sheet">
-              <p class="from"><b>{x.from}</b><span>{x.meta}</span></p>
-              {x.text && <p class="msg" set:html={html(x.text)} />}
-              {x.rows && <dl>{x.rows.map((r) => <div class:list={{ mark: r.mark }}><dt>{r.label}</dt><dd>{r.value}</dd></div>)}</dl>}
-            </div>
-          </div>
-          <div class="col prepares">
-            <h4>{s.steps.prepares}</h4>
-            <div class="work">
-              <ul>{x.checks.map((c) => <li class:list={{ bad: c.bad }}>{c.text}</li>)}</ul>
-              <p class="draft" set:html={html(x.draft)} />
-            </div>
-          </div>
-          <div class="col decides">
-            <h4>{s.steps.decides}</h4>
-            <div class="call on-dark" data-ask={x.ask}>
-              <p aria-live="polite">{x.ask}</p>
-              <div class="choice"><button type="button" data-say={x.doneYes}>{x.yes}</button><button type="button" data-say={x.doneNo}>{x.no}</button></div>
-              <button class="again" type="button" hidden>{s.again}</button>
-            </div>
+  <div class="ask">
+    <h2 id="question">{s.title}</h2>
+    <div class="pick" role="radiogroup" aria-labelledby="question">
+      {s.items.map((x, i) => <p><input type="radio" name="probleme" id={`p${i}`} value={i} checked={i === 0} autocomplete="off" /><label for={`p${i}`}>{x.tab}</label></p>)}
+    </div>
+  </div>
+  <div class="scenes demo" id="scenes">
+    {s.items.map((x) => (
+      <div class="scene">
+        <div class="col arrives">
+          <h3>{s.steps.arrives}{x.trade && <span>{' '}{x.trade}</span>}</h3>
+          <div class="sheet">
+            <p class="from"><b>{x.from}</b><span>{x.meta}</span></p>
+            {x.text && <p class="msg" set:html={html(x.text)} />}
+            {x.rows && <dl>{x.rows.map((r) => <div class:list={{ mark: r.mark }}><dt>{r.label}</dt><dd>{r.value}</dd></div>)}</dl>}
           </div>
         </div>
-      </details>
+        <div class="col prepares">
+          <h3>{s.steps.prepares}</h3>
+          <div class="work">
+            <ul>{x.checks.map((c) => <li class:list={{ bad: c.bad }}>{c.text}</li>)}</ul>
+            <p class="draft" set:html={html(x.draft)} />
+          </div>
+        </div>
+        <div class="col decides">
+          <h3>{s.steps.decides}</h3>
+          <div class="call on-dark" data-ask={x.ask}>
+            <p aria-live="polite">{x.ask}</p>
+            <div class="choice"><button type="button" data-say={x.doneYes}>{x.yes}</button><button type="button" data-say={x.doneNo}>{x.no}</button></div>
+            <button class="again" type="button" hidden>{s.again}</button>
+          </div>
+        </div>
+      </div>
     ))}
+    <p class="note after">{s.note}</p>
   </div>
-  <p class="note after">{s.note}</p>
 </section>
 
 <style>
-  h2 { max-width: 13em; margin-bottom: clamp(32px, 4.4vw, 68px); }
-  summary { position: relative; display: block; cursor: pointer; list-style: none; padding: clamp(16px, 1.5vw, 22px) 0; border-top: 1.5px solid var(--line); }
-  summary::-webkit-details-marker { display: none; }
-  details:last-child:not([open]) summary, details:last-child[open] { border-bottom: 1.5px solid var(--line); }
-  h3 { font-size: clamp(22px, 2.2vw, 32px); font-weight: 600; letter-spacing: -0.032em; line-height: 1.12; color: var(--grey); transition: color 0.2s, padding 0.4s var(--ease); }
-  summary:hover h3, [open] h3 { color: var(--ink); }
-  /* La barre du logo marque la ligne ouverte. */
-  summary::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: var(--cobalt); transform: scaleY(0); transform-origin: 50% 0; transition: transform 0.4s var(--ease); }
-  [open] summary::before { transform: none; }
-  [open] h3 { padding-left: 26px; }
+  section { display: grid; grid-template-columns: 36% minmax(0, 1fr); gap: 36px clamp(32px, 4.4vw, 72px); }
+  h2 { margin-bottom: clamp(26px, 2.6vw, 42px); font-size: clamp(36px, 3.9vw, 60px); }
 
-  h4 { min-height: 1.4em; font-size: 18px; }
-  h4 span { font-weight: 400; color: var(--grey); }
-  .col { display: grid; grid-template-rows: auto 1fr; gap: 12px; }
+  .pick { border-bottom: 1.5px solid var(--line); }
+  .pick p { position: relative; border-top: 1.5px solid var(--line); }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  label { display: block; padding: clamp(13px, 1.15vw, 18px) 0; font-size: clamp(21px, 1.95vw, 29px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.14; color: var(--grey); transition: color 0.2s, padding 0.4s var(--ease); }
+  input:hover + label, input:checked + label { color: var(--ink); }
+  input:checked + label { padding-left: 26px; }
+  input:focus-visible + label { outline: 3px solid var(--cobalt); outline-offset: -3px; }
+  /* La barre du logo marque la réponse choisie. */
+  .pick p::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: var(--cobalt); transform: scaleY(0); transform-origin: 50% 0; transition: transform 0.4s var(--ease); }
+  .pick p:has(:checked)::before { transform: none; }
+
+  .scenes { display: flex; flex-direction: column; min-height: 560px; }
+  .scene { display: none; flex: 1; grid-template: minmax(0, 1fr) auto / repeat(2, minmax(0, 1fr)); gap: 18px var(--gap); }
+  section:has(#p0:checked) .scene:nth-child(1), section:has(#p1:checked) .scene:nth-child(2), section:has(#p2:checked) .scene:nth-child(3),
+  section:has(#p3:checked) .scene:nth-child(4), section:has(#p4:checked) .scene:nth-child(5) { display: grid; }
+
+  h3 { min-height: 1.4em; font-size: 18px; font-weight: 600; font-stretch: 100%; letter-spacing: -0.01em; }
+  h3 span { font-weight: 400; color: var(--grey); }
+  .col { display: grid; grid-template-rows: auto 1fr; gap: 10px; }
   .col > div { display: flex; flex-direction: column; padding: clamp(22px, 2vw, 30px); }
   .sheet { background: var(--ground); }
   .from { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; padding-bottom: 14px; border-bottom: 1px solid #cfd1d3; }
@@ -78,10 +89,11 @@ const html = (t: string) => withDates(t, lang);
   dl dd { font-weight: 600; }
   dl .mark { background: linear-gradient(var(--sky), var(--sky)) 0 0 / 100% 100% no-repeat; margin-inline: -10px; padding-inline: 10px; border: 0; }
   .work { justify-content: space-between; gap: 22px; box-shadow: inset 0 0 0 1.5px var(--line); }
-  .work li { position: relative; padding: 7px 0 7px 30px; line-height: 1.35; }
-  .work li::before { content: ''; position: absolute; left: 1px; top: 0.86em; width: 15px; height: 8px; border: solid var(--ink); border-width: 0 0 3px 3px; transform: rotate(-45deg); }
+  .work li { position: relative; padding: 7px 0 7px 32px; line-height: 1.35; }
+  .work li::before { content: ''; position: absolute; left: 2px; top: 0.86em; width: 15px; height: 8px; border: solid var(--ink); border-width: 0 0 3px 3px; transform: rotate(-45deg); }
+  /* Ce qui demande de l'attention : un point d'exclamation, pas une croix, l'IA ne s'est pas trompée. */
   .work li.bad { font-weight: 600; color: var(--alert); }
-  .work li.bad::before { left: 3px; top: 0.82em; width: 14px; height: 14px; border: 0; transform: none; background: linear-gradient(45deg, transparent 42%, currentColor 42% 58%, transparent 58%), linear-gradient(-45deg, transparent 42%, currentColor 42% 58%, transparent 58%); }
+  .work li.bad::before { content: '!'; left: 0; top: 0.5em; width: 20px; height: 20px; border: 0; transform: none; background: var(--alert); color: #fff; font-size: 15px; font-weight: 650; line-height: 20px; text-align: center; }
   .draft { padding: 16px 18px; background: var(--ground); border-left: 6px solid var(--ink); font-size: clamp(18px, 1.35vw, 20px); line-height: 1.4; letter-spacing: -0.012em; }
   .call { gap: 22px; background: var(--cobalt); color: #fff; transition: background 0.5s; }
   .call p { font-size: clamp(27px, 2.5vw, 37px); font-weight: 640; font-stretch: 108%; line-height: 1.06; letter-spacing: -0.034em; text-wrap: balance; }
@@ -91,36 +103,25 @@ const html = (t: string) => withDates(t, lang);
   .choice button:hover { background: var(--sky); color: var(--ink); box-shadow: none; }
   .again { min-height: 60px; font-weight: 600; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
   .call.done { background: var(--ink); }
+  .after { margin-top: 16px; }
 
   @media (min-width: 1001px) {
-    .list { --left: 36%; position: relative; display: flow-root; min-height: 580px; }
-    details { --i: 0; }
-    summary { width: var(--left); }
-    details:last-child:not([open]) summary, details:last-child[open] summary { border-bottom: 1.5px solid var(--line); }
-    details:last-child[open] { border: 0; }
-    /* L'exemple sort de la liste et occupe la droite. Les deux cartes et la barre du bas dessinent un seul objet. */
-    .scene { position: absolute; right: 0; top: 0; bottom: 0; width: calc(100% - var(--left) - clamp(32px, 4vw, 64px)); display: grid; grid-template: minmax(0, 1fr) auto / repeat(2, minmax(0, 1fr)); gap: 18px var(--gap); }
     .arrives > div { border-radius: 84px 0 0 0; padding: 34px 28px 28px 44px; }
     .decides { grid-column: 1 / -1; }
-    .call { flex-direction: row !important; align-items: center; justify-content: space-between; min-height: 128px; padding-block: 24px !important; }
+    .decides .call { flex-direction: row; align-items: center; justify-content: space-between; min-height: 124px; padding-block: 22px; }
     .choice { flex: none; width: 264px; }
     .again { display: flex; align-items: center; }
   }
   @media (max-width: 1000px) {
-    .scene { display: grid; gap: 22px; padding: 8px 0 36px; }
+    section { grid-template-columns: minmax(0, 1fr); }
+    .scenes { min-height: 0; scroll-margin-top: 92px; }
+    .scene { grid-template: none / minmax(0, 1fr); gap: 20px; }
     .col { gap: 8px; }
-    @media (prefers-reduced-motion: no-preference) {
-      @supports (interpolate-size: allow-keywords) {
-        details { interpolate-size: allow-keywords; }
-        details::details-content { block-size: 0; overflow: clip; transition: block-size 0.45s var(--ease), content-visibility 0.45s allow-discrete; }
-        details[open]::details-content { block-size: auto; }
-      }
-    }
   }
 
-  /* Chaque exemple se joue dans l'ordre : ça arrive, l'IA prépare, à vous. */
+  /* L'exemple se joue dans l'ordre : ça arrive, l'IA prépare, à vous. */
   @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-    .list:not(.seen) .col > div { opacity: 0; }
+    .scenes:not(.seen) .col > div { opacity: 0; }
     .play .col > div { animation: in 0.5s var(--ease) both; }
     .play .prepares > div { animation-delay: 0.8s; }
     .play .decides > div { animation-delay: 1.95s; }

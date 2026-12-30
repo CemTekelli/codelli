@@ -12,7 +12,7 @@ const site = {
     languages: 'Langue',
   },
   book: 'Réserver un appel',
-  closing: { title: 'On en parle ?', text: '30 minutes, gratuit.', city: 'Bruxelles' },
+  closing: { title: 'On parle de votre problème ?', text: '30 minutes, gratuit.', city: 'Bruxelles' },
   footer: {
     label: 'Pied de page',
     about: 'À propos',
