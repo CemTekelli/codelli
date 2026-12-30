@@ -39,6 +39,12 @@ document.addEventListener('click', (e) => {
   // Vers une autre page, le menu reste ouvert jusqu'à son arrivée : l'ancienne page ne réapparaît pas entre les deux.
   if (menu.open && (t === menu || here)) menu.close();
 });
+// Pareil quand on choisit un problème : la page se recale sur la réponse, l'en-tête ne vient pas dessus.
+document.addEventListener('change', (e) => {
+  if (!narrow.matches || !(e.target as HTMLElement).matches('[name=probleme]')) return;
+  going = true;
+  arrive(700);
+});
 addEventListener('pageshow', (e) => e.persisted && menu.close());
 // Le navigateur rend le focus au bouton « Menu » : utile au clavier, un cadre de trop au doigt.
 let touch = false;

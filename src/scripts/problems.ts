@@ -18,21 +18,20 @@ const play = (scene: HTMLElement) => {
   scene.classList.add('play');
 };
 
-let touched = false;
-section.addEventListener('pointerdown', () => (touched = true));
-section.addEventListener('keydown', () => (touched = false));
+/** Où se trouvait la réponse sous le doigt : en se fermant, l'exemple d'avant ne doit pas la déplacer. */
+let place: number | undefined;
+section.addEventListener('pointerdown', (e) => (place = (e.target as HTMLElement).closest('.pick p')?.getBoundingClientRect().top));
+section.addEventListener('keydown', () => (place = undefined));
 radios.forEach((r, i) =>
   r.addEventListener('change', () => {
     const scene = scenes[i]!;
     reset(scene);
-    box.classList.add('seen');
     play(scene);
-  }),
-);
-// Sur téléphone, l'exemple est sous la liste : on y amène celui qui vient de choisir du doigt, même si c'était déjà coché.
-radios.forEach((r) =>
-  r.addEventListener('click', () => {
-    if (narrow.matches && touched && box.getBoundingClientRect().top > innerHeight * 0.35) box.scrollIntoView();
+    if (!narrow.matches || place === undefined) return;
+    const line = r.closest('p')!;
+    scrollBy({ top: line.getBoundingClientRect().top - place, behavior: 'instant' });
+    line.scrollIntoView();
+    place = undefined;
   }),
 );
 
@@ -52,12 +51,11 @@ box.addEventListener('click', (e) => {
   again.hidden = false;
   again.focus({ preventScroll: true });
 });
+// Les photos des autres problèmes se chargent avant qu'on les demande : au choix, elles sont déjà là.
 new IntersectionObserver((entries, io) => {
   if (!entries.some((x) => x.isIntersecting)) return;
   io.disconnect();
-  if (box.classList.contains('seen')) return;
-  box.classList.add('seen');
-  play(scenes[radios.findIndex((r) => r.checked)]!);
-}, { threshold: 0.25 }).observe(box);
+  box.querySelectorAll('img').forEach((img) => (img.loading = 'eager'));
+}, { rootMargin: '700px' }).observe(section);
 
 export {};

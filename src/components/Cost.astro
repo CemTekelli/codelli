@@ -14,64 +14,74 @@ const lost = yearly(first.amount.start, first.value.start, first.every);
 const max = Math.max(lost, FIRST_YEAR);
 const items = c.items.map((x, i) => ({ ...COSTS[i]!, ...x }));
 const words = { h: c.h, month: `${TIMES.month} ${c.months}`, week: `${TIMES.week} ${c.weeks}`, worth: c.worth, not: c.not, note: c.note, rate: c.rate };
+const filled = (s: { min: number; max: number; start: number }) => `--p:${(s.start - s.min) / (s.max - s.min)}`;
 ---
-<section class="band" id="calcul">
-  <h2>{c.title}</h2>
-  <form class="grid" id="cost" data-lang={lang} data-price={FIRST_YEAR} data-items={JSON.stringify(items)} data-words={JSON.stringify(words)}>
-    <div class="fields">
-      <p class="which">
-        <label for="which">{c.which}</label>
-        <select id="which" autocomplete="off">{home.stage.items.map((x, i) => <option value={i}>{x.tab}</option>)}</select>
-      </p>
-      <p>
-        <label for="amount">{items[0]!.amountLabel}</label>
-        <output for="amount">{first.amount.start}</output>
-        <input type="range" id="amount" min={first.amount.min} max={first.amount.max} step={first.amount.step} value={first.amount.start} autocomplete="off" />
-      </p>
-      <p>
-        <label for="value">{items[0]!.valueLabel}</label>
-        <output for="value">{price(first.value.start, lang)}</output>
-        <input type="range" id="value" min={first.value.min} max={first.value.max} step={first.value.step} value={first.value.start} autocomplete="off" />
-      </p>
-    </div>
-    <div class="bars">
+<div class="opens" style="--under:#fff;--bar:var(--ink)">
+  <section class="band ink on-dark" id="calcul">
+    <form id="cost" data-lang={lang} data-price={FIRST_YEAR} data-items={JSON.stringify(items)} data-words={JSON.stringify(words)}>
+      <h2>{c.title}</h2>
+      <div class="fields">
+        <p class="which">
+          <label for="which">{c.which}</label>
+          <select id="which" autocomplete="off">{home.stage.items.map((x, i) => <option value={i}>{x.tab}</option>)}</select>
+        </p>
+        <p>
+          <label for="amount">{items[0]!.amountLabel}</label>
+          <output for="amount">{first.amount.start}</output>
+          <input type="range" id="amount" min={first.amount.min} max={first.amount.max} step={first.amount.step} value={first.amount.start} style={filled(first.amount)} autocomplete="off" />
+        </p>
+        <p>
+          <label for="value">{items[0]!.valueLabel}</label>
+          <output for="value">{price(first.value.start, lang)}</output>
+          <input type="range" id="value" min={first.value.min} max={first.value.max} step={first.value.step} value={first.value.start} style={filled(first.value)} autocomplete="off" />
+        </p>
+      </div>
       <div class="lost">
-        <p><b id="lost">{price(lost, lang)}</b> <span>{c.lost}</span></p>
+        <b id="lost" style={`--c:${price(lost, lang).length}`}>{price(lost, lang)}</b>
+        <p>{c.lost}<span id="sum">{first.amount.start} × {price(first.value.start, lang)} × {words[first.every]}</span></p>
         <i style={`--w:${lost / max}`}></i>
-        <p class="sum" id="sum">{first.amount.start} × {price(first.value.start, lang)} × {words[first.every]}</p>
       </div>
       <div class="fix">
-        <p><b><small>{site.from}</small> {price(FIRST_YEAR, lang)}</b> <span>{c.fix}</span></p>
         <i style={`--w:${FIRST_YEAR / max}`}></i>
-        <p class="sum">{price(PRICES.automation, lang)} + 12 × {price(PRICES.care, lang)}, {c.then.replace('{p}', price(CARE_YEAR, lang))}</p>
+        <p><strong><small>{site.from}</small> {price(FIRST_YEAR, lang)}</strong> {c.fix}<span>{price(PRICES.automation, lang)} + 12 × {price(PRICES.care, lang)}, {c.then.replace('{p}', price(CARE_YEAR, lang))}</span></p>
+        <p class="verdict" id="verdict" aria-live="polite">{c.worth}</p>
       </div>
-      <p class="verdict" id="verdict" aria-live="polite">{c.worth}</p>
-    </div>
-  </form>
-  <p class="note after" id="cost-note">{c.note}</p>
-</section>
+    </form>
+    <p class="note" id="cost-note">{c.note}</p>
+  </section>
+</div>
 
 <style>
-  h2 { margin-bottom: clamp(34px, 3.8vw, 60px); }
-  .grid { display: grid; grid-template-columns: 36% minmax(0, 1fr); gap: 48px clamp(32px, 4.4vw, 72px); align-items: start; }
-  .fields { display: grid; gap: clamp(20px, 2.2vw, 34px); }
-  .fields p { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 4px 20px; }
-  label { font-size: 18px; line-height: 1.3; }
-  .which { grid-template-columns: minmax(0, 1fr) !important; }
+  section { padding-block: clamp(76px, 7vw, 116px); }
+  .fields { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 28px clamp(28px, 4vw, 64px); align-items: end; margin-top: clamp(30px, 3vw, 52px); }
+  .fields p { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 6px 20px; }
+  .fields .which { grid-template-columns: minmax(0, 1fr); align-self: end; }
+  label { font-size: 17px; line-height: 1.3; color: #c4c7cb; }
   /* Le problème choisi plus haut. On peut en changer ici aussi. */
-  select { appearance: none; width: 100%; padding: 12px 44px 14px 16px; border: 0; border-left: 10px solid var(--cobalt); border-radius: 0; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='11' fill='none' stroke='%2317191c' stroke-width='3'%3E%3Cpath d='m1.5 1.5 7.5 7.5 7.5-7.5'/%3E%3C/svg%3E") right 16px center no-repeat; font: inherit; font-size: clamp(18px, 1.6vw, 24px); font-weight: 600; letter-spacing: -0.025em; color: var(--ink); text-overflow: ellipsis; cursor: pointer; }
-  output { font-size: 30px; font-weight: 640; font-stretch: 108%; letter-spacing: -0.035em; line-height: 1; }
-  input { grid-column: 1 / -1; }
-  .bars { display: grid; gap: clamp(26px, 2.6vw, 40px); }
-  .bars p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; font-size: clamp(18px, 1.5vw, 22px); }
-  .bars b { font-size: clamp(44px, 6.4vw, 104px); font-weight: 650; font-stretch: 110%; letter-spacing: -0.05em; line-height: 0.95; white-space: nowrap; }
-  .fix b { font-size: clamp(34px, 4vw, 62px); color: var(--cobalt); }
-  small { font-size: 0.42em; font-weight: 600; letter-spacing: -0.02em; }
-  i { display: block; height: clamp(22px, 2.4vw, 36px); margin-top: 12px; background: var(--ink); transform: scaleX(var(--w)); transform-origin: 0 50%; transition: transform 0.35s var(--ease); }
-  .fix i { background: var(--cobalt); }
-  .bars .sum { margin-top: 10px; font-size: 17px; color: var(--grey); }
-  .bars .verdict { font-size: clamp(20px, 1.7vw, 25px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; }
-  @media (max-width: 1000px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  select { appearance: none; width: 100%; height: 52px; padding: 0 36px 2px 0; border: 0; border-bottom: 3px solid #fff; border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='11' fill='none' stroke='%23fff' stroke-width='3'%3E%3Cpath d='m1.5 1.5 7.5 7.5 7.5-7.5'/%3E%3C/svg%3E") right 4px center no-repeat; font: inherit; font-size: clamp(21px, 1.75vw, 27px); font-weight: 600; letter-spacing: -0.03em; color: #fff; text-overflow: ellipsis; cursor: pointer; }
+  option { color: var(--ink); font-size: 17px; }
+  output { font-size: clamp(26px, 2.2vw, 34px); font-weight: 640; font-stretch: 108%; letter-spacing: -0.035em; line-height: 1; }
+  input { grid-column: 1 / -1; --track: #fff; --rest: #4a4e55; }
+
+  .lost { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px clamp(18px, 2.4vw, 40px); margin-top: clamp(36px, 4.2vw, 72px); }
+  /* Le plus grand mot de la page : ce que ça coûte. Il se resserre quand le montant s'allonge. */
+  .lost b { font-size: min(16vw, 250px, calc(142vw / var(--c))); font-weight: 650; font-stretch: 110%; letter-spacing: -0.065em; line-height: 0.82; margin-left: -0.03em; white-space: nowrap; }
+  p span { display: block; font-size: 17px; font-weight: 400; letter-spacing: 0; color: #a7abb2; }
+  .lost p { flex: 1 1 200px; font-size: clamp(21px, 1.9vw, 30px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.25; }
+  i { display: block; flex-basis: 100%; height: clamp(20px, 2vw, 32px); background: #fff; transform: scaleX(var(--w)); transform-origin: 0 50%; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .lost i { margin-top: clamp(20px, 2vw, 34px); }
+  .fix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 4vw, 64px); margin-top: 6px; }
+  .fix i { grid-column: 1 / -1; background: var(--sky); }
+  .fix p { margin-top: 16px; font-size: clamp(18px, 1.4vw, 22px); line-height: 1.4; }
+  .fix strong { font-size: clamp(32px, 3.2vw, 52px); font-weight: 640; font-stretch: 108%; letter-spacing: -0.045em; line-height: 1; color: var(--sky); margin-right: 0.18em; white-space: nowrap; }
+  small { font-size: 0.5em; font-weight: 600; letter-spacing: -0.02em; }
+  .fix .verdict { font-size: clamp(22px, 2vw, 32px); font-weight: 600; letter-spacing: -0.028em; line-height: 1.2; text-wrap: balance; }
+  .note { margin-top: clamp(22px, 2vw, 34px); max-width: 60em; }
+  @media (max-width: 860px) {
+    .fields, .fix { grid-template-columns: minmax(0, 1fr); }
+    .lost b { font-size: min(21vw, calc(166vw / var(--c))); }
+    .lost p { font-size: 21px; }
+  }
   @media (scripting: none) { input { display: none !important; } select { pointer-events: none; background-image: none; } }
 </style>
 

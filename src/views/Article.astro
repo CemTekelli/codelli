@@ -21,7 +21,7 @@ const html = (entry.rendered?.html ?? '')
   .replace(/<\/table>/g, '</table></div>');
 const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : HTML_LANG[lang], { dateStyle: 'long', timeZone: 'UTC' });
 const other = (Object.keys(ARTICLES) as ArticleKey[]).find((k) => k !== article)!;
-const next = (await getEntry('articles', `${lang}/${ARTICLES[other][lang]}`))!.data;
+const next = typography({ title: (await getEntry('articles', `${lang}/${ARTICLES[other][lang]}`))!.data.title }, lang);
 ---
 <Base
   lang={lang}

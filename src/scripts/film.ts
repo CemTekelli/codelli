@@ -50,24 +50,29 @@ const start = async (wait: number) => {
   }
 };
 video.addEventListener('ended', finish);
-replay.addEventListener('click', () => void start(900));
+// Safari arrête le film quand il sort de l'écran : au retour, on montre la fin.
+video.addEventListener('pause', finish);
+replay.addEventListener('click', () => void start(250));
 
 const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
 if (saveData) finish();
 else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  // La grande image d'abord, le film ensuite : il ne doit rien ralentir.
+  // La photo d'abord. Dès qu'elle est là, le film se charge et part : personne n'attend devant une image fixe.
+  const photo = film.querySelector<HTMLImageElement>('.full')!;
   const go = () => {
     video.preload = 'auto';
     video.load();
-    new IntersectionObserver((entries, io) => {
-      if (!entries.some((x) => x.isIntersecting)) return;
-      io.disconnect();
-      if (video.readyState >= 4) void start(1900);
-      else video.addEventListener('canplaythrough', () => void start(1500), { once: true });
-    }, { threshold: 0.3 }).observe(film);
+    const play = () =>
+      new IntersectionObserver((entries, io) => {
+        if (!entries.some((x) => x.isIntersecting)) return;
+        io.disconnect();
+        void start(350);
+      }, { threshold: 0.15 }).observe(film);
+    if (video.readyState >= 3) play();
+    else video.addEventListener('canplay', play, { once: true });
   };
-  if (document.readyState === 'complete') go();
-  else addEventListener('load', go, { once: true });
+  if (photo.complete) go();
+  else photo.addEventListener('load', go, { once: true });
 }
 
 export {};

@@ -11,7 +11,7 @@ const { lang } = Astro.props as { lang: Lang };
 const { site, about: c } = content(lang);
 ---
 <Base lang={lang} paths={PAGES.about} page="about" {...c.meta} data={[organization(lang), { ...person(lang), sameAs: [COMPANY.linkedin] }, breadcrumb(lang, site.footer.about, url('about', lang))]}>
-  <PageHead title={c.title} text={c.text} />
+  <PageHead title={c.title} text={c.text} thing="plan" />
   <section class="band white">
     <dl>{c.rows.map((x) => <div><dt>{x.name}</dt><dd>{x.text}</dd></div>)}</dl>
   </section>

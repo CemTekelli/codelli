@@ -27,7 +27,7 @@ const sizes = '(max-width: 900px) 110vw, min(62vw, 108vh)';
       <img class="last" src={files['../assets/film/dossier-1000.webp']} srcset={set('dossier', 'webp')} sizes={sizes} width="1600" height="1600" alt="" loading="lazy" fetchpriority="low" />
     </picture>
     <ul class="tags">
-      {hero.tags.map((t, i) => <li style={`left:${marks[i]![0]![0]}%;top:${marks[i]![0]![1]}%`}>{t}</li>)}
+      {hero.tags.map((t, i) => <li style={`left:${marks[i]![0]![0]}%;top:${marks[i]![0]![1]}%;--i:${i}`}>{t}</li>)}
     </ul>
     <ul class="tags done">{hero.done.map((t, i) => <li style={`--i:${i}`}>{t}</li>)}</ul>
   </div>
@@ -54,8 +54,10 @@ const sizes = '(max-width: 900px) 110vw, min(62vw, 108vh)';
   /* Le film fini, les mêmes étiquettes reviennent rangées : c'est prêt. Il reste le dossier bleu, à décider. */
   .done { position: absolute; left: 63%; top: 10%; display: none; gap: clamp(5px, 0.6vw, 9px); justify-items: start; }
   .film.one .done { display: grid; }
-  .done li { position: relative; translate: none; padding-left: 2.2em; border-left-color: var(--ink); animation: tidy 0.42s calc(var(--i) * 70ms) var(--ease) both; }
+  .done li { position: relative; translate: none; padding-left: 2.2em; border-left-color: var(--ink); animation: tidy 0.36s calc(var(--i) * 60ms) cubic-bezier(0.2, 0.8, 0.2, 1) both; }
   .done li::before { content: ''; position: absolute; left: 0.55em; top: 0.62em; width: 0.8em; height: 0.42em; border: solid var(--sky); border-width: 0 0 0.17em 0.17em; rotate: -45deg; }
+  /* À l'arrivée, les étiquettes se posent une à une : la page bouge dès la première seconde. */
+  @media (prefers-reduced-motion: no-preference) { .tags:not(.done) li { animation: tidy 0.36s calc(var(--i) * 60ms + 80ms) cubic-bezier(0.2, 0.8, 0.2, 1) backwards; } }
   @keyframes tidy { from { opacity: 0; translate: 26px 0; } }
 
   .count { position: absolute; right: var(--side); bottom: clamp(28px, 5vh, 56px); width: 15.5em; display: grid; gap: 4px; pointer-events: auto; font-size: clamp(17px, 1.3vw, 20px); }
@@ -93,10 +95,11 @@ const sizes = '(max-width: 900px) 110vw, min(62vw, 108vh)';
   @media (max-width: 600px) {
     .film { margin-top: 4vw; }
     .frame { translate: -17% 0; }
-    .tags li { font-size: clamp(11.5px, 3.4vw, 18px); }
+    .tags li { font-size: clamp(10.5px, 3.3vw, 18px); }
     .done { left: auto; right: calc(var(--side) - 17%); top: 0; }
     .count p { transform-origin: 0 60%; }
   }
+  @media (max-width: 350px) { .frame { translate: -19% 0; } .done { right: calc(var(--side) - 19%); } }
 </style>
 
 <script>

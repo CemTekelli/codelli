@@ -4,6 +4,7 @@ import { ARTICLES, HTML_LANG, PAGES, articlePaths, url } from '../i18n/routes.ts
 import type { ArticleKey } from '../i18n/routes.ts';
 import { getEntry } from 'astro:content';
 import { content } from '../content/index.ts';
+import { typography } from '../i18n/text.ts';
 import { breadcrumb, organization } from '../schema.ts';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
@@ -11,11 +12,12 @@ import PageHead from '../components/PageHead.astro';
 const { lang } = Astro.props as { lang: Lang };
 const { blog: c } = content(lang);
 const list = (await Promise.all((Object.keys(ARTICLES) as ArticleKey[]).map(async (k) => ({ path: articlePaths(k)[lang], ...(await getEntry('articles', `${lang}/${ARTICLES[k][lang]}`))!.data }))))
+  .map((a) => ({ ...a, ...typography({ title: a.title, description: a.description }, lang) }))
   .sort((a, b) => a.order - b.order);
 const date = new Intl.DateTimeFormat(HTML_LANG[lang] === 'en' ? 'en-GB' : HTML_LANG[lang], { dateStyle: 'long', timeZone: 'UTC' });
 ---
 <Base lang={lang} paths={PAGES.blog} page="blog" {...c.meta} data={[organization(lang), breadcrumb(lang, c.title, url('blog', lang))]}>
-  <PageHead title={c.title} text={c.text} />
+  <PageHead title={c.title} text={c.text} thing="pique" />
   <section class="band white">
     <ul>
       {list.map((a) => (

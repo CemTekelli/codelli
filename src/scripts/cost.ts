@@ -26,6 +26,8 @@ const update = () => {
   const lost = yearly(a, v, item.every);
   const max = Math.max(lost, fix);
   $('lost').textContent = price(lost, lang);
+  $('lost').style.setProperty('--c', String(price(lost, lang).length));
+  for (const input of [amount, value]) input.style.setProperty('--p', String((Number(input.value) - Number(input.min)) / (Number(input.max) - Number(input.min))));
   $('sum').textContent = `${shown} × ${price(v, lang)} × ${words[item.every]}`;
   lostBar.style.setProperty('--w', String(lost / max));
   fixBar.style.setProperty('--w', String(fix / max));

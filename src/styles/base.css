@@ -30,8 +30,8 @@
   --ease: cubic-bezier(0.65, 0, 0.1, 1);
   --side: clamp(20px, 4.4vw, 64px);
   --gap: 16px;
-  --pad: clamp(72px, 8vw, 124px);
-  --h2: clamp(36px, 5.2vw, 80px);
+  --pad: clamp(76px, 9vw, 148px);
+  --h2: clamp(40px, 5.9vw, 94px);
   --thirds: repeat(3, minmax(0, 1fr));
 }
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
@@ -111,20 +111,21 @@ mark { background: var(--pale); color: inherit; font-weight: 600; padding: 2px 0
 .demo :focus-visible { outline-offset: 2px; }
 
 input[type='range'] { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; }
-input[type='range']::-webkit-slider-runnable-track { height: 3px; background: var(--ink); }
-input[type='range']::-moz-range-track { height: 3px; background: var(--ink); }
-input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 15px; height: 38px; margin-top: -18px; background: var(--ink); border: 0; border-radius: 0; }
-input[type='range']::-moz-range-thumb { width: 15px; height: 38px; background: var(--ink); border: 0; border-radius: 0; }
+/* La partie parcourue est pleine, le reste est discret. */
+input[type='range']::-webkit-slider-runnable-track { height: 5px; background: linear-gradient(var(--track, var(--ink)), var(--track, var(--ink))) 0 0 / calc(var(--p, 1) * 100%) 100% no-repeat, var(--rest, var(--line)); }
+input[type='range']::-moz-range-track { height: 5px; background: linear-gradient(var(--track, var(--ink)), var(--track, var(--ink))) 0 0 / calc(var(--p, 1) * 100%) 100% no-repeat, var(--rest, var(--line)); }
+input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 40px; margin-top: -17.5px; background: var(--track, var(--ink)); border: 0; border-radius: 0; }
+input[type='range']::-moz-range-thumb { width: 16px; height: 40px; background: var(--track, var(--ink)); border: 0; border-radius: 0; }
 
 /* Une section colorée s'ouvre comme le symbole : le C, suivi de sa barre. */
 .opens { position: relative; background: var(--under, #fff); }
 .opens::after { content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: 0; background: var(--bar, var(--ink)); }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .opens > :first-child { animation: opens linear both; animation-timeline: view(); animation-range: cover 0% cover 60svh; }
-    .opens::after { animation: opens-bar linear both; animation-timeline: view(); animation-range: cover 0% cover 60svh; }
+    .opens > :first-child { animation: opens linear both; animation-timeline: view(); animation-range: cover 0% cover 42svh; }
+    .opens::after { animation: opens-bar linear both; animation-timeline: view(); animation-range: cover 0% cover 42svh; }
     /* Le pied de page finit de s'ouvrir quand on arrive en bas, même s'il est court. */
-    .opens.last > :first-child, .opens.last::after { animation-range: entry 0% entry 90%; }
+    .opens.last > :first-child, .opens.last::after { animation-range: entry 0% entry 60%; }
   }
 }
 /* L'ouverture reste dans la marge : aucun texte n'est jamais coupé. */
@@ -140,10 +141,10 @@ input[type='range']::-moz-range-thumb { width: 15px; height: 38px; background: v
 /* D'une page à l'autre : une barre cobalt traverse l'écran et découvre la nouvelle page. */
 @view-transition { navigation: auto; }
 ::view-transition { background: var(--cobalt); }
-::view-transition-group(root) { animation-duration: 0.72s; }
+::view-transition-group(root) { animation-duration: 0.46s; }
 ::view-transition-image-pair(root) { isolation: auto; }
-::view-transition-old(root) { animation: page-out 0.72s var(--ease) both; mix-blend-mode: normal; }
-::view-transition-new(root) { animation: page-in 0.72s var(--ease) both; mix-blend-mode: normal; }
+::view-transition-old(root) { animation: page-out 0.46s var(--ease) both; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: page-in 0.46s var(--ease) both; mix-blend-mode: normal; }
 @keyframes page-out {
   from { clip-path: inset(0 0 0 0); }
   86%, to { clip-path: inset(0 100% 0 0); }
