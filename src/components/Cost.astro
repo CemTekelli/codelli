@@ -4,20 +4,20 @@ import type { Lang } from '../i18n/routes.ts';
 import { content } from '../content/index.ts';
 import { price } from '../i18n/text.ts';
 import { PRICES } from '../config.ts';
-import { COSTS, TIMES, yearly } from '../cost.ts';
+import { CARE_YEAR, COSTS, FIRST_YEAR, TIMES, yearly } from '../cost.ts';
 
 const { lang } = Astro.props as { lang: Lang };
 const { site, home } = content(lang);
 const c = home.cost;
 const first = COSTS[0]!;
 const lost = yearly(first.amount.start, first.value.start, first.every);
-const max = Math.max(lost, PRICES.automation);
+const max = Math.max(lost, FIRST_YEAR);
 const items = c.items.map((x, i) => ({ ...COSTS[i]!, ...x }));
 const words = { h: c.h, month: `${TIMES.month} ${c.months}`, week: `${TIMES.week} ${c.weeks}`, worth: c.worth, not: c.not, note: c.note, rate: c.rate };
 ---
 <section class="band" id="calcul">
   <h2>{c.title}</h2>
-  <form class="grid" id="cost" data-lang={lang} data-price={PRICES.automation} data-items={JSON.stringify(items)} data-words={JSON.stringify(words)}>
+  <form class="grid" id="cost" data-lang={lang} data-price={FIRST_YEAR} data-items={JSON.stringify(items)} data-words={JSON.stringify(words)}>
     <div class="fields">
       <p class="which">
         <label for="which">{c.which}</label>
@@ -41,8 +41,9 @@ const words = { h: c.h, month: `${TIMES.month} ${c.months}`, week: `${TIMES.week
         <p class="sum" id="sum">{first.amount.start} × {price(first.value.start, lang)} × {words[first.every]}</p>
       </div>
       <div class="fix">
-        <p><b><small>{site.from}</small> {price(PRICES.automation, lang)}</b> <span>{c.fix}</span></p>
-        <i style={`--w:${PRICES.automation / max}`}></i>
+        <p><b><small>{site.from}</small> {price(FIRST_YEAR, lang)}</b> <span>{c.fix}</span></p>
+        <i style={`--w:${FIRST_YEAR / max}`}></i>
+        <p class="sum">{price(PRICES.diagnosis, lang)} + {price(PRICES.automation, lang)} + 12 × {price(PRICES.care, lang)}, {c.then.replace('{p}', price(CARE_YEAR, lang))}</p>
       </div>
       <p class="verdict" id="verdict" aria-live="polite">{c.worth}</p>
     </div>

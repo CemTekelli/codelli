@@ -75,7 +75,7 @@ This summary does not replace legal advice, especially if you work with health d
 All three regions support digital or AI projects. Conditions and budgets change several times a year, so we give no amounts here. Check directly:
 
 - in Brussels, [Innoviris](https://www.innoviris.brussels);
-- in Wallonia, the [chèques-entreprises](https://www.cheques-entreprises.be);
+- in Wallonia, [Digital Wallonia](https://www.digitalwallonia.be/ia) and its Start IA and Tremplin IA calls. The “maturité numérique” voucher has been suspended since 12 July 2026;
 - in Flanders, [VLAIO](https://www.vlaio.be/nl/subsidies-financiering/subsidiedatabank/maatregelen/artificiele-intelligentie-subsidies).
 
 One piece of advice holds everywhere: apply before you sign a quote. Many schemes turn down projects that have already started.
