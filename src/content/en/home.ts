@@ -135,7 +135,7 @@ const home: Home = {
     then: 'then {p} a year',
     worth: 'AI will not win all of it back. The diagnosis tells you how much.',
     not: 'At this level, AI is not worth it. We will tell you that too.',
-    note: 'Starting figures are fictional: enter your own. Prices exclude VAT.',
+    note: 'Starting figures are fictional: enter your own. Prices exclude VAT, AI usage and hosting.',
     rate: '€48: average hourly labour cost in Belgium, Eurostat, 2024.',
   },
   path: {
@@ -153,6 +153,7 @@ const home: Home = {
     one: 'One problem',
     several: 'Several, connected',
     many: 'Several',
+    usage: 'AI usage and hosting are extra, charged at cost',
   },
   who: {
     title: 'Who does it?',

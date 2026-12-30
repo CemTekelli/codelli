@@ -8,13 +8,13 @@ import { PRICES } from '../config.ts';
 const { lang } = Astro.props as { lang: Lang };
 const { site, home } = content(lang);
 const { path } = home;
-type Price = { name: string; from?: string; text: string; unit?: string; under?: string };
+type Price = { name: string; from?: string; text: string; unit?: string; under?: string; info?: string };
 const from = (n: number) => ({ from: site.from, text: price(n, lang) });
 const prices: Price[][] = [
   [{ name: path.call, text: path.free }],
   [{ name: site.offers.diagnosis.name, text: price(PRICES.diagnosis, lang), under: path.deducted }],
   [{ name: path.one, ...from(PRICES.automation) }, { name: path.several, ...from(PRICES.system) }],
-  [{ name: path.one, ...from(PRICES.care), unit: site.perMonth }, { name: path.many, ...from(PRICES.systemCare), unit: site.perMonth }],
+  [{ name: path.one, ...from(PRICES.care), unit: site.perMonth }, { name: path.many, ...from(PRICES.systemCare), unit: site.perMonth, info: path.usage }],
 ];
 ---
 <div class="opens" style="--under:var(--ground);--bar:var(--ink)">
@@ -25,7 +25,7 @@ const prices: Price[][] = [
         <li>
           <b class="n" aria-hidden="true">{i + 1}</b>
           <div class="what"><h3>{x.name}</h3><p>{x.text}</p></div>
-          <ul>{prices[i]!.map((p) => <li><span>{p.name}</span>{' '}<strong>{p.from && <small>{p.from}</small>}{' '}{p.text}{p.unit && <small>{p.unit}</small>}</strong>{p.under && <em>{p.under}</em>}</li>)}</ul>
+          <ul>{prices[i]!.map((p) => <li><span>{p.name}</span>{' '}<strong>{p.from && <small>{p.from}</small>}{' '}{p.text}{p.unit && <small>{p.unit}</small>}</strong>{p.under && <em>{p.under}</em>}{p.info && <em class="info">{p.info}</em>}</li>)}</ul>
         </li>
       ))}
     </ol>
@@ -43,6 +43,7 @@ const prices: Price[][] = [
   ul span { font-size: 18px; color: #c4c7cb; }
   strong { margin-left: auto; font-size: clamp(31px, 3.4vw, 52px); font-weight: 640; font-stretch: 108%; letter-spacing: -0.045em; line-height: 0.95; white-space: nowrap; }
   em { flex-basis: 100%; text-wrap: balance; margin-top: 4px; font-style: normal; font-size: 18px; line-height: 1.35; text-align: right; color: var(--sky); }
+  em.info { margin-top: 10px; color: #c4c7cb; }
   small { font-size: 18px; font-weight: 400; font-stretch: 100%; letter-spacing: 0; }
   @media (max-width: 860px) {
     ol > li { grid-template-columns: 56px minmax(0, 1fr); }

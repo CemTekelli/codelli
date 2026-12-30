@@ -52,7 +52,7 @@ Meet voor u begint: hoeveel keer per week, en hoeveel minuten per keer. Zonder d
 
 ## Wat begroot u?
 
-Bij Codelli kost een diagnose € 2.500, afgetrokken als u binnen 3 maanden verdergaat. Een automatisering begint bij € 8.000, daarna € 250 per maand voor de opvolging. Een volledig bedrijfssysteem begint bij € 28.000, daarna € 500 per maand. Al deze prijzen zijn exclusief btw. Andere leveranciers hebben andere prijzen. Belangrijk is dat u offertes vergelijkt die hetzelfde bevatten.
+Bij Codelli kost een diagnose € 1.500, afgetrokken als u binnen 3 maanden verdergaat. Een automatisering begint bij € 6.000, daarna € 250 per maand voor de opvolging. Een volledig bedrijfssysteem begint bij € 20.000, daarna € 500 per maand. Al deze prijzen zijn exclusief btw. AI-gebruik en hosting komen erbij, tegen kostprijs. Andere leveranciers hebben andere prijzen. Belangrijk is dat u offertes vergelijkt die hetzelfde bevatten.
 
 Vraag altijd deze drie bedragen op papier:
 

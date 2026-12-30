@@ -53,7 +53,7 @@ src/
 
 **Textes.** Le fichier français définit le type, NL et EN doivent avoir exactement la même forme. On écrit avec des espaces simples : `typography()` pose les insécables. Les balises `<mark>`, `<strong>` et `<a>` sont permises dans les champs affichés avec `set:html`. Le néerlandais est celui de Belgique.
 
-**Prix.** Uniquement dans `config.ts`. Attention, l'article `integrer-chatbot-ia-pme-belgique` les cite en toutes lettres. Le diagnostic est déduit si le client continue dans les 3 mois.
+**Prix.** Uniquement dans `config.ts`. Attention, l'article `integrer-chatbot-ia-pme-belgique` les cite en toutes lettres. Le diagnostic est déduit si le client continue dans les 3 mois. L'utilisation de l'IA et l'hébergement sont facturés en plus, au prix coûtant.
 
 **Problèmes.** `Problems.astro` sert à l'accueil et à la page avocats. Une ligne : le problème dit par le client, ce qui arrive, deux contrôles, un brouillon, une question, oui ou non. Ce sont des boutons radio, le choix marche sans JavaScript (`:has()`).
 

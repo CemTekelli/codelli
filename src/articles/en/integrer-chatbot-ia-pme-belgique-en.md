@@ -52,7 +52,7 @@ Measure before you begin: how many times a week, and how many minutes each time.
 
 ## What to budget
 
-At Codelli, a diagnosis costs €2,500, deducted if you go ahead within 3 months. An automation starts at €8,000, then €250 a month for follow-up. A full business system starts at €28,000, then €500 a month. All these prices exclude VAT. Other suppliers will have other prices. What matters is comparing offers that contain the same things.
+At Codelli, a diagnosis costs €1,500, deducted if you go ahead within 3 months. An automation starts at €6,000, then €250 a month for follow-up. A full business system starts at €20,000, then €500 a month. All these prices exclude VAT. AI usage and hosting are extra, charged at cost. Other suppliers will have other prices. What matters is comparing offers that contain the same things.
 
 Always ask for these three amounts in writing:
 

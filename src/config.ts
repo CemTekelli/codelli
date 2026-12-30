@@ -14,7 +14,7 @@ export const COMPANY = {
 } as const;
 
 /** Prix hors TVA, en euros. Repris par les pages, les données structurées et llms.txt. */
-export const PRICES = { diagnosis: 2500, automation: 8000, system: 28000, care: 250, systemCare: 500 } as const;
+export const PRICES = { diagnosis: 1500, automation: 6000, system: 20000, care: 250, systemCare: 500 } as const;
 export type Offer = keyof typeof PRICES;
 /** Le suivi se paie au mois, le diagnostic a un prix fixe. Le reste est un prix de départ. */
 export const monthly = (k: Offer): boolean => k === 'care' || k === 'systemCare';

@@ -135,7 +135,7 @@ const home: Home = {
     then: 'daarna {p} per jaar',
     worth: 'AI wint niet alles terug. De diagnose zegt u hoeveel.',
     not: 'Op dit niveau loont AI niet. Ook dat zeggen we u.',
-    note: 'De startcijfers zijn fictief: vul de uwe in. Prijzen exclusief btw.',
+    note: 'De startcijfers zijn fictief: vul de uwe in. Prijzen exclusief btw, AI-gebruik en hosting.',
     rate: '€ 48: gemiddelde uurkost in België, Eurostat, 2024.',
   },
   path: {
@@ -153,6 +153,7 @@ const home: Home = {
     one: 'Eén probleem',
     several: 'Meerdere, gekoppeld',
     many: 'Meerdere',
+    usage: 'AI-gebruik en hosting komen erbij, tegen kostprijs',
   },
   who: {
     title: 'Wie doet dat?',

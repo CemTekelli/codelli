@@ -42,8 +42,8 @@ const site: Site = {
     diagnosis: { name: 'Diagnosis', short: 'Three problems studied at your company, each with a figure. Deducted if you go ahead within 3 months.' },
     automation: { name: 'Automation', short: 'AI for one problem, connected to your tools.' },
     system: { name: 'Business system', short: 'Several problems connected, with your own screen.' },
-    care: { name: 'Follow-up of an automation', short: 'We monitor and improve your AI.' },
-    systemCare: { name: 'Follow-up of a business system', short: 'We monitor and improve the whole.' },
+    care: { name: 'Follow-up of an automation', short: 'We monitor and improve your AI. AI usage and hosting are extra, charged at cost.' },
+    systemCare: { name: 'Follow-up of a business system', short: 'We monitor and improve the whole. AI usage and hosting are extra, charged at cost.' },
   },
 };
 export default site;

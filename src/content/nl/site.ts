@@ -42,8 +42,8 @@ const site: Site = {
     diagnosis: { name: 'Diagnose', short: 'Drie problemen bij u onderzocht, elk met een bedrag. Afgetrokken als u binnen 3 maanden verdergaat.' },
     automation: { name: 'Automatisering', short: 'AI voor één probleem, gekoppeld aan uw tools.' },
     system: { name: 'Bedrijfssysteem', short: 'Meerdere problemen gekoppeld, met uw eigen scherm.' },
-    care: { name: 'Opvolging van een automatisering', short: 'We bewaken en verbeteren uw AI.' },
-    systemCare: { name: 'Opvolging van een bedrijfssysteem', short: 'We bewaken en verbeteren het geheel.' },
+    care: { name: 'Opvolging van een automatisering', short: 'We bewaken en verbeteren uw AI. AI-gebruik en hosting komen erbij, tegen kostprijs.' },
+    systemCare: { name: 'Opvolging van een bedrijfssysteem', short: 'We bewaken en verbeteren het geheel. AI-gebruik en hosting komen erbij, tegen kostprijs.' },
   },
 };
 export default site;

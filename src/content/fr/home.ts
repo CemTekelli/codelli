@@ -140,7 +140,7 @@ const home = {
     then: 'puis {p} par an',
     worth: 'L’IA ne récupère pas tout. Le diagnostic vous dit combien.',
     not: 'À ce niveau, une IA ne se justifie pas. Nous vous le dirons aussi.',
-    note: 'Chiffres de départ fictifs : mettez les vôtres. Prix hors TVA.',
+    note: 'Chiffres de départ fictifs : mettez les vôtres. Prix hors TVA, utilisation de l’IA et hébergement en plus.',
     rate: '48 € : coût horaire moyen en Belgique, Eurostat, 2024.',
   },
   path: {
@@ -158,6 +158,7 @@ const home = {
     one: 'Un problème',
     several: 'Plusieurs, reliés',
     many: 'Plusieurs',
+    usage: 'Utilisation de l’IA et hébergement en plus, au prix coûtant',
   },
   who: {
     title: 'Qui s’en occupe ?',
