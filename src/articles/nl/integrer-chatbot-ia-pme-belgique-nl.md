@@ -75,7 +75,7 @@ Deze samenvatting vervangt geen juridisch advies, zeker niet als u met gezondhei
 De drie gewesten steunen digitale projecten of AI-projecten. Voorwaarden en budgetten veranderen meermaals per jaar, daarom geven we hier geen bedragen. Kijk rechtstreeks na:
 
 - in Brussel, [Innoviris](https://www.innoviris.brussels);
-- in Wallonië, [Digital Wallonia](https://www.digitalwallonia.be/ia) en de oproepen Start IA en Tremplin IA. De cheque “maturité numérique” is sinds 12 juli 2026 opgeschort;
+- in Wallonië, [Digital Wallonia](https://digitalwallonia.be/fr/ia). De oproepen Start IA en Tremplin IA van 2026 zijn afgesloten, en de cheque “maturité numérique” is sinds 12 juli 2026 opgeschort;
 - in Vlaanderen, [VLAIO](https://www.vlaio.be/nl/subsidies-financiering/subsidiedatabank/maatregelen/artificiele-intelligentie-subsidies).
 
 Een raad die overal geldt: dien de aanvraag in voor u een offerte tekent. Veel steunmaatregelen weigeren projecten die al begonnen zijn.

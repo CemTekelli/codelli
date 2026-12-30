@@ -75,7 +75,7 @@ Ce résumé ne remplace pas l’avis d’un juriste, surtout si vous travaillez 
 Les trois régions soutiennent des projets numériques ou d’IA. Les conditions et les budgets changent plusieurs fois par an, donc nous ne donnons pas de montants ici. Vérifiez directement :
 
 - à Bruxelles, [Innoviris](https://www.innoviris.brussels) ;
-- en Wallonie, [Digital Wallonia](https://www.digitalwallonia.be/ia) et ses appels Start IA et Tremplin IA. Le chèque « maturité numérique » est suspendu depuis le 12 juillet 2026 ;
+- en Wallonie, [Digital Wallonia](https://digitalwallonia.be/fr/ia). Les appels Start IA et Tremplin IA de 2026 sont clos, et le chèque « maturité numérique » est suspendu depuis le 12 juillet 2026 ;
 - en Flandre, [VLAIO](https://www.vlaio.be/nl/subsidies-financiering/subsidiedatabank/maatregelen/artificiele-intelligentie-subsidies).
 
 Un conseil valable partout : déposez la demande avant de signer un devis. Beaucoup d’aides refusent les projets déjà commencés.
