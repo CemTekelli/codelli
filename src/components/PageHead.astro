@@ -1,0 +1,28 @@
+---
+/** Haut de page simple : le titre, une phrase, les actions. */
+interface Props {
+  title: string;
+  text?: string;
+}
+const { title, text } = Astro.props;
+---
+<section class="page-head">
+  <h1>{title}</h1>
+  {(text || Astro.slots.has('default')) && (
+    <div class="row">
+      {text && <p>{text}</p>}
+      {Astro.slots.has('default') && <div class="actions"><slot /></div>}
+    </div>
+  )}
+</section>
+
+<style>
+  .page-head { padding: clamp(128px, 19vh, 200px) var(--side) clamp(56px, 6vw, 96px); }
+  h1 { font-size: clamp(42px, 6.4vw, 108px); max-width: 11.5em; }
+  .row { display: grid; grid-template-columns: var(--thirds); gap: 28px var(--gap); align-items: end; margin-top: clamp(26px, 3vw, 44px); }
+  .row p { grid-column: span 2; max-width: 32em; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.42; }
+  @media (max-width: 1000px) {
+    .row { grid-template-columns: minmax(0, 1fr); }
+    .row p { grid-column: auto; }
+  }
+</style>

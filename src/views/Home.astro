@@ -1,0 +1,87 @@
+---
+import type { Lang } from '../i18n/routes.ts';
+import { PAGES, url } from '../i18n/routes.ts';
+import { content } from '../content/index.ts';
+import { faq, offers, organization, person, website } from '../schema.ts';
+import Base from '../layouts/Base.astro';
+import HeroPhoto from '../components/HeroPhoto.astro';
+import Ways from '../components/Ways.astro';
+import Story from '../components/Story.astro';
+import Steps from '../components/Steps.astro';
+import Faq from '../components/Faq.astro';
+
+const { lang } = Astro.props as { lang: Lang };
+const { site, home } = content(lang);
+const { hero, proof, prices } = home;
+---
+<Base
+  lang={lang}
+  paths={PAGES.home}
+  page="home"
+  {...home.meta}
+  under="var(--ground)"
+  data={[organization(lang), website(lang), person(lang), ...offers(lang), faq(home.faq.items)]}
+>
+  <section class="hero">
+    <div class="words">
+      <h1>{hero.title}</h1>
+      <p>{hero.text}</p>
+      <div class="actions">
+        <a class="btn" href={url('booking', lang)}><span>{site.book}</span></a>
+        <a class="link" href={url('lawyers', lang, '#demo')}>{hero.demo}</a>
+      </div>
+    </div>
+    <HeroPhoto lang={lang} />
+  </section>
+
+  <Ways lang={lang} />
+  <Story lang={lang} />
+
+  <section class="band white proof">
+    <figure>
+      <blockquote>{proof.quote}</blockquote>
+      <figcaption><strong>{proof.name}</strong><br />{proof.role}</figcaption>
+    </figure>
+    <div class="side">
+      <p>{proof.text}</p>
+      <a class="link" href={url('about', lang)}>{proof.link}</a>
+    </div>
+  </section>
+
+  <div class="opens" style="--under:#fff;--bar:var(--cobalt)">
+    <section class="band blue on-dark" id="prix">
+      <div class="head"><h2>{prices.title}</h2><p>{prices.text}</p></div>
+      <Steps lang={lang} />
+      <a class="link more" href={url('custom', lang, '#prix')}>{prices.link}</a>
+    </section>
+  </div>
+
+  <Faq {...home.faq} />
+</Base>
+
+<style>
+  .hero { position: relative; height: 100svh; min-height: 620px; max-height: 1180px; padding: clamp(104px, 14vh, 140px) var(--side) 0; overflow: hidden; }
+  .words { position: relative; z-index: 1; pointer-events: none; }
+  .words > * { pointer-events: auto; }
+  h1 { width: fit-content; max-width: 7.4em; }
+  .words > p { margin-top: clamp(18px, 2.6vh, 28px); max-width: min(25em, 27.5vw); font-size: clamp(17px, 1.25vw, 20px); line-height: 1.45; }
+  .words .actions { margin-top: clamp(18px, 2.8vh, 30px); max-width: 27vw; }
+  @media (max-width: 1100px) {
+    .hero { height: auto; max-height: none; min-height: min(100svh, 1100px); padding-bottom: calc(max(100vw, 860px) * 0.3667 + 90px); }
+    .words > p, .words .actions { max-width: 36em; }
+  }
+  @media (max-width: 700px) {
+    .hero { min-height: 0; padding-top: 104px; padding-bottom: calc(225vw * 0.3667 + 204px); }
+  }
+  .proof { display: grid; grid-template-columns: var(--thirds); gap: 40px var(--gap); align-items: end; }
+  figure { grid-column: span 2; padding-right: 4%; }
+  blockquote { font-size: clamp(28px, 4vw, 60px); font-weight: 600; font-stretch: 106%; line-height: 1.06; letter-spacing: -0.038em; text-wrap: balance; }
+  figcaption { margin-top: 28px; }
+  .side p { max-width: 25em; }
+  .side .link { margin-top: 10px; }
+  .more { margin-top: 22px; }
+  @media (max-width: 860px) {
+    .proof { grid-template-columns: minmax(0, 1fr); }
+    figure { grid-column: auto; }
+  }
+</style>

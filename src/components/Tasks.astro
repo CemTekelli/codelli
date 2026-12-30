@@ -1,0 +1,204 @@
+---
+/** Les cinq tâches, en panneaux qui s'ouvrent. Chacune se teste avec des données fictives. */
+import type { Lang } from '../i18n/routes.ts';
+import { content } from '../content/index.ts';
+
+const { lang } = Astro.props as { lang: Lang };
+const { tasks } = content(lang).custom;
+const { sort, check, complete, find, watch } = tasks;
+const panels = [sort, check, complete, find, watch];
+/** Écarts entre 26 prix facturés et le contrat, en pour cent. */
+const gaps = [1.2, -0.8, 2.1, -1.6, 0.6, 3.2, -2.4, 1.1, -0.5, 4.6, 0.9, -1.9, 2.7, -1.2, 0.4, -6.8, 1.8, 0.7, -2.9, 1.4, 9.4, -0.9, 2.2, -3.6, 1.3, -0.6];
+const strings = JSON.stringify({ check, complete, watch }).replace(/</g, '\\u003c');
+---
+<section class="band ink on-dark" id="taches">
+  <div class="head"><h2>{tasks.title}</h2><p>{tasks.text}</p></div>
+  <div class="tasks on-light demo" id="tasks">
+    {panels.map((p, i) => (
+      <div class:list={['task', { on: i === 0 }]} id={`tache-${i + 1}`}>
+        <button class="tab" type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`demo-${i + 1}`}><span>{p.name}</span></button>
+        <div class="in" id={`demo-${i + 1}`}>
+          <div class="body">
+            <div class="t">
+              <h3 tabindex="-1">{p.name}</h3>
+              <div><p class="lead">{p.lead}</p><p class="more">{p.text}</p></div>
+            </div>
+            <div class="do">
+              {i === 0 && (
+                <>
+                  <p class="prompt">{sort.prompt}</p>
+                  <div class="sort" id="sort">
+                    <ul>{sort.messages.map((m) => <li><button type="button" aria-pressed="false" data-to={m.to}>{m.text}</button></li>)}</ul>
+                    <svg viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true">
+                      {sort.messages.map((m, k) => <path d={`M0 ${50 + k * 100}C55 ${50 + k * 100} 45 ${50 + m.to * 100} 100 ${50 + m.to * 100}`} fill="none" vector-effect="non-scaling-stroke" />)}
+                    </svg>
+                    <ul aria-live="polite">{sort.desks.map((d, k) => <li class:list={{ you: k === sort.desks.length - 1 }}><b>{d.name}</b><small>{d.note}</small></li>)}</ul>
+                    <i class="dot" aria-hidden="true"></i>
+                  </div>
+                </>
+              )}
+              {i === 1 && (
+                <>
+                  <p class="prompt">{check.prompt}</p>
+                  <div class="gaps" id="gaps" aria-hidden="true">{gaps.map((v) => <i class={v > 0 ? 'up' : 'down'} data-v={Math.abs(v)} style={`--v:${Math.abs(v)}`}></i>)}<u></u><u></u></div>
+                  <div class="range">
+                    <label for="limit">{check.label}</label>
+                    <output id="limit-out" for="limit"></output>
+                    <input id="limit" type="range" min="1" max="10" step="0.5" value="4" />
+                    <p id="limit-say" aria-live="polite"></p>
+                  </div>
+                </>
+              )}
+              {i === 2 && (
+                <div class="stack" id="stack">
+                  <div class="pile" aria-hidden="true">{Array.from({ length: 12 }, (_, k) => <i class={k === 8 ? 'x' : undefined} style={`--n:${k}`}></i>)}</div>
+                  <div class="bubble"><p aria-live="polite">{complete.missing}</p><button type="button">{complete.ask}</button></div>
+                </div>
+              )}
+              {i === 3 && (
+                <div class="find" id="find">
+                  <ul>{find.questions.map((q, k) => <li><button type="button" aria-pressed={k === 0 ? 'true' : 'false'}>{q.q}</button></li>)}</ul>
+                  <div class="answers" aria-live="polite">
+                    {find.questions.map((q, k) => <div hidden={k > 0}><p class="answer">{q.a}</p><p class="source"><strong>{q.source}</strong><br /><Fragment set:html={q.extract} /></p></div>)}
+                  </div>
+                </div>
+              )}
+              {i === 4 && (
+                <div class="watch" id="watch">
+                  <div class="alert" aria-live="polite"><p></p><p></p></div>
+                  <div class="days" aria-hidden="true">{Array.from({ length: 91 }, () => <i></i>)}</div>
+                  <input type="range" min="0" max="90" value="22" aria-label={watch.label} />
+                  <p class="ends note"><span>{watch.today}</span><span>{watch.end}</span></p>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+  <p class="note after">{tasks.note}</p>
+  <script is:inline type="application/json" id="tasks-text" set:html={strings} />
+</section>
+
+<style>
+  .tasks { container-type: inline-size; display: flex; gap: var(--gap); height: 660px; }
+  .task { position: relative; flex: 1 1 0; overflow: hidden; background: #2a2e33; transition: flex-grow 0.8s var(--ease), flex-basis 0.8s var(--ease), background 0.4s; scroll-margin-top: 104px; }
+  .task:hover { background: #383d44; }
+  .task.on { flex: 0 0 calc((100% - 32px) * 2 / 3 + 16px); background: #fff; color: var(--ink); }
+  .tab { position: absolute; inset: 0; width: 100%; z-index: 2; color: #fff; }
+  .tab span { position: absolute; left: 50%; bottom: 28px; writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); font-size: clamp(22px, 2.2vw, 32px); font-weight: 620; font-stretch: 106%; letter-spacing: -0.025em; line-height: 1; white-space: nowrap; }
+  .tab:focus-visible { outline: 3px solid #fff; outline-offset: -8px; }
+  .on > .tab { pointer-events: none; opacity: 0; }
+  .in { position: absolute; top: 0; left: 0; height: 100%; width: calc((100cqi - 32px) * 2 / 3 + 16px); visibility: hidden; opacity: 0; transition: opacity 0.3s; }
+  .on > .in { visibility: visible; opacity: 1; transition: opacity 0.45s 0.4s; }
+  .body { height: 100%; padding: 36px 40px 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.72fr); gap: 40px; }
+  .t { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+  .t h3 { font-size: clamp(34px, 3.6vw, 52px); letter-spacing: -0.035em; line-height: 1; margin-top: -0.08em; }
+  .lead { font-weight: 600; font-size: 20px; line-height: 1.25; letter-spacing: -0.015em; margin-bottom: 12px; }
+  .more { color: var(--grey); }
+  .do { position: relative; display: flex; flex-direction: column; font-size: 16px; line-height: 1.35; }
+  .prompt { font-size: 18px; font-weight: 600; letter-spacing: -0.012em; margin-bottom: 14px; }
+
+  /* Trier */
+  .sort { position: relative; flex: 1; display: grid; grid-template-columns: minmax(0, 1.15fr) 70px minmax(0, 1fr); }
+  .sort svg { width: 100%; height: calc(100% + 8px); margin: -4px 0; overflow: visible; }
+  .sort path { stroke: #a9adb3; stroke-width: 2; transition: stroke 0.3s; }
+  .sort path.on { stroke: var(--ink); }
+  .sort path.on.you { stroke: var(--cobalt); }
+  .sort ul { display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .sort button, .sort ul:last-of-type li { width: 100%; height: 100%; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; font-weight: 600; line-height: 1.25; background: var(--ground); transition: background 0.3s, color 0.3s; }
+  .sort button:is(:hover, [aria-pressed='true']) { background: var(--ink); color: #fff; }
+  .sort small { display: none; margin-top: 4px; font-size: 14px; font-weight: 400; line-height: 1.3; }
+  .sort li.got { background: var(--pale); }
+  .sort li.got small { display: block; }
+  .sort li.got.you { background: var(--cobalt); color: #fff; }
+  .dot { position: absolute; left: 0; top: 0; width: 9px; height: 34px; margin: -17px 0 0 -4px; background: var(--ink); opacity: 0; }
+
+  /* Vérifier */
+  .gaps { position: relative; flex: 1; display: flex; align-items: center; gap: 1.2%; min-height: 200px; }
+  .gaps i { position: relative; flex: 1; height: 100%; }
+  .gaps i::before { content: ''; position: absolute; left: 0; right: 0; height: calc(var(--v) * 4.7%); background: #a9adb3; transition: background 0.2s; }
+  .gaps .up::before { bottom: 50%; }
+  .gaps .down::before { top: 50%; }
+  .gaps .x::before { background: var(--cobalt); }
+  .gaps u { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--ink); z-index: 1; }
+  .gaps::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1px; background: var(--ink); }
+  .range { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; align-items: center; margin-top: 12px; }
+  .range label { font-weight: 600; }
+  .range output { min-width: 3.2em; text-align: right; font-size: 32px; font-weight: 620; font-stretch: 106%; letter-spacing: -0.03em; }
+  .range input, .range p { grid-column: 1 / -1; }
+
+  /* Compléter */
+  .stack { position: absolute; inset: 0; perspective: 1500px; }
+  .pile { position: absolute; left: 50%; top: 50%; width: 250px; height: 344px; margin: -226px 0 0 -118px; transform-style: preserve-3d; transform: rotateX(56deg) rotateZ(-38deg); }
+  .pile i { position: absolute; inset: 0; padding: 18px; display: flex; flex-direction: column; gap: 9px; background: #fff; box-shadow: 0 0 0 1px #c4c7cb; transform: translateZ(calc(var(--n) * 21px - 96px)); transition: transform 0.8s var(--ease) calc(var(--n) * 30ms), background 0.4s, box-shadow 0.4s; }
+  .pile i:last-child::before { content: ''; height: 7px; width: 54%; background: var(--ink); }
+  .pile i:last-child::after { content: ''; height: 170px; background: repeating-linear-gradient(#d5d6d8 0 5px, transparent 5px 15px); }
+  .task:not(.on) .pile i, .full .pile i { transform: translateZ(calc(var(--n) * 6px - 40px)); }
+  .pile .x { background: #dfe8fa; box-shadow: 0 0 0 2.5px var(--cobalt); }
+  .full .pile .x { background: #fff; box-shadow: 0 0 0 1px #c4c7cb; }
+  .bubble { position: absolute; left: 0; bottom: 0; z-index: 2; max-width: 290px; padding: 14px 16px 16px; background: var(--cobalt); color: #fff; font-weight: 600; transition: background 0.4s; }
+  .bubble button { display: block; margin-top: 10px; min-height: 44px; padding: 0 14px; background: #fff; color: var(--cobalt); }
+  .bubble button:hover { background: #e7eefb; }
+  .bubble button:focus-visible { outline-color: #fff; }
+  .full .bubble { background: var(--ink); }
+  .full .bubble button { color: var(--ink); }
+
+  /* Retrouver */
+  .find { flex: 1; display: flex; flex-direction: column; gap: 22px; }
+  .find ul { display: grid; gap: 6px; }
+  .find button { width: 100%; padding: 11px 14px; background: var(--ground); font-weight: 600; }
+  .find button:hover { background: #e3e4e6; }
+  .find button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+  .answers { flex: 1; display: grid; }
+  .answers > div { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+  .answer { font-size: clamp(19px, 1.7vw, 24px); font-weight: 600; line-height: 1.25; letter-spacing: -0.018em; }
+  .source { background: var(--ground); padding: 22px 24px 24px; color: var(--grey); }
+  .source strong, .source :global(mark) { color: var(--ink); }
+
+  /* Surveiller */
+  .watch { flex: 1; display: flex; flex-direction: column; }
+  .alert { min-height: 96px; margin-bottom: 12px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: center; background: var(--ground); line-height: 1.3; }
+  .alert p:first-child { font-size: 18px; font-weight: 600; }
+  .alert.x { background: var(--cobalt); color: #fff; }
+  .days { flex: 1; min-height: 150px; display: flex; align-items: flex-end; gap: 2px; }
+  .days i { flex: 1; height: 9%; background: #c4c7cb; transition: background 0.2s, height 0.3s; }
+  .days .e { height: 64%; background: var(--ink); }
+  .days .past { opacity: 0.4; }
+  .days .here { height: 26%; background: var(--ink); }
+  .days .x { height: 100%; background: var(--cobalt); }
+  .ends { display: flex; justify-content: space-between; }
+
+  @media (max-width: 860px) {
+    .tasks { flex-direction: column; height: auto; gap: 10px; }
+    .task, .task.on { flex: none; }
+    .tab { position: relative; inset: auto; display: block; height: 64px; }
+    .tab span { writing-mode: horizontal-tb; transform: none; left: 20px; bottom: auto; top: 20px; font-size: 24px; }
+    .on > .tab { display: none; }
+    .in { position: static; width: 100%; height: auto; display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.7s var(--ease), opacity 0.3s; }
+    .on > .in { grid-template-rows: 1fr; }
+    .body { height: auto; overflow: hidden; padding: 0 20px; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .on .body { padding: 24px 20px; }
+    .do { min-height: 430px; }
+    .pile { scale: 0.68; top: 40%; }
+  }
+  @media (max-width: 560px) {
+    .sort { grid-template-columns: minmax(0, 1.2fr) 34px minmax(0, 1fr); }
+    .sort button, .sort ul:last-of-type li { padding: 8px 10px; font-size: 15px; }
+  }
+  /* Sans JavaScript : tout est ouvert, l'un sous l'autre. */
+  @media (scripting: none) {
+    .tasks { flex-direction: column; height: auto; }
+    .task, .task.on { flex: none; background: #fff; color: var(--ink); }
+    .tab { display: none; }
+    .task .in { display: block; position: static; width: 100%; height: auto; visibility: visible; opacity: 1; }
+    .task .body { height: auto; padding: 28px 24px; }
+    .do { min-height: 420px; }
+    .find [hidden] { display: flex !important; }
+  }
+</style>
+
+<script>
+  import '../scripts/tasks.ts';
+</script>

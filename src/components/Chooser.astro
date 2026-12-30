@@ -1,0 +1,75 @@
+---
+/** Deux questions, un conseil, les trois offres. */
+import type { Lang } from '../i18n/routes.ts';
+import { url } from '../i18n/routes.ts';
+import { price } from '../i18n/text.ts';
+import { content } from '../content/index.ts';
+import { PRICES } from '../config.ts';
+import Steps from './Steps.astro';
+
+const { lang } = Astro.props as { lang: Lang };
+const { offers: o } = content(lang).custom;
+const amounts = [PRICES.diagnosis, PRICES.automation, PRICES.system].map((p) => price(p, lang));
+const advice = o.advice.map((a, i) => a.replace('{p}', amounts[i]!));
+---
+<div class="opens" style="--under:#fff;--bar:var(--cobalt)">
+  <section class="band blue on-dark" id="prix">
+    <div class="head"><h2>{o.title}</h2><p>{o.text}</p></div>
+    <form class="choose" id="choose" data-advice={JSON.stringify(advice)}>
+      <fieldset>
+        <legend>{o.q1}</legend>
+        <div>{o.a1.map((x, i) => <label><input type="radio" name="tache" value={i} data-as={x.as} checked={i === 1} /><span>{x.text}</span></label>)}</div>
+      </fieldset>
+      <fieldset>
+        <legend>{o.q2}</legend>
+        <div>{o.a2.map((x, i) => <label><input type="radio" name="ou" value={x.offer} checked={i === 0} /><span>{x.text}</span></label>)}</div>
+      </fieldset>
+      <p class="advice" aria-live="polite">
+        <span data-advice-text>{advice[1]!.replace('{as}', o.a1[1]!.as)}</span>
+        <span data-advice-lawyers hidden>{o.adviceLawyers} <a href={url('lawyers', lang)}>{o.adviceLawyersLink}</a></span>
+      </p>
+    </form>
+    <Steps lang={lang} full />
+  </section>
+</div>
+
+<style>
+  .choose { display: grid; grid-template-columns: var(--thirds); gap: 40px var(--gap); margin-bottom: clamp(32px, 3.4vw, 48px); }
+  fieldset { border: 0; }
+  fieldset:first-child { grid-column: span 2; max-width: 720px; }
+  legend { padding: 0; margin-bottom: 14px; font-size: 22px; font-weight: 600; letter-spacing: -0.018em; }
+  fieldset div { display: flex; flex-wrap: wrap; gap: 8px; }
+  label { position: relative; cursor: pointer; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  label span { display: block; min-height: 46px; padding: 11px 16px; font-weight: 600; line-height: 1.4; box-shadow: inset 0 0 0 1.5px #8fb0f0; transition: background 0.2s; }
+  label:hover span { background: #2a5dc9; }
+  input:checked + span { background: #fff; color: var(--cobalt); box-shadow: none; }
+  input:focus-visible + span { outline: 3px solid #fff; outline-offset: 3px; }
+  .advice { grid-column: 1 / -1; min-height: 2.2em; font-size: clamp(26px, 2.8vw, 42px); font-weight: 600; font-stretch: 104%; line-height: 1.1; letter-spacing: -0.032em; text-wrap: balance; }
+  .advice a { text-underline-offset: 8px; text-decoration-thickness: 3px; }
+  @media (max-width: 860px) {
+    .choose { grid-template-columns: minmax(0, 1fr); }
+    fieldset:first-child { grid-column: auto; }
+  }
+  @media (scripting: none) { .choose { display: none; } }
+</style>
+
+<script>
+  const form = document.getElementById('choose') as HTMLFormElement;
+  const advice = JSON.parse(form.dataset.advice!) as string[];
+  const text = form.querySelector<HTMLElement>('[data-advice-text]')!;
+  const lawyers = form.querySelector<HTMLElement>('[data-advice-lawyers]')!;
+  const steps = document.querySelectorAll('#prix .steps > li');
+  const show = () => {
+    const task = form.querySelector<HTMLInputElement>('[name=tache]:checked')!;
+    const offer = Number(form.querySelector<HTMLInputElement>('[name=ou]:checked')!.value);
+    const law = !task.dataset.as;
+    text.textContent = advice[offer]!.replace('{as}', task.dataset.as!);
+    text.hidden = law;
+    lawyers.hidden = !law;
+    steps.forEach((s, i) => s.classList.toggle('on', !law && i === offer));
+  };
+  form.addEventListener('change', show);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  show();
+</script>

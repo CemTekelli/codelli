@@ -1,5 +1,23 @@
-/** Calendly booking URL — update here to change it everywhere */
-export const CALENDLY_URL = 'https://calendly.com/cem-tkl98/30min';
+/** Réglages communs du site. Une seule source pour chaque information. */
+export const SITE = 'https://codelli.tech';
 
-/** Calendly URL with Codelli brand color, for embedded widgets */
-export const CALENDLY_URL_BRANDED = `${CALENDLY_URL}?hide_gdpr_banner=1&primary_color=FF6B35`;
+export const COMPANY = {
+  name: 'Codelli',
+  founder: 'Cem Tekelli',
+  email: 'info@codelli.tech',
+  phone: '+32 472 62 84 30',
+  phoneHref: 'tel:+32472628430',
+  /** Numéro d'entreprise (BCE) */
+  number: '1006.208.714',
+  linkedin: 'https://www.linkedin.com/company/codelli-engineering/',
+  instagram: 'https://www.instagram.com/codelli.tech/',
+} as const;
+
+/** Prix hors TVA, en euros. Repris par les pages, les données structurées et llms.txt. */
+export const PRICES = { diagnosis: 2500, automation: 8000, system: 25000, care: 500 } as const;
+
+export const CALENDLY = 'https://calendly.com/cem-tkl98/30min';
+
+/** Google Tag Manager. Chargé seulement après accord, voir src/scripts/consent.ts. */
+export const GTM = 'GTM-N6J49WQW';
+export const CONSENT_KEY = 'codelli_cookie_consent';

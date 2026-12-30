@@ -1,0 +1,9 @@
+---
+import type { PageProps } from '../i18n/paths.ts';
+import { pagePaths } from '../i18n/paths.ts';
+import Privacy from '../views/Privacy.astro';
+
+export const getStaticPaths = () => pagePaths('privacy').map(({ params, props }) => ({ params: { privacy: params.path }, props }));
+const { lang } = Astro.props as PageProps;
+---
+<Privacy lang={lang} />

@@ -1,0 +1,24 @@
+/* Textes longs : articles et page de confidentialité. */
+.prose { max-width: 42em; }
+.prose > :first-child { margin-top: 0; }
+.prose h2 { margin: 1.9em 0 0.7em; font-size: clamp(27px, 2.6vw, 38px); line-height: 1.08; letter-spacing: -0.032em; }
+.prose h3 { margin: 1.8em 0 0.5em; font-size: clamp(20px, 1.6vw, 23px); font-stretch: 102%; line-height: 1.25; letter-spacing: -0.018em; }
+.prose p, .prose ul, .prose ol { margin-bottom: 1.1em; }
+.prose ul li, .prose ol li { position: relative; padding: 0.24em 0 0.24em 1.5em; }
+.prose ul li::before { content: ''; position: absolute; left: 0; top: 0.56em; width: 6px; height: 0.95em; background: var(--ink); }
+.prose ol { counter-reset: n; }
+.prose ol li { counter-increment: n; padding-left: 1.9em; }
+.prose ol li::before { content: counter(n); position: absolute; left: 0; font-weight: 600; }
+.prose a { text-underline-offset: 4px; color: var(--cobalt); }
+.prose a:hover { color: var(--cobalt-dark); text-decoration-thickness: 2px; }
+.prose blockquote { margin: 1.6em 0; padding: 4px 0 4px 22px; border-left: 9px solid var(--ink); }
+.prose blockquote p:last-child { margin: 0; }
+.prose code { font: 0.92em/1.4 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; background: var(--ground); padding: 2px 5px; overflow-wrap: anywhere; }
+.prose pre { overflow-x: auto; margin: 1.6em 0; padding: 18px 20px; background: var(--ink) !important; color: #fff; font-size: 15px; line-height: 1.55; }
+.prose pre code { background: none; padding: 0; overflow-wrap: normal; }
+.prose .scroll { overflow-x: auto; margin: 1.6em 0; }
+.prose table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 16px; line-height: 1.4; }
+.prose caption { padding-bottom: 10px; text-align: left; font-weight: 600; }
+.prose th, .prose td { padding: 11px 16px 11px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.prose th { font-weight: 600; border-bottom-color: #8b9097; }
+.prose table code { white-space: nowrap; }

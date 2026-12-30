@@ -1,0 +1,9 @@
+---
+import type { PageProps } from '../i18n/paths.ts';
+import { pagePaths } from '../i18n/paths.ts';
+import Booking from '../views/Booking.astro';
+
+export const getStaticPaths = () => pagePaths('booking').map(({ params, props }) => ({ params: { booking: params.path }, props }));
+const { lang } = Astro.props as PageProps;
+---
+<Booking lang={lang} />

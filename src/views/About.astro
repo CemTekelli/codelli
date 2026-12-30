@@ -1,0 +1,69 @@
+---
+import type { Lang } from '../i18n/routes.ts';
+import { PAGES, url } from '../i18n/routes.ts';
+import { content } from '../content/index.ts';
+import { COMPANY } from '../config.ts';
+import { breadcrumb, organization, person } from '../schema.ts';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+
+const { lang } = Astro.props as { lang: Lang };
+const { site, about: c } = content(lang);
+/** Code-barres du billet : dessin fixe. */
+const bars = (() => { const out: { y: number; h: number }[] = []; let y = 0; for (let i = 0; y < 130; i++) { const x = Math.sin(i * 381.3 + 11.7) * 43758.5; const h = 1 + Math.floor((x - Math.floor(x)) * 5); if (i % 2 === 0) out.push({ y, h }); y += h; } return out; })();
+---
+<Base
+  lang={lang}
+  paths={PAGES.about}
+  page="about"
+  {...c.meta}
+  data={[organization(lang), { ...person(lang), sameAs: [COMPANY.linkedin] }, breadcrumb(lang, site.nav.about, url('about', lang))]}
+>
+  <PageHead title={c.title} text={c.text}>
+    <a class="btn" href={url('booking', lang)}><span>{site.book}</span></a>
+  </PageHead>
+
+  <section class="band white">
+    <div class="principles">
+      <h2>{c.principles.title}</h2>
+      <ul>{c.principles.items.map((x) => <li><h3>{x.name}</h3><p>{x.text}</p></li>)}</ul>
+    </div>
+    <div class="pair">
+      <div class="me ink on-dark">
+        <h3>{c.before.title}</h3>
+        <p>{c.before.text}</p>
+      </div>
+      <div class="noctix">
+        <div><h3>{c.noctix.title}</h3><p>{c.noctix.text}</p></div>
+        <div class="ticket" aria-hidden="true">
+          <div><b>{c.noctix.ticket}</b><span class="note">{c.noctix.ticketNote}</span></div>
+          <svg viewBox="0 0 68 130" preserveAspectRatio="none">{bars.map((b) => <rect y={b.y} width="68" height={b.h} fill="#17191C" />)}</svg>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .principles { display: grid; grid-template-columns: var(--thirds); gap: 40px var(--gap); align-items: start; }
+  .principles h2 { font-size: clamp(32px, 3.3vw, 52px); padding-right: 24px; }
+  .principles ul { grid-column: span 2; border-bottom: 1px solid var(--line); }
+  .principles li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px var(--gap); align-items: baseline; padding: 24px 0 26px; border-top: 1px solid var(--line); }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(64px, 7vw, 112px); }
+  .pair > div { position: relative; overflow: hidden; min-height: 400px; padding: clamp(28px, 3.4vw, 48px); display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+  .pair h3 { max-width: 11em; font-size: clamp(26px, 2.9vw, 42px); line-height: 1.06; letter-spacing: -0.034em; }
+  .me { border-radius: clamp(90px, 12vw, 200px) 0 0 clamp(90px, 12vw, 200px); padding-left: clamp(60px, 7.4vw, 110px) !important; justify-content: center !important; }
+  .me p { max-width: 24em; color: #c4c7cb; }
+  .noctix { background: var(--pale); }
+  .noctix p { max-width: 25em; margin-top: 12px; }
+  .ticket { align-self: flex-end; width: min(400px, 100%); display: grid; grid-template-columns: minmax(0, 1fr) 96px; background: #fff; transform: rotate(-4deg) translate(12px, 4px); box-shadow: 0 14px 30px -18px rgb(23 25 28 / 0.45); }
+  .ticket > div { padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 34px; }
+  .ticket b { font-size: 24px; font-weight: 620; letter-spacing: -0.025em; }
+  .ticket svg { width: 96px; height: 100%; padding: 14px; border-left: 2px dashed #c4c7cb; }
+  @media (max-width: 860px) {
+    .principles, .pair { grid-template-columns: minmax(0, 1fr); }
+    .principles ul { grid-column: auto; }
+    .pair > div { min-height: 300px; }
+  }
+  @media (max-width: 560px) { .principles li { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,116 @@
+---
+import type { Lang } from '../i18n/routes.ts';
+import { PAGES, url } from '../i18n/routes.ts';
+import { content } from '../content/index.ts';
+import { CALENDLY } from '../config.ts';
+import { breadcrumb, organization } from '../schema.ts';
+import Base from '../layouts/Base.astro';
+
+const { lang } = Astro.props as { lang: Lang };
+const { site, booking: c } = content(lang);
+const { form: f, calendar } = c;
+const frame = `${CALENDLY}?embed_domain=codelli.tech&embed_type=Inline&primary_color=0b46b8&text_color=17191c`;
+---
+<Base
+  lang={lang}
+  paths={PAGES.booking}
+  page="booking"
+  {...c.meta}
+  under="#fff"
+  quietFooter
+  data={[organization(lang), breadcrumb(lang, site.book, url('booking', lang))]}
+>
+  <section class="top">
+    <div class="words">
+      <h1>{c.title}</h1>
+      <p class="lead">{c.text}</p>
+      <p>{c.who}</p>
+    </div>
+    <div class="slot" id="calendrier">
+      <div class="sheet">
+        <h2>{calendar.title}</h2>
+        <p>{calendar.duration}</p>
+        <a class="btn" id="open-calendar" href={CALENDLY} data-frame={frame} data-title={calendar.frame} rel="noopener"><span>{calendar.open}</span></a>
+        <p class="note">{calendar.note}</p>
+      </div>
+      <p class="note outside" hidden><a href={CALENDLY} target="_blank" rel="noopener">{calendar.outside}</a></p>
+    </div>
+  </section>
+
+  <section class="band white notes">
+    <div><h2>{c.prepare.title}</h2><ol>{c.prepare.items.map((x) => <li>{x}</li>)}</ol></div>
+    <div><h2>{c.after.title}</h2><p>{c.after.text}</p></div>
+  </section>
+
+  <section class="band write" id="ecrire">
+    <h2>{f.title}</h2>
+    <div>
+      <form name="contact" method="POST" action={url('booking', lang, '#message-envoye')} data-netlify="true" netlify-honeypot="bot-field" id="contact" data-errors={JSON.stringify(f.errors)} data-sending={f.sending}>
+        <input type="hidden" name="form-name" value="contact" />
+        <input type="hidden" name="langue" value={lang} />
+        <p class="trap"><label>{f.trap} <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+        <p><label for="name">{f.name}</label><input id="name" name="name" autocomplete="name" required maxlength="120" aria-describedby="name-error" /><span class="error" id="name-error"></span></p>
+        <p><label for="email">{f.email}</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="email-error" /><span class="error" id="email-error"></span></p>
+        <p><label for="company">{f.company} <span class="note">({f.optional})</span></label><input id="company" name="company" autocomplete="organization" maxlength="160" /></p>
+        <p><label for="message">{f.message}</label><textarea id="message" name="message" rows="5" required maxlength="5000" aria-describedby="message-error"></textarea><span class="error" id="message-error"></span></p>
+        <div class="send">
+          <button class="btn" type="submit"><span>{f.send}</span></button>
+          <a class="note" href={url('privacy', lang, '#donnees')}>{f.privacy}</a>
+        </div>
+        <p class="failed" role="alert" hidden>{f.failed}</p>
+      </form>
+      <p class="sent" id="message-envoye" tabindex="-1">{f.sent}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px clamp(32px, 5vw, 80px); align-items: start; padding: clamp(128px, 19vh, 190px) var(--side) clamp(64px, 7vw, 112px); }
+  h1 { font-size: clamp(40px, 4.9vw, 80px); }
+  .words p { max-width: 32em; margin-top: 18px; }
+  .words .lead { margin-top: clamp(24px, 2.6vw, 38px); font-size: clamp(18px, 1.5vw, 22px); line-height: 1.42; }
+  .sheet { padding: clamp(28px, 3.2vw, 46px); background: #fff; border-left: 11px solid var(--cobalt); }
+  .sheet h2 { font-size: clamp(28px, 2.9vw, 42px); margin-bottom: 10px; }
+  .sheet .btn { margin: 30px 0 18px; }
+  .sheet .note { max-width: 30em; }
+  .slot :global(iframe) { display: block; width: 100%; height: 720px; border: 0; background: #fff; }
+  .outside { margin-top: 12px; }
+  .outside a { display: inline-block; padding: 8px 0; text-underline-offset: 4px; }
+  .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px var(--gap); }
+  .notes h2 { font-size: clamp(30px, 3.4vw, 52px); margin-bottom: 26px; }
+  .notes p { max-width: 30em; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; }
+  .notes ol { max-width: 34em; border-bottom: 1px solid var(--line); }
+  .notes li { padding: 15px 0; border-top: 1px solid var(--line); }
+  .write { display: grid; grid-template-columns: var(--thirds); gap: 40px var(--gap); align-items: start; }
+  .write h2 { font-size: clamp(34px, 4vw, 60px); }
+  .write > div { grid-column: span 2; max-width: 680px; }
+  form { display: grid; gap: 22px; }
+  .trap { position: absolute; left: -9999px; }
+  form label { display: block; margin-bottom: 8px; font-weight: 600; }
+  form label .note { font-weight: 400; font-size: 15px; }
+  form input:not([type='hidden']), form textarea { width: 100%; min-height: 52px; padding: 12px 14px; font: inherit; color: inherit; background: #fff; border: 1.5px solid #82878f; border-radius: 0; scroll-margin-top: 60px; }
+  form textarea { resize: vertical; field-sizing: content; min-height: 150px; }
+  form :is(input, textarea):focus-visible { outline-offset: 0; border-color: var(--cobalt); }
+  form [aria-invalid='true'] { border-color: var(--alert); box-shadow: inset 6px 0 0 var(--alert); padding-left: 20px; }
+  .error { display: block; color: var(--alert); font-weight: 600; font-size: 16px; }
+  .error:not(:empty) { margin-top: 6px; }
+  .send { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+  .send .note { padding: 10px 0; font-size: 15px; text-underline-offset: 4px; }
+  .failed { padding: 16px 18px; background: #fff; border-left: 9px solid var(--alert); font-weight: 600; }
+  .sent { display: none; padding: clamp(24px, 3vw, 40px); background: #fff; border-left: 11px solid var(--ink); font-size: clamp(22px, 2.2vw, 32px); font-weight: 600; line-height: 1.2; letter-spacing: -0.024em; }
+  /* Sans JavaScript, Netlify renvoie sur cette page avec l'ancre : le message s'affiche quand même. */
+  .sent:target, .sent.on { display: block; }
+  form:has(+ .sent:target) { display: none; }
+  @media (max-width: 960px) {
+    .top, .notes, .write { grid-template-columns: minmax(0, 1fr); }
+    .write > div { grid-column: auto; }
+  }
+  @media (max-width: 560px) {
+    .slot { margin-inline: calc(var(--side) * -0.5); }
+    .slot :global(iframe) { height: 860px; }
+  }
+</style>
+
+<script>
+  import '../scripts/booking.ts';
+</script>

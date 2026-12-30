@@ -1,0 +1,23 @@
+---
+import type { Lang } from '../i18n/routes.ts';
+import { content } from '../content/index.ts';
+
+const { lang } = Astro.props as { lang: Lang };
+const { method: m } = content(lang).custom;
+---
+<section class="band white" id="methode">
+  <div class="head"><h2>{m.title}</h2><p>{m.text}</p></div>
+  <ol>
+    {m.steps.map((s) => <li><h3>{s.name}</h3><p class="you"><b>{m.you}</b>{s.you}</p><p><b>{m.us}</b>{s.us}</p></li>)}
+  </ol>
+</section>
+
+<style>
+  li { display: grid; grid-template-columns: var(--thirds); gap: 12px var(--gap); padding: 26px 0 28px; border-top: 1px solid var(--line); }
+  li:last-child { border-bottom: 1px solid var(--line); }
+  h3 { font-size: clamp(26px, 3vw, 44px); letter-spacing: -0.034em; }
+  li p { padding-right: 32px; }
+  b { display: block; }
+  .you b { color: var(--cobalt); }
+  @media (max-width: 700px) { li { grid-template-columns: minmax(0, 1fr); } }
+</style>

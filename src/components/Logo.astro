@@ -1,0 +1,36 @@
+---
+/** Le logotype. Il s’ouvre au survol ; la version « giant » du pied de page s’ouvre au défilement. */
+interface Props {
+  class?: string;
+}
+const { class: name } = Astro.props;
+const clip = `logo-${Math.random().toString(36).slice(2, 8)}`;
+---
+<svg class:list={['logo', name]} viewBox="0 -2.5 752.37 185" fill="currentColor" aria-hidden="true" focusable="false">
+  <defs><clipPath id={clip}><rect class="r" x="-1399.13" y="-20" width="2000" height="240"></rect></clipPath></defs>
+  <path d="M88 180H140V149.64H88C56.73 149.64 35.88 125.78 35.88 90C35.88 54.22 56.73 30.36 88 30.36H140V0H88C36.96 0 0 37.8 0 90C0 142.2 36.96 180 88 180Z"></path>
+  <g clip-path={`url(#${clip})`}><path d="M219.79 182.34Q241.42 182.34 256.99 173.86Q272.56 165.37 280.98 149.99Q289.4 134.62 289.4 114.15Q289.4 98.1 284.4 85.49Q279.41 72.89 270.21 63.99Q261.02 55.1 248.24 50.48Q235.46 45.87 219.79 45.87Q198.29 45.87 182.62 54.36Q166.95 62.85 158.47 78.16Q150 93.47 150 114.22Q150 130.1 155 142.71Q159.99 155.33 169.25 164.22Q178.51 173.12 191.28 177.73Q204.06 182.34 219.79 182.34ZM219.73 154.63Q211.71 154.63 205.23 151.98Q198.76 149.33 194.19 144.18Q189.62 139.04 187.22 131.5Q184.83 123.96 184.83 114.22Q184.83 100.89 189.12 91.86Q193.4 82.83 201.28 78.15Q209.16 73.47 219.79 73.47Q227.92 73.47 234.33 76.12Q240.75 78.77 245.29 83.98Q249.83 89.19 252.22 96.75Q254.62 104.32 254.62 114.15Q254.62 127.17 250.36 136.25Q246.11 145.33 238.26 149.98Q230.42 154.63 219.73 154.63ZM358.97 182.39Q375.54 182.39 387.2 175.37Q398.86 168.35 403.53 157H405.29L406.45 180H439.3V0H404.77V71.16H403.29Q400.11 63.35 393.7 57.67Q387.29 51.99 378.46 48.88Q369.64 45.78 359.07 45.78Q341.84 45.78 328.86 53.95Q315.88 62.13 308.64 77.42Q301.4 92.72 301.4 114.07Q301.4 129.98 305.5 142.65Q309.61 155.33 317.25 164.18Q324.9 173.02 335.51 177.71Q346.11 182.39 358.97 182.39ZM370.63 154.93Q359.58 154.93 351.95 149.99Q344.33 145.05 340.41 135.8Q336.49 126.55 336.49 114.07Q336.49 101.28 340.51 92.15Q344.54 83.03 352.27 78.13Q360 73.23 371.15 73.23Q381.58 73.23 389.11 77.76Q396.63 82.3 400.68 90.22Q404.72 98.13 404.72 108.31V119.8Q404.72 129.74 400.78 137.71Q396.84 145.69 389.24 150.31Q381.64 154.93 370.63 154.93ZM522.52 182.33Q539.55 182.33 553.14 177.14Q566.73 171.96 575.43 162.42Q584.14 152.89 586.26 139.68H553.1Q550.65 147.39 542.78 152.1Q534.91 156.81 523.13 156.81Q512.95 156.81 505.27 152.81Q497.58 148.82 493.35 140.97Q489.12 133.11 488.96 121.6H587.41Q589.44 99.23 582.52 82.2Q575.61 65.16 560.34 55.55Q545.06 45.93 521.78 45.93Q501.09 45.93 485.93 54.3Q470.78 62.66 462.54 78.12Q454.3 93.57 454.3 114.89Q454.3 135.17 462.4 150.37Q470.51 165.57 485.78 173.95Q501.05 182.33 522.52 182.33ZM488.92 100.5Q489.73 92.2 493.16 86.02Q497.22 78.72 504.54 74.86Q511.87 71 521.78 71Q531.55 71 538.68 74.63Q545.81 78.26 549.66 85.45Q552.95 91.59 553.24 100.5H488.92Z"></path></g>
+  <path class="c" d="M717.87 180H752.37V48.16H717.87ZM717.87 32.78H752.37V0H717.87Z"></path>
+  <path class="b" d="M661.37 180H695.87V0H661.37Z"></path>
+  <path class="a" d="M604.87 180H639.37V0H604.87Z"></path>
+</svg>
+
+<style is:global>
+  .logo { overflow: visible; }
+  @media (prefers-reduced-motion: no-preference) {
+    a:hover > .logo :is(.a, .b, .c, .r) { animation: 1.3s var(--ease) both; }
+    a:hover > .logo .a, a:hover > .logo .r { animation-name: logo-a; }
+    a:hover > .logo .b { animation-name: logo-b; }
+    a:hover > .logo .c { animation-name: logo-c; }
+    @supports (animation-timeline: view()) {
+      .logo.giant { view-timeline: --giant; }
+      .logo.giant :is(.a, .b, .c, .r) { animation: linear both; animation-timeline: --giant; animation-range: entry 0% cover 48%; }
+      .logo.giant .a, .logo.giant .r { animation-name: logo-a; }
+      .logo.giant .b { animation-name: logo-b; }
+      .logo.giant .c { animation-name: logo-c; }
+    }
+  }
+  @keyframes logo-a { 0% { transform: translateX(-452.47px); } 60%, 100% { transform: none; } }
+  @keyframes logo-b { 0% { transform: translateX(-508.97px); } 60% { transform: translateX(-56.5px); } 86%, 100% { transform: none; } }
+  @keyframes logo-c { 0% { transform: translateX(-565.47px); } 60% { transform: translateX(-113px); } 100% { transform: none; } }
+</style>

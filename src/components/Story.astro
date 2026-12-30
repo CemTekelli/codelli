@@ -1,0 +1,98 @@
+---
+/** Un cas suivi du début à la fin, sur un seul écran : lire, vérifier, préparer. */
+import type { Lang } from '../i18n/routes.ts';
+import { content } from '../content/index.ts';
+
+const { lang } = Astro.props as { lang: Lang };
+const { story } = content(lang).home;
+const { read, check, prepare } = story;
+---
+<section class="band" id="un-cas">
+  <div class="head"><h2>{story.title}</h2><p>{story.text}</p></div>
+  <ol class="story demo" id="story">
+    <li class="read" data-step="1">
+      <div class="t"><h3>{read.title}</h3><p>{read.text}</p></div>
+      <div class="sheet"><p class="top"><b>{read.from}</b><span>{read.when}</span></p><p class="msg" set:html={read.message} /></div>
+    </li>
+    <li class="check" data-step="2">
+      <div class="t"><h3>{check.title}</h3><p>{check.text}</p></div>
+      <ul class="sheet">
+        {check.rows.map((r) => <li><span><b>{r.source}</b>{r.text}</span><em class:list={{ bad: r.bad }}>{r.status}</em></li>)}
+      </ul>
+    </li>
+    <li class="prepare" data-step="3">
+      <div class="t"><h3>{prepare.title}</h3><p>{prepare.text}</p></div>
+      <div class="sheet">
+        <ul>{prepare.rows.map((r) => <li><b>{r.name}</b>{r.text}</li>)}</ul>
+        <div class="decide">
+          <p class="q" aria-live="polite" data-question={prepare.question}>{prepare.question}</p>
+          <div class="acts">
+            <button class="act" type="button" data-say={prepare.doneYes}>{prepare.yes}</button>
+            <button class="act empty" type="button" data-say={prepare.doneNo}>{prepare.no}</button>
+          </div>
+          <button class="act empty again" type="button" hidden>{prepare.again}</button>
+        </div>
+      </div>
+    </li>
+  </ol>
+  <p class="note after">{story.note}</p>
+</section>
+
+<style>
+  .story { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 24px var(--gap); }
+  .story > li { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+  .t p { margin-top: 8px; max-width: 24em; }
+  h3 { font-size: clamp(28px, 2.9vw, 44px); font-stretch: 110%; letter-spacing: -0.036em; }
+  .sheet { background: #fff; padding: 26px 28px 28px; min-height: 330px; }
+  /* Lire : le C. Vérifier : la feuille. Préparer : la barre bleue, c'est à vous. */
+  .read .sheet { border-radius: 130px 0 0 130px; padding-left: clamp(60px, 5.6vw, 84px); display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+  .top { display: flex; justify-content: space-between; gap: 16px; }
+  .top span { color: var(--grey); white-space: nowrap; }
+  .msg { font-size: clamp(18px, 1.45vw, 21px); line-height: 1.52; }
+  .msg :global(mark) { font-weight: 400; background: linear-gradient(var(--pale), var(--pale)) 0 0 / 100% 100% no-repeat; }
+  .check .sheet { display: grid; grid-template-rows: repeat(3, 1fr); padding-block: 10px; }
+  .check .sheet li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; }
+  .check .sheet li + li { border-top: 1px solid var(--line); }
+  .check b, .prepare li b { display: block; }
+  em { flex: none; font-style: normal; font-weight: 600; color: var(--grey); }
+  em.bad { color: var(--alert); }
+  .prepare .sheet { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; border-left: 11px solid var(--cobalt); padding: 10px 0 0; transition: border-color 0.4s; }
+  .prepare ul { padding: 0 26px 0 24px; }
+  .prepare li { padding: 12px 0; }
+  .prepare li + li { border-top: 1px solid var(--line); }
+  .decide { background: #eaf0fb; padding: 20px 24px 24px; }
+  .decide .q { font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; margin-bottom: 14px; }
+  .prepare.settled .sheet { border-color: var(--ink); }
+  .prepare.settled .decide { background: var(--ground); }
+
+  /* À l'arrivée, l'agent travaille une fois sous vos yeux : surlignage, contrôles, préparation. */
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .story:not(.run) .msg :global(mark) { background-size: 0 100%; }
+    .story:not(.run) :is(em, .prepare .sheet > *) { opacity: 0; }
+    .story.run .msg :global(mark) { transition: background-size 0.55s var(--ease); }
+    .story.run .msg :global(mark:nth-of-type(2)) { transition-delay: 0.45s; }
+    .story.run .msg :global(mark:nth-of-type(3)) { transition-delay: 0.9s; }
+    .story.run em { transition: opacity 0.3s; transition-delay: calc(1.5s + var(--i, 0) * 0.35s); }
+    .check li:nth-child(2) em { --i: 1; }
+    .check li:nth-child(3) em { --i: 2; }
+    .story.run .prepare .sheet > * { transition: opacity 0.4s 2.7s; }
+    .story.run .prepare .sheet > .decide { transition-delay: 3.1s; }
+  }
+  @media (max-width: 1080px) {
+    .story { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 44px; }
+    .story > li { grid-row: auto; grid-template-rows: auto; gap: 18px; }
+    .sheet { min-height: 0; }
+    .read .sheet { border-radius: 90px 0 0 90px; padding: 34px 24px 34px 52px; }
+  }
+</style>
+
+<script>
+  import { settleOnClick } from '../scripts/decide.ts';
+  const story = document.getElementById('story')!;
+  new IntersectionObserver((entries, io) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    story.classList.add('run');
+    io.disconnect();
+  }, { threshold: 0.35 }).observe(story.querySelector('.read')!);
+  settleOnClick(story.querySelector<HTMLElement>('.prepare')!);
+</script>

@@ -1,0 +1,162 @@
+/* Codelli. Deux formes, celles du logo : le panneau arrondi à gauche (C) et la barre (l).
+   Barre noire : c'est réglé. Barre cobalt : c'est à vous. */
+@font-face {
+  font-family: 'Codelli Sans';
+  src: url('../assets/fonts/codelli-sans.woff2') format('woff2');
+  font-weight: 400 650;
+  font-stretch: 100% 110%;
+  font-display: swap;
+}
+/* Même encombrement que Codelli Sans : rien ne bouge quand la police arrive. */
+@font-face {
+  font-family: 'Codelli Repli';
+  src: local('Arial'), local('Liberation Sans'), local('Helvetica');
+  size-adjust: 108%;
+  ascent-override: 101%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+:root {
+  color-scheme: light;
+  --ink: #17191c;
+  --cobalt: #0b46b8;
+  --cobalt-dark: #08368f;
+  --sky: #a9c6ff;
+  --pale: #c9d7f2;
+  --ground: #eeeeec;
+  --grey: #5b5f66;
+  --line: #d5d6d8;
+  --alert: #a3261b;
+  --ease: cubic-bezier(0.65, 0, 0.1, 1);
+  --side: clamp(20px, 4.4vw, 64px);
+  --gap: 16px;
+  --pad: clamp(80px, 9.4vw, 148px);
+  --h2: clamp(36px, 5.2vw, 80px);
+  --thirds: repeat(3, minmax(0, 1fr));
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 104px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 17px/1.5 'Codelli Sans', 'Codelli Repli', system-ui, sans-serif;
+  overflow-x: clip;
+}
+h1, h2, h3, h4, p, ol, ul, dl, dd, figure, blockquote, fieldset { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+h1, h2, h3, h4 { text-wrap: balance; }
+h1 { font-size: clamp(42px, min(7.1vw, 12.4vh), 124px); font-weight: 650; font-stretch: 110%; line-height: 0.96; letter-spacing: -0.046em; }
+h2 { font-size: var(--h2); font-weight: 640; font-stretch: 110%; line-height: 0.99; letter-spacing: -0.04em; }
+h3 { font-size: clamp(24px, 2.3vw, 32px); font-weight: 620; font-stretch: 106%; line-height: 1.1; letter-spacing: -0.025em; }
+h4 { font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+img, svg { display: block; }
+[hidden] { display: none !important; }
+strong, b { font-weight: 600; }
+mark { background: var(--pale); color: inherit; font-weight: 600; padding: 2px 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 4px; }
+[tabindex='-1']:focus { outline: none; }
+.on-dark :focus-visible { outline-color: #fff; }
+.on-light :focus-visible { outline-color: var(--cobalt); }
+
+.skip { position: absolute; left: var(--side); top: -100px; z-index: 90; background: #fff; padding: 14px 18px; font-weight: 600; }
+.skip:focus { top: 14px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Sections */
+.band { position: relative; padding: var(--pad) var(--side); }
+.white { background: #fff; }
+.ink { background: var(--ink); color: #fff; }
+.blue { background: var(--cobalt); color: #fff; }
+.head { display: grid; grid-template-columns: var(--thirds); gap: 22px var(--gap); align-items: last baseline; margin-bottom: clamp(36px, 4.4vw, 64px); }
+.head h2 { grid-column: span 2; }
+.head p { max-width: 26em; }
+.note { font-size: 14px; color: var(--grey); }
+.on-dark .note { color: #b3b7bd; }
+.on-dark .on-light .note { color: var(--grey); }
+.after { margin-top: 20px; }
+@media (max-width: 860px) {
+  .head { grid-template-columns: minmax(0, 1fr); }
+  .head h2 { grid-column: auto; }
+}
+
+/* Les sections ont leur propre marge en haut : un lien vers l'une d'elles s'arrête à son bord. */
+.band[id] { scroll-margin-top: -104px; }
+
+/* Bouton : le panneau et la barre. Au survol, la barre avance. */
+.btn { --b: var(--cobalt); display: inline-flex; gap: 4px; flex: none; text-decoration: none; font-weight: 600; color: #fff; white-space: nowrap; }
+.btn span { display: flex; align-items: center; height: 54px; padding: 0 20px 0 28px; border-radius: 27px 0 0 27px; background: var(--b); transition: background 0.2s; }
+.btn::after { content: ''; width: 9px; height: 54px; background: var(--b); transition: transform 0.32s var(--ease), background 0.2s; }
+.btn:hover::after { transform: translateX(7px); }
+.btn:hover { --b: var(--cobalt-dark); }
+.btn.light { --b: var(--sky); color: var(--ink); }
+.btn.light:hover { --b: #c4d8ff; }
+.btn.small span { height: 44px; padding: 0 16px 0 22px; }
+.btn.small::after { height: 44px; width: 7px; }
+.btn[aria-disabled='true'] { pointer-events: none; opacity: 0.6; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
+.link { display: inline-block; font-weight: 600; text-underline-offset: 6px; text-decoration-thickness: 2px; padding: 12px 0; }
+.link:hover { color: var(--cobalt); }
+.on-dark .link:hover { color: var(--sky); }
+
+/* Boutons des démonstrations */
+.act { min-height: 44px; padding: 8px 16px; font-size: 16px; font-weight: 600; line-height: 1.2; text-align: center; background: var(--cobalt); color: #fff; }
+.act:hover { background: var(--cobalt-dark); }
+.act.empty { background: none; color: var(--cobalt); box-shadow: inset 0 0 0 1.5px var(--cobalt); }
+.act.empty:hover { background: var(--cobalt); color: #fff; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.demo :focus-visible { outline-offset: 2px; }
+
+input[type='range'] { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; }
+input[type='range']::-webkit-slider-runnable-track { height: 3px; background: var(--ink); }
+input[type='range']::-moz-range-track { height: 3px; background: var(--ink); }
+input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 15px; height: 38px; margin-top: -18px; background: var(--ink); border: 0; border-radius: 0; }
+input[type='range']::-moz-range-thumb { width: 15px; height: 38px; background: var(--ink); border: 0; border-radius: 0; }
+
+/* Une section colorée s'ouvre comme le symbole : le C, suivi de sa barre. */
+.opens { position: relative; background: var(--under, #fff); }
+.opens::after { content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: 0; background: var(--bar, var(--ink)); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .opens > :first-child { animation: opens linear both; animation-timeline: view(); animation-range: entry 0% entry-crossing 78%; }
+    .opens::after { animation: opens-bar linear both; animation-timeline: view(); animation-range: entry 0% entry-crossing 78%; }
+  }
+}
+@keyframes opens {
+  from { clip-path: inset(0 7.5vw 0 4.4vw round min(50vh, 30vw) 0 0 0); }
+  to { clip-path: inset(0 0 0 0 round 0 0 0 0); }
+}
+@keyframes opens-bar {
+  from { width: 2.6vw; right: 4vw; }
+  70% { width: 1.6vw; right: 0.8vw; }
+  to { width: 0; right: 0; }
+}
+
+/* D'une page à l'autre : une barre cobalt traverse l'écran et découvre la nouvelle page. */
+@view-transition { navigation: auto; }
+::view-transition { background: var(--cobalt); }
+::view-transition-group(root) { animation-duration: 0.72s; }
+::view-transition-image-pair(root) { isolation: auto; }
+::view-transition-old(root) { animation: page-out 0.72s var(--ease) both; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: page-in 0.72s var(--ease) both; mix-blend-mode: normal; }
+@keyframes page-out {
+  from { clip-path: inset(0 0 0 0); }
+  86%, to { clip-path: inset(0 100% 0 0); }
+}
+@keyframes page-in {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  .no-print, header.nav, .cookies { display: none !important; }
+}
+/* Deux sections blanches de suite se lisent comme une seule. */
+.band.white + .band.white { padding-top: 0; }

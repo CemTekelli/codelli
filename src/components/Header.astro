@@ -1,0 +1,128 @@
+---
+import type { Lang, PageKey, Paths } from '../i18n/routes.ts';
+import { HTML_LANG, LANGS, url } from '../i18n/routes.ts';
+import { content } from '../content/index.ts';
+import Logo from './Logo.astro';
+
+interface Props {
+  lang: Lang;
+  paths: Paths;
+  page?: PageKey;
+}
+const { lang, paths, page } = Astro.props;
+const { nav, book, home } = content(lang).site;
+const links = [
+  { href: url('lawyers', lang), text: nav.lawyers, here: page === 'lawyers' },
+  { href: url('custom', lang), text: nav.custom, here: page === 'custom' },
+  { href: url('custom', lang, '#prix'), text: nav.prices, here: false },
+  { href: url('about', lang), text: nav.about, here: page === 'about' },
+];
+---
+<header class="nav" id="nav">
+  <a class="mark" href={url('home', lang)} aria-label={home}><Logo /></a>
+  <nav aria-label={nav.label}>
+    {links.map((l) => <a href={l.href} aria-current={l.here ? 'page' : undefined}>{l.text}</a>)}
+  </nav>
+  <div class="right">
+    <ul class="langs" aria-label={nav.languages}>
+      {LANGS.map((l) => <li><a href={paths[l]} hreflang={HTML_LANG[l]} lang={HTML_LANG[l]} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a></li>)}
+    </ul>
+    <a class="btn small" href={url('booking', lang)}><span>{book}</span></a>
+    <button class="open" type="button" command="show-modal" commandfor="menu" aria-haspopup="dialog">{nav.menu}</button>
+    <a class="open plain" href="#plan">{nav.menu}</a>
+  </div>
+  <span class="progress" aria-hidden="true"><i></i></span>
+</header>
+
+<dialog class="menu on-dark" id="menu" aria-label={nav.menu}>
+  <div class="panel">
+    <div class="top">
+      <a href={url('home', lang)} aria-label={home}><Logo /></a>
+      <button type="button" command="close" commandfor="menu" autofocus>{nav.close}</button>
+    </div>
+    <ul class="big">
+      {links.map((l) => <li><a href={l.href} aria-current={l.here ? 'page' : undefined}>{l.text}</a></li>)}
+    </ul>
+    <div class="bottom">
+      <a class="btn light" href={url('booking', lang)}><span>{book}</span></a>
+      <ul class="langs" aria-label={nav.languages}>
+        {LANGS.map((l) => <li><a href={paths[l]} hreflang={HTML_LANG[l]} lang={HTML_LANG[l]} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .nav { position: fixed; z-index: 40; top: 0; left: 0; right: 0; height: 92px; padding: 0 var(--side); display: flex; align-items: center; justify-content: space-between; gap: 24px; font-weight: 500; transition: transform 0.45s var(--ease); view-transition-name: nav; }
+  .nav::before { content: ''; position: absolute; z-index: -1; inset: 12px calc(var(--side) * 0.5 + 14px) 12px calc(var(--side) * 0.5); background: #fff; border-radius: 34px 0 0 34px; opacity: 0; transition: opacity 0.3s; box-shadow: 0 10px 28px -18px rgb(23 25 28 / 0.4); }
+  .progress { position: absolute; top: 12px; bottom: 12px; right: calc(var(--side) * 0.5); width: 10px; padding: 2px; background: #fff; box-shadow: 0 10px 28px -18px rgb(23 25 28 / 0.4); opacity: 0; transition: opacity 0.3s; }
+  .progress i { display: block; height: 100%; background: var(--ink); transform-origin: 50% 0; }
+  @supports (animation-timeline: scroll()) {
+    .progress i { animation: grow linear both; animation-timeline: scroll(root); }
+  }
+  @keyframes grow { from { transform: scaleY(0); } to { transform: none; } }
+  .nav.stuck::before, .nav.stuck .progress { opacity: 1; }
+  .nav.away:not(:focus-within) { transform: translateY(-104px); }
+  .mark { display: block; padding: 8px 0; }
+  .mark :global(svg) { width: 132px; height: auto; }
+  nav { display: flex; gap: clamp(20px, 2.4vw, 34px); }
+  nav a { position: relative; padding: 12px 0; text-decoration: none; }
+  nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 8px; height: 3px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.35s var(--ease); }
+  nav a:hover::after, nav a[aria-current]::after { transform: none; }
+  .right { display: flex; align-items: center; gap: 28px; margin-right: 14px; }
+  .langs { display: flex; gap: 4px; }
+  .langs a { display: block; padding: 10px 6px; text-decoration: none; color: var(--grey); }
+  .langs a:hover, .langs a[aria-current] { color: var(--ink); }
+  .langs a[aria-current] { font-weight: 600; }
+  .open { display: none; height: 44px; padding: 0 4px; font-weight: 600; align-items: center; }
+  .plain { text-decoration: none; }
+
+  /* Sur un en-tête de page foncé, le menu est blanc tant qu'on n'a pas défilé. */
+  :global(.dark-top) .nav:not(.stuck) { color: #fff; }
+  :global(.dark-top) .nav:not(.stuck) .langs a { color: #b3b7bd; }
+  :global(.dark-top) .nav:not(.stuck) .langs a:is(:hover, [aria-current]) { color: #fff; }
+  :global(.dark-top) .nav:not(.stuck) :focus-visible { outline-color: #fff; }
+  :global(.dark-top) .nav:not(.stuck) .btn { --b: var(--sky); color: var(--ink); }
+
+  @media (max-width: 1100px) {
+    nav { display: none; }
+    button.open { display: flex; }
+    .nav .langs { display: none; }
+    .right { gap: 22px; }
+  }
+  @media (max-width: 560px) {
+    .nav { height: 80px; }
+    .mark :global(svg) { width: 112px; }
+    .nav .btn { display: none; }
+  }
+  @media (scripting: none) {
+    .nav { position: absolute; }
+    button.open { display: none; }
+  }
+  @media (scripting: none) and (max-width: 1100px) { .open.plain { display: flex; } }
+
+  /* Menu plein écran : le C qui arrive de la droite */
+  .menu { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: #fff; overflow: hidden; }
+  .menu::backdrop { background: rgb(23 25 28 / 0.5); }
+  .panel { height: 100%; margin-left: 14px; padding: 0 var(--side) 40px clamp(28px, 7vw, 72px); background: var(--ink); border-radius: min(22vh, 150px) 0 0 min(14vh, 100px); display: flex; flex-direction: column; overflow: auto; }
+  .top { display: flex; align-items: center; justify-content: space-between; flex: none; height: 80px; padding-left: clamp(26px, 9vw, 60px); }
+  .top :global(svg) { width: 112px; height: auto; }
+  .top button { height: 44px; padding: 0 4px; font-weight: 600; }
+  .big { margin-block: auto; padding-block: 24px; }
+  .big a { display: block; padding: 0.16em 0; font-size: clamp(38px, 11vw, 72px); font-weight: 640; font-stretch: 110%; letter-spacing: -0.04em; line-height: 1.06; text-decoration: none; }
+  .big a:hover, .big a[aria-current] { color: var(--sky); }
+  .bottom { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding-left: 24px; }
+  .menu .langs a { color: #b3b7bd; padding: 10px 14px 10px 0; }
+  .menu .langs a[aria-current] { color: #fff; }
+  :global(body:has(.menu[open])) .nav { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu[open] .panel { animation: menu-in 0.5s var(--ease) both; }
+    .menu[open]::backdrop { animation: veil 0.3s both; }
+  }
+  @keyframes menu-in { from { transform: translateX(100%); } }
+  @keyframes veil { from { opacity: 0; } }
+</style>
+
+<script>
+  import '../scripts/nav.ts';
+</script>

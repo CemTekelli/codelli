@@ -1,0 +1,33 @@
+---
+import type { Lang } from '../i18n/routes.ts';
+import { PAGES, url } from '../i18n/routes.ts';
+import { content } from '../content/index.ts';
+import { breadcrumb, offers, organization } from '../schema.ts';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Tasks from '../components/Tasks.astro';
+import Morning from '../components/Morning.astro';
+import Sectors from '../components/Sectors.astro';
+import Chooser from '../components/Chooser.astro';
+import Method from '../components/Method.astro';
+
+const { lang } = Astro.props as { lang: Lang };
+const { site, custom } = content(lang);
+---
+<Base
+  lang={lang}
+  paths={PAGES.custom}
+  page="custom"
+  {...custom.meta}
+  data={[organization(lang), ...offers(lang), breadcrumb(lang, site.nav.custom, url('custom', lang))]}
+>
+  <PageHead title={custom.title} text={custom.text}>
+    <a class="btn" href={url('booking', lang)}><span>{site.book}</span></a>
+    <a class="link" href="#prix">{custom.seePrices}</a>
+  </PageHead>
+  <Tasks lang={lang} />
+  <Morning lang={lang} />
+  <Sectors lang={lang} />
+  <Chooser lang={lang} />
+  <Method lang={lang} />
+</Base>

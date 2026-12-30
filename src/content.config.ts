@@ -1,26 +1,20 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
-const blog = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+/** Articles en Markdown, un dossier par langue. Leurs adresses sont dans src/i18n/routes.ts. */
+const articles = defineCollection({
+  loader: glob({ pattern: '*/*.md', base: './src/articles', generateId: ({ entry }) => entry.replace(/\.md$/, '') }),
   schema: z.object({
     title: z.string(),
+    /** Titre de l'onglet et des moteurs de recherche, 60 caractères environ. */
+    seo: z.string(),
     description: z.string(),
-    pubDate: z.date(),
-    updatedDate: z.date().optional(),
-    author: z.string().default('Cem Tekelli'),
-    authorRole: z.string().optional(),
-    category: z.string(),
-    readingTime: z.string(),
-    lang: z.enum(['fr', 'en', 'nl']).default('fr'),
-    translationSlugs: z.object({
-      fr: z.string().optional(),
-      en: z.string().optional(),
-      nl: z.string().optional(),
-    }).optional(),
-    keywords: z.string().optional(),
-    ogImage: z.string().default('/og-image.jpg'),
+    published: z.date(),
+    updated: z.date(),
+    minutes: z.number(),
+    /** Ordre dans la liste : le plus petit en premier. */
+    order: z.number(),
   }),
 });
-
-export const collections = { blog };
+export const collections = { articles };
