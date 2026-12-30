@@ -10,11 +10,11 @@ interface Props {
   page?: PageKey;
 }
 const { lang, paths, page } = Astro.props;
-const { nav, book, home } = content(lang).site;
+const { nav, book, home, footer } = content(lang).site;
 const links = [
-  { href: url('home', lang, '#exemples'), text: nav.examples, here: false },
+  { href: url('home', lang, '#problemes'), text: nav.examples, here: false },
   { href: url('home', lang, '#prix'), text: nav.prices, here: false },
-  { href: url('lawyers', lang), text: nav.lawyers, here: page === 'lawyers' },
+  { href: url('about', lang), text: footer.about, here: page === 'about' },
 ];
 ---
 <header class="nav" id="nav">

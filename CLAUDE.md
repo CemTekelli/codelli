@@ -4,7 +4,7 @@ Consignes pour travailler sur ce dépôt. Répondre en français.
 
 ## Le projet
 
-Site vitrine de **Codelli** (Bruxelles) : une IA qui traite les e-mails, les factures et les dossiers des entreprises belges, et une version pour les cabinets d'avocats. Site statique Astro, trois langues, hébergé sur Netlify à `https://codelli.tech`. Pas de backend, pas de framework côté navigateur.
+Site vitrine de **Codelli** (Bruxelles) : l'IA sur mesure qui s'attaque à ce qui coûte cher aux entreprises belges, tous secteurs. Une page à part pour les cabinets d'avocats, accessible par le pied de page. Site statique Astro, trois langues, hébergé sur Netlify à `https://codelli.tech`. Pas de backend, pas de framework côté navigateur.
 
 ## Commandes
 
@@ -25,7 +25,8 @@ Netlify lance `build` puis `verif`. Il n'y a pas de tests unitaires ni de linter
 5. Ne jamais envoyer le formulaire de contact ni réserver un créneau pour tester.
 6. Le logo, les couleurs et la police ne changent pas.
 7. Le dépôt est public : pas de stratégie, pas de notes internes.
-8. **Simple d'abord.** On comprend l'accueil en 5 secondes. Une idée par section, une phrase par idée. Un seul vocabulaire : « l'IA » et « vous ». Pas d'agent, de système, de processus ou de périmètre dans les pages (les noms des offres font exception). Avant d'ajouter un texte, en retirer un.
+8. **Partir d'un problème qui coûte de l'argent** (devis en retard, heures jamais facturées, planning, pannes, savoir qui part), jamais d'une tâche de bureau : trier des mails, ChatGPT le fait déjà.
+9. **Simple d'abord.** On comprend l'accueil en 5 secondes. Une idée par section, une phrase par idée. Un seul vocabulaire : « l'IA » et « vous ». Pas d'agent, de système, de processus ou de périmètre dans les pages (les noms des offres font exception). Avant d'ajouter un texte, en retirer un.
 
 ## Architecture
 
@@ -40,9 +41,10 @@ src/
   articles/{fr,nl,en} articles en Markdown
   pages/             un fichier par type de page : il donne ses 3 adresses
   views/             une vue par page, commune aux 3 langues
-  components/        sections (HeroFilm, Stage, Trio, Prices, Letter)
+  components/        sections (HeroFilm, Problems, Cost, Path, Trio, Letter)
   scripts/           tout le JavaScript du navigateur
   layouts/Base.astro la seule mise en page (head, en-tête, pied, cookies)
+  cost.ts            hypothèses du calcul de l'accueil
   schema.ts          données structurées
   llms.ts            contenu de /llms.txt et /llms-full.txt
 ```
@@ -53,7 +55,9 @@ src/
 
 **Prix.** Uniquement dans `config.ts`. Attention, l'article `integrer-chatbot-ia-pme-belgique` les cite en toutes lettres.
 
-**Exemples.** `Stage.astro` sert à l'accueil et à la page avocats. Un exemple : ce qui arrive, deux contrôles, un brouillon, une question, oui ou non.
+**Problèmes.** `Problems.astro` sert à l'accueil et à la page avocats. Une ligne : le problème dit par le client, ce qui arrive, deux contrôles, un brouillon, une question, oui ou non. Ce sont des `<details>`, la liste marche sans JavaScript.
+
+**Calcul.** `cost.ts` : 46 semaines, et 48 € de l'heure par défaut (coût horaire moyen en Belgique, Eurostat, 2024, à mettre à jour avec la note des trois `home.ts`). Le calcul montre ce que le problème coûte, jamais ce que l'IA rapporterait. Sous 8 000 € par an, il dit que l'IA ne se justifie pas : à garder.
 
 **Dates des démonstrations.** `{{53|long}}` veut dire 53 jours après le lundi de la semaine en cours. Écrit à la construction, remis à jour à la visite. Aucune date de démonstration en dur.
 
@@ -66,7 +70,7 @@ Deux formes, celles du logo : le panneau arrondi à gauche (C) et la barre (l). 
 - Jetons en haut de `styles/base.css`. Coins droits partout, sauf le C. Pas de dégradé, pas d'ombre décorative, pas de capitales pour les étiquettes, pas d'apparition en fondu à chaque section.
 - Le mouvement montre un changement. Une seule courbe, `--ease`. Les ouvertures de section suivent le défilement en CSS (`animation-timeline`), sans script : un navigateur qui ne connaît pas voit la version ouverte.
 - `prefers-reduced-motion` coupe tout. Sans JavaScript (`@media (scripting: none)`), chaque page reste lisible.
-- Le film de l'accueil (la pile qui se vide) et ses deux images sont préparés par `scripts/film.py`, qui cale le fond des rendus sur `--ground`. Le nombre de départ, 17, est le nombre de dossiers dans l'image. Sans JavaScript ou en mouvement réduit, la première image suffit.
+- Le film de l'accueil (la pile qui se vide) et ses deux images sont préparés par `scripts/film.py`, qui cale le fond des rendus sur `--ground`. Le nombre de départ, 17, est le nombre de dossiers dans l'image. `reperes.json` donne la place des cinq étiquettes image par image : si le film change, le recalculer. Sans JavaScript ou en mouvement réduit, la première image suffit.
 - Police : `codelli-sans.woff2` est une version allégée de Mona Sans (licence OFL, renommée comme elle l'exige). Graisses 400 à 650, largeurs 100 à 110 %, alphabet latin.
 
 ## Netlify, mesure et sécurité

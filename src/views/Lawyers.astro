@@ -6,7 +6,7 @@ import { content } from '../content/index.ts';
 import { breadcrumb, lawyersService, organization } from '../schema.ts';
 import Base from '../layouts/Base.astro';
 import Letter from '../components/Letter.astro';
-import Stage from '../components/Stage.astro';
+import Problems from '../components/Problems.astro';
 import Trio from '../components/Trio.astro';
 
 const { lang } = Astro.props as { lang: Lang };
@@ -18,12 +18,12 @@ const { site, lawyers: c } = content(lang);
       <p class="status">{c.status}</p>
       <h1 set:html={atComma(c.title)} />
       <p class="lead">{c.text}</p>
-      <div class="actions"><a class="btn light" href="#exemples"><span>{c.tryIt}</span></a><a class="link" href={url('booking', lang)}>{site.book}</a></div>
+      <div class="actions"><a class="btn light" href="#problemes"><span>{c.tryIt}</span></a><a class="link" href={url('booking', lang)}>{site.book}</a></div>
     </div>
     <Letter lang={lang} {...c.letter} />
   </section>
 
-  <Stage lang={lang} stage={c.stage} />
+  <Problems lang={lang} stage={c.stage} />
   <Trio {...c.limits} />
 
   <section class="band pilot">

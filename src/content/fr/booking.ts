@@ -5,7 +5,7 @@ const booking = {
       'Trente minutes avec le fondateur pour savoir si l’IA peut vous aider. Gratuit, en français, néerlandais ou anglais.',
   },
   title: '30 minutes pour en parler',
-  text: 'Vous racontez ce qui vous prend du temps. Cem vous dit si l’IA peut aider, et à quel prix.',
+  text: 'Vous racontez ce qui vous coûte cher. Cem vous dit si l’IA peut aider, et à quel prix.',
   calendar: {
     title: 'Choisissez un moment',
     duration: 'Gratuit, en visio, en français, néerlandais ou anglais.',
@@ -18,7 +18,7 @@ const booking = {
     title: 'Ou écrivez-nous',
     name: 'Votre nom',
     email: 'Votre e-mail',
-    message: 'Qu’est-ce qui vous prend du temps ?',
+    message: 'Qu’est-ce qui vous coûte cher ?',
     trap: 'Ne pas remplir',
     send: 'Envoyer',
     sending: 'Envoi en cours',

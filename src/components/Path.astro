@@ -1,0 +1,52 @@
+---
+/** Les étapes et les prix, au même endroit : chaque prix est celui d'une étape. */
+import type { Lang } from '../i18n/routes.ts';
+import { content } from '../content/index.ts';
+import { price } from '../i18n/text.ts';
+import { PRICES } from '../config.ts';
+
+const { lang } = Astro.props as { lang: Lang };
+const { site, home } = content(lang);
+const { path } = home;
+const o = site.offers;
+const prices = [
+  [{ name: o.diagnosis.name, n: PRICES.diagnosis, from: false, unit: '' }],
+  [
+    { name: path.one, n: PRICES.automation, from: true, unit: '' },
+    { name: path.several, n: PRICES.system, from: true, unit: '' },
+  ],
+  [{ name: o.care.name, n: PRICES.care, from: true, unit: site.perMonth }],
+];
+---
+<div class="opens" style="--under:var(--ground);--bar:var(--ink)">
+  <section class="band ink on-dark" id="prix">
+    <div class="head"><h2>{path.title}</h2><p>{path.text}</p></div>
+    <ol>
+      {path.steps.map((x, i) => (
+        <li>
+          <b class="n" aria-hidden="true">{i + 1}</b>
+          <div class="what"><h3>{x.name}</h3><p>{x.text}</p></div>
+          <ul>{prices[i]!.map((p) => <li><span>{p.name}</span>{' '}<strong>{p.from && <small>{site.from}</small>}{' '}{price(p.n, lang)}{p.unit && <small>{p.unit}</small>}</strong></li>)}</ul>
+        </li>
+      ))}
+    </ol>
+  </section>
+</div>
+
+<style>
+  ol { border-bottom: 1.5px solid #3b3f45; }
+  ol > li { display: grid; grid-template-columns: clamp(72px, 9vw, 150px) minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px var(--gap); align-items: start; padding: clamp(28px, 3vw, 46px) 0; border-top: 1.5px solid #3b3f45; }
+  .n { font-size: clamp(56px, 6vw, 96px); font-weight: 650; font-stretch: 110%; letter-spacing: -0.05em; line-height: 0.8; color: var(--sky); }
+  h3 { font-size: clamp(28px, 2.9vw, 44px); font-stretch: 110%; letter-spacing: -0.036em; line-height: 1; }
+  .what p { margin-top: 12px; max-width: 22em; font-size: clamp(18px, 1.4vw, 21px); line-height: 1.38; color: #c4c7cb; }
+  ul { display: grid; gap: 14px; }
+  ul li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
+  ul span { font-size: 18px; color: #c4c7cb; }
+  strong { font-size: clamp(32px, 3.6vw, 56px); font-weight: 640; font-stretch: 108%; letter-spacing: -0.045em; line-height: 0.95; white-space: nowrap; }
+  small { font-size: 18px; font-weight: 400; font-stretch: 100%; letter-spacing: 0; }
+  @media (max-width: 860px) {
+    ol > li { grid-template-columns: 64px minmax(0, 1fr); }
+    .n { font-size: 56px; }
+    ul { grid-column: 1 / -1; padding-top: 8px; }
+  }
+</style>

@@ -19,7 +19,7 @@ const lawyers: Lawyers = {
     note: 'Fictional examples',
     items: [
       {
-        tab: 'A deadline',
+        tab: 'A deadline slips by',
         from: 'Court registry',
         meta: '9:02 am',
         text: 'Dear Counsel, <mark>your submissions are due no later than {{53|full}}</mark>.',
@@ -35,7 +35,7 @@ const lawyers: Lawyers = {
         doneNo: 'Nothing was added.',
       },
       {
-        tab: 'An exhibit',
+        tab: 'An exhibit is missing',
         from: 'Maître Dubois',
         meta: '8:47 am',
         text: 'Dear Colleague, please find enclosed <mark>my exhibits 1 to 14</mark>.',
@@ -51,7 +51,7 @@ const lawyers: Lawyers = {
         doneNo: 'Nothing was sent.',
       },
       {
-        tab: 'A conflict',
+        tab: 'Two appointments clash',
         from: 'Court-appointed expert',
         meta: '8:30 am',
         text: 'Dear Counsel, the expert meeting will take place <mark>on {{22|day}} at 10 am</mark>.',

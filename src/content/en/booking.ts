@@ -7,7 +7,7 @@ const booking: Booking = {
       'Thirty minutes with the founder to find out whether AI can help you. Free, in English, French or Dutch.',
   },
   title: '30 minutes to talk it through',
-  text: 'You tell us what takes up your time. Cem tells you whether AI can help, and at what price.',
+  text: 'You tell us what costs you money. Cem tells you whether AI can help, and at what price.',
   calendar: {
     title: 'Pick a time',
     duration: 'Free, by video call, in English, French or Dutch.',
@@ -20,7 +20,7 @@ const booking: Booking = {
     title: 'Or write to us',
     name: 'Your name',
     email: 'Your email',
-    message: 'What takes up your time?',
+    message: 'What is costing you money?',
     trap: 'Leave this empty',
     send: 'Send',
     sending: 'Sending',

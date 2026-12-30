@@ -6,14 +6,13 @@ import { content } from '../content/index.ts';
 import { offers, organization, person, website } from '../schema.ts';
 import Base from '../layouts/Base.astro';
 import HeroFilm from '../components/HeroFilm.astro';
-import Stage from '../components/Stage.astro';
-import Trio from '../components/Trio.astro';
-import Prices from '../components/Prices.astro';
-import Letter from '../components/Letter.astro';
+import Problems from '../components/Problems.astro';
+import Cost from '../components/Cost.astro';
+import Path from '../components/Path.astro';
 
 const { lang } = Astro.props as { lang: Lang };
 const { site, home } = content(lang);
-const { hero, lawyers, proof } = home;
+const { hero, proof } = home;
 ---
 <Base lang={lang} paths={PAGES.home} page="home" {...home.meta} data={[organization(lang), website(lang), person(lang), ...offers(lang)]}>
   <section class="hero">
@@ -25,19 +24,11 @@ const { hero, lawyers, proof } = home;
     <HeroFilm lang={lang} />
   </section>
 
-  <Stage lang={lang} stage={home.stage} />
-  <Trio title={home.how.title} items={home.how.items} numbered />
-  <Prices lang={lang} />
+  <Problems lang={lang} stage={home.stage} />
+  <Cost lang={lang} />
+  <Path lang={lang} />
 
-  <section class="band white last">
-    <a class="lawyers on-dark" href={url('lawyers', lang)}>
-      <div>
-        <h2>{lawyers.title}</h2>
-        <p>{lawyers.text}</p>
-        <span class="btn light"><span>{lawyers.cta}</span></span>
-      </div>
-      <Letter lang={lang} {...lawyers.letter} />
-    </a>
+  <section class="band white">
     <figure>
       <blockquote>{proof.quote}</blockquote>
       <figcaption><strong>{proof.name}</strong><br />{proof.role}</figcaption>
@@ -56,16 +47,7 @@ const { hero, lawyers, proof } = home;
     h1 { font-size: min(14.2vw, 84px); }
     h1:lang(nl) { font-size: min(12.6vw, 84px); }
   }
-  .last { display: grid; gap: clamp(72px, 9vw, 140px); }
-  .lawyers { position: relative; overflow: clip; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: center; padding: clamp(40px, 5vw, 84px) clamp(28px, 6vw, 96px) clamp(40px, 5vw, 84px) clamp(72px, 10vw, 168px); background: var(--ink); color: #fff; border-radius: clamp(120px, 16vw, 260px) 0 0 clamp(120px, 16vw, 260px); text-decoration: none; }
-  .lawyers p { max-width: 18em; }
-  .lawyers div > p { margin: 18px 0 30px; font-size: clamp(19px, 1.6vw, 25px); line-height: 1.36; color: #c4c7cb; }
-  .lawyers:hover .btn { --b: #c4d8ff; }
-  .lawyers:hover .btn::after { transform: translateX(7px); }
   figure { max-width: 1120px; }
   blockquote { font-size: clamp(28px, 4vw, 60px); font-weight: 600; font-stretch: 106%; line-height: 1.06; letter-spacing: -0.038em; text-wrap: balance; }
   figcaption { margin-top: 26px; }
-  @media (max-width: 900px) {
-    .lawyers { grid-template-columns: minmax(0, 1fr); gap: 48px; border-radius: 110px 0 0 0; padding: 72px 28px 60px 32px; margin-right: calc(var(--side) * -1); }
-  }
 </style>

@@ -2,10 +2,12 @@
 /**
  * La pile se vide, il reste le dossier bleu. Une image d'abord (elle suffit sans JavaScript),
  * puis un film de 3 secondes joué une fois. Fichiers préparés par scripts/film.py.
+ * Cinq étiquettes sont collées à cinq liasses et partent avec elles : reperes.json donne leur place, image par image.
  */
 import type { Lang } from '../i18n/routes.ts';
 import { content } from '../content/index.ts';
 import mp4 from '../assets/film/pile.mp4?url';
+import marks from '../assets/film/reperes.json';
 
 const { lang } = Astro.props as { lang: Lang };
 const { hero } = content(lang).home;
@@ -24,6 +26,9 @@ const sizes = '(max-width: 900px) 110vw, min(62vw, 108vh)';
       <source type="image/avif" srcset={set('dossier', 'avif')} sizes={sizes} />
       <img class="last" src={files['../assets/film/dossier-1000.webp']} srcset={set('dossier', 'webp')} sizes={sizes} width="1600" height="1600" alt="" loading="lazy" fetchpriority="low" />
     </picture>
+    <ul class="tags">
+      {hero.tags.map((t, i) => <li style={`left:${marks[i]![0]![0]}%;top:${marks[i]![0]![1]}%`}>{t}</li>)}
+    </ul>
   </div>
   <div class="count">
     <p class="a"><b data-count={`${hero.start.n}-${hero.end.n}`}>{hero.start.n}</b>{' '}<span>{hero.start.text}</span></p>
@@ -43,9 +48,12 @@ const sizes = '(max-width: 900px) 110vw, min(62vw, 108vh)';
   .film.on video { opacity: 1; }
   .film.on.end .last { opacity: 1; transition: opacity 0.4s; }
 
+  .tags li { position: absolute; z-index: 1; padding: 0.32em 0.7em 0.36em 0.6em; background: var(--ink); color: #fff; border-left: 0.42em solid var(--sky); font-size: clamp(14px, 1.18vw, 18px); font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; white-space: nowrap; translate: -8% -50%; }
+  .film.end .tags { display: none; }
+
   .count { position: absolute; right: var(--side); bottom: clamp(28px, 5vh, 56px); width: 15.5em; display: grid; gap: 4px; pointer-events: auto; font-size: clamp(17px, 1.3vw, 20px); }
   .count p { transform-origin: 40% 60%; display: grid; grid-template-columns: 1fr 6.6em; align-items: center; gap: 14px; font-weight: 600; line-height: 1.2; }
-  .count b { justify-self: end; font-size: clamp(64px, 7vw, 112px); font-weight: 650; font-stretch: 110%; letter-spacing: -0.055em; line-height: 0.9; font-variant-numeric: tabular-nums; }
+  .count b { justify-self: end; font-size: clamp(64px, 7vw, 112px); font-weight: 650; font-stretch: 110%; letter-spacing: -0.055em; line-height: 0.9; }
   .count span { text-wrap: balance; }
   .count button:not([hidden]) { display: block; }
   .count .b { color: var(--cobalt); }
@@ -60,7 +68,9 @@ const sizes = '(max-width: 900px) 110vw, min(62vw, 108vh)';
   @keyframes stamp { from { transform: scale(1.14); } }
   @media (max-width: 900px) {
     .film { position: relative; width: auto; margin: -5vw calc(var(--side) * -1) 0; }
-    .frame { margin-bottom: -16%; }
+    /* La pile se décale à gauche : les étiquettes tiennent à sa droite. */
+    .frame { margin-bottom: -16%; translate: -13% 0; }
+    .tags li { font-size: clamp(12.5px, 3.6vw, 18px); }
     .count { position: relative; right: auto; bottom: auto; width: auto; margin: 0 var(--side); padding-bottom: 28px; }
     .count p { grid-template-columns: auto 1fr; }
     .count button { top: 50%; width: auto; margin: -36px 0 0; font-size: 16px; }

@@ -3,11 +3,11 @@ import type { Lang } from './routes.ts';
 /** Espaces insécables du français, posées ici une fois pour toutes : on écrit les textes avec des espaces simples. */
 const frenchSpaces = (s: string): string =>
   s
-    .replace(/ ([?!:;%€»])/g, '\u00a0$1')
+    .replace(/ ([?!:;%€»°])/g, '\u00a0$1')
     .replace(/« /g, '«\u00a0')
     .replace(/(\d) (\d{3})(?!\d)/g, '$1\u00a0$2')
     .replace(/(\d) h (\d)/g, '$1\u00a0h\u00a0$2');
-const otherSpaces = (s: string): string => s.replace(/€ (\d)/g, '€\u00a0$1');
+const otherSpaces = (s: string): string => s.replace(/€ (\d)/g, '€\u00a0$1').replace(/ °/g, '\u00a0°');
 
 /** Applique une fonction à tous les textes d'un objet de contenu. */
 function mapText<T>(value: T, f: (s: string) => string): T {

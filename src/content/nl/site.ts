@@ -39,10 +39,10 @@ const site: Site = {
   from: 'vanaf',
   perMonth: '/maand',
   offers: {
-    diagnosis: { name: 'Diagnose', short: 'We zoeken waar AI u tijd bespaart.' },
-    automation: { name: 'Automatisering', short: 'AI neemt één taak over.' },
-    system: { name: 'Bedrijfssysteem', short: 'Meerdere taken samen, met uw eigen scherm.' },
-    care: { name: 'Opvolging', short: 'We onderhouden en verbeteren uw AI.' },
+    diagnosis: { name: 'Diagnose', short: 'Drie problemen bij u onderzocht, elk met een bedrag.' },
+    automation: { name: 'Automatisering', short: 'AI voor één probleem, gekoppeld aan uw tools.' },
+    system: { name: 'Bedrijfssysteem', short: 'Meerdere problemen gekoppeld, met uw eigen scherm.' },
+    care: { name: 'Opvolging', short: 'We bewaken en verbeteren uw AI.' },
   },
 };
 export default site;

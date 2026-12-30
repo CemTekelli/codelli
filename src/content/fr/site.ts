@@ -6,7 +6,7 @@ const site = {
     label: 'Principal',
     examples: 'Exemples',
     prices: 'Prix',
-    lawyers: 'Avocats',
+    lawyers: 'Cabinets d’avocats',
     menu: 'Menu',
     close: 'Fermer',
     languages: 'Langue',
@@ -38,10 +38,10 @@ const site = {
   from: 'dès',
   perMonth: '/mois',
   offers: {
-    diagnosis: { name: 'Diagnostic', short: 'Nous trouvons où l’IA vous fait gagner du temps.' },
-    automation: { name: 'Automatisation', short: 'L’IA prend une tâche en charge.' },
-    system: { name: 'Système métier', short: 'Plusieurs tâches reliées, avec votre propre écran.' },
-    care: { name: 'Suivi', short: 'Nous entretenons et améliorons votre IA.' },
+    diagnosis: { name: 'Diagnostic', short: 'Trois problèmes étudiés chez vous, chacun chiffré.' },
+    automation: { name: 'Automatisation', short: 'Une IA pour un problème, branchée sur vos outils.' },
+    system: { name: 'Système métier', short: 'Plusieurs problèmes reliés, avec votre propre écran.' },
+    care: { name: 'Suivi', short: 'Nous surveillons et améliorons votre IA.' },
   },
 };
 export default site;

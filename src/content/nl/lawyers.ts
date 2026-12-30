@@ -19,7 +19,7 @@ const lawyers: Lawyers = {
     note: 'Fictieve voorbeelden',
     items: [
       {
-        tab: 'Een termijn',
+        tab: 'Een termijn glipt erdoor',
         from: 'Griffie van de rechtbank',
         meta: '9.02 u.',
         text: 'Meester, <mark>uw conclusie wordt uiterlijk op {{53|full}} verwacht</mark>.',
@@ -35,7 +35,7 @@ const lawyers: Lawyers = {
         doneNo: 'Er is niets ingeschreven.',
       },
       {
-        tab: 'Een stuk',
+        tab: 'Een stuk ontbreekt',
         from: 'Meester Dubois',
         meta: '8.47 u.',
         text: 'Waarde confrater, hierbij deel ik u <mark>mijn stukken 1 tot 14</mark> mee.',
@@ -51,7 +51,7 @@ const lawyers: Lawyers = {
         doneNo: 'Er is niets vertrokken.',
       },
       {
-        tab: 'Een conflict',
+        tab: 'Twee afspraken botsen',
         from: 'Gerechtsdeskundige',
         meta: '8.30 u.',
         text: 'Meester, de vergadering van het deskundigenonderzoek vindt plaats <mark>op {{22|day}} om 10 uur</mark>.',

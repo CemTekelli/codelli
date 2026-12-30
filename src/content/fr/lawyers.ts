@@ -8,7 +8,7 @@ const stage: Stage = {
   note: 'Exemples fictifs',
   items: [
     {
-      tab: 'Un délai',
+      tab: 'Un délai passe inaperçu',
       from: 'Greffe du tribunal',
       meta: '9 h 02',
       text: 'Maître, <mark>vos conclusions sont attendues au plus tard le {{53|full}}</mark>.',
@@ -24,7 +24,7 @@ const stage: Stage = {
       doneNo: 'Rien n’a été inscrit.',
     },
     {
-      tab: 'Une pièce',
+      tab: 'Une pièce manque',
       from: 'Maître Dubois',
       meta: '8 h 47',
       text: 'Mon cher Confrère, je vous communique <mark>mes pièces 1 à 14</mark>.',
@@ -40,7 +40,7 @@ const stage: Stage = {
       doneNo: 'Rien n’est parti.',
     },
     {
-      tab: 'Un conflit',
+      tab: 'Deux rendez-vous se croisent',
       from: 'Expert judiciaire',
       meta: '8 h 30',
       text: 'Maître, la réunion d’expertise aura lieu <mark>le {{22|day}} à 10 heures</mark>.',

@@ -56,17 +56,17 @@ export async function full(): Promise<string> {
 
 ${plain(home.hero.text)}
 
-## ${plain(home.how.title)}
-
-${list(home.how.items.map((x) => `${x.name} : ${x.text}`))}
-
-## ${plain(home.stage.note)}
+## ${plain(home.stage.title)}
 
 ${list(home.stage.items.map(example))}
 
-## ${plain(home.prices.title)}
+${plain(home.stage.note)}
 
-${plain(home.prices.text)}
+## ${plain(home.path.title)}
+
+${list(home.path.steps.map((x) => `${x.name} : ${x.text}`))}
+
+${plain(home.path.text)}
 
 ${prices(lang)}
 
