@@ -14,7 +14,7 @@ const privacy: Privacy = {
       ['Legal form', 'Sole proprietorship'],
       ['Company and VAT number', 'BE 1006.208.714'],
       ['Registered office', 'Brussels, Belgium'],
-      ['Email', '<a href="mailto:info@codelli.tech">info@codelli.tech</a>'],
+      ['Email', '<a href="mailto:tekelli.cem@outlook.com">tekelli.cem@outlook.com</a>'],
       ['Phone', '<a href="tel:+32472628430">+32 472 62 84 30</a>'],
       ['Responsible for publication', 'Cem Tekelli'],
       ['Site hosting', 'Netlify, Inc.'],
@@ -66,7 +66,7 @@ const privacy: Privacy = {
         'withdraw consent you have given',
       ],
       contact:
-        'Write to <a href="mailto:info@codelli.tech">info@codelli.tech</a>. We answer within <strong>30 days</strong>. You can also lodge a complaint with the <a href="https://www.dataprotectionauthority.be" rel="noopener">Belgian Data Protection Authority</a>.',
+        'Write to <a href="mailto:tekelli.cem@outlook.com">tekelli.cem@outlook.com</a>. We answer within <strong>30 days</strong>. You can also lodge a complaint with the <a href="https://www.dataprotectionauthority.be" rel="noopener">Belgian Data Protection Authority</a>.',
     },
   },
   cookies: {

@@ -4,7 +4,7 @@ export const SITE = 'https://codelli.tech';
 export const COMPANY = {
   name: 'Codelli',
   founder: 'Cem Tekelli',
-  email: 'info@codelli.tech',
+  email: 'tekelli.cem@outlook.com',
   phone: '+32 472 62 84 30',
   phoneHref: 'tel:+32472628430',
   /** Numéro d'entreprise (BCE) */

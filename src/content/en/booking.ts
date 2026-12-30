@@ -30,7 +30,7 @@ const booking: Booking = {
       message: 'Tell us in one sentence.',
     },
     sent: 'Received. Cem will answer you personally.',
-    failed: 'Your message was not sent. Try again, or write to info@codelli.tech.',
+    failed: 'Your message was not sent. Try again, or write to tekelli.cem@outlook.com.',
     privacy: 'Your data',
   },
 };

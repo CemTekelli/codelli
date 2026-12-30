@@ -14,7 +14,7 @@ const privacy: Privacy = {
       ['Rechtsvorm', 'Eenmanszaak'],
       ['KBO en btw', 'BE 1006.208.714'],
       ['Zetel', 'Brussel, België'],
-      ['E-mail', '<a href="mailto:info@codelli.tech">info@codelli.tech</a>'],
+      ['E-mail', '<a href="mailto:tekelli.cem@outlook.com">tekelli.cem@outlook.com</a>'],
       ['Telefoon', '<a href="tel:+32472628430">+32 472 62 84 30</a>'],
       ['Verantwoordelijke uitgever', 'Cem Tekelli'],
       ['Hosting van de site', 'Netlify, Inc.'],
@@ -66,7 +66,7 @@ const privacy: Privacy = {
         'een toestemming intrekken',
       ],
       contact:
-        'Schrijf naar <a href="mailto:info@codelli.tech">info@codelli.tech</a>. We antwoorden binnen <strong>30 dagen</strong>. U kunt ook een klacht indienen bij de <a href="https://www.gegevensbeschermingsautoriteit.be" rel="noopener">Gegevensbeschermingsautoriteit</a>.',
+        'Schrijf naar <a href="mailto:tekelli.cem@outlook.com">tekelli.cem@outlook.com</a>. We antwoorden binnen <strong>30 dagen</strong>. U kunt ook een klacht indienen bij de <a href="https://www.gegevensbeschermingsautoriteit.be" rel="noopener">Gegevensbeschermingsautoriteit</a>.',
     },
   },
   cookies: {

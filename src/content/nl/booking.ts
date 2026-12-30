@@ -30,7 +30,7 @@ const booking: Booking = {
       message: 'Vertel het ons in één zin.',
     },
     sent: 'Goed ontvangen. Cem antwoordt u persoonlijk.',
-    failed: 'Uw bericht is niet vertrokken. Probeer opnieuw, of schrijf naar info@codelli.tech.',
+    failed: 'Uw bericht is niet vertrokken. Probeer opnieuw, of schrijf naar tekelli.cem@outlook.com.',
     privacy: 'Uw gegevens',
   },
 };

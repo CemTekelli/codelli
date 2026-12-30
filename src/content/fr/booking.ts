@@ -28,7 +28,7 @@ const booking = {
       message: 'Dites-le nous en une phrase.',
     },
     sent: 'Bien reçu. Cem vous répond personnellement.',
-    failed: 'Votre message n’est pas parti. Réessayez, ou écrivez à info@codelli.tech.',
+    failed: 'Votre message n’est pas parti. Réessayez, ou écrivez à tekelli.cem@outlook.com.',
     privacy: 'Vos données',
   },
 };

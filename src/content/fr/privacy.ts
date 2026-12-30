@@ -13,7 +13,7 @@ const privacy = {
       ['Forme juridique', 'Entreprise individuelle'],
       ['BCE et TVA', 'BE 1006.208.714'],
       ['Siège social', 'Bruxelles, Belgique'],
-      ['E-mail', '<a href="mailto:info@codelli.tech">info@codelli.tech</a>'],
+      ['E-mail', '<a href="mailto:tekelli.cem@outlook.com">tekelli.cem@outlook.com</a>'],
       ['Téléphone', '<a href="tel:+32472628430">+32 472 62 84 30</a>'],
       ['Responsable de publication', 'Cem Tekelli'],
       ['Hébergeur du site', 'Netlify, Inc.'],
@@ -65,7 +65,7 @@ const privacy = {
         'retirer un accord que vous avez donné',
       ],
       contact:
-        'Écrivez à <a href="mailto:info@codelli.tech">info@codelli.tech</a>. Nous répondons dans les <strong>30 jours</strong>. Vous pouvez aussi introduire une réclamation auprès de l’<a href="https://www.autoriteprotectiondonnees.be" rel="noopener">Autorité de protection des données</a>.',
+        'Écrivez à <a href="mailto:tekelli.cem@outlook.com">tekelli.cem@outlook.com</a>. Nous répondons dans les <strong>30 jours</strong>. Vous pouvez aussi introduire une réclamation auprès de l’<a href="https://www.autoriteprotectiondonnees.be" rel="noopener">Autorité de protection des données</a>.',
     },
   },
   cookies: {
