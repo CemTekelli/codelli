@@ -1,43 +1,25 @@
-# Astro Starter Kit: Minimal
+# codelli.tech
+
+Site de Codelli, en français, néerlandais et anglais. Astro, sans base de données ni framework côté navigateur, hébergé sur Netlify.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # contrôle les types et les traductions, puis construit dist/
+npm run verif     # contrôle dist/ : liens, titres, hreflang, textes interdits
+npm run preview   # sert dist/
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Node 22.23.4 ou plus récent.
 
-## 🚀 Project Structure
+## Où changer quoi
 
-Inside of your Astro project, you'll see the following folders and files:
+| Pour changer | Aller dans |
+| --- | --- |
+| un texte | `src/content/fr/`, puis le même fichier dans `nl/` et `en/` |
+| un prix, le téléphone, le lien Calendly | `src/config.ts` |
+| une adresse de page | `src/i18n/routes.ts`, et une redirection dans `netlify.toml` |
+| un article | `src/articles/<langue>/` |
+| les couleurs, la police, les boutons | `src/styles/base.css` |
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Les détails sont dans [CLAUDE.md](CLAUDE.md).

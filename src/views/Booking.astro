@@ -1,0 +1,113 @@
+---
+import type { Lang } from '../i18n/routes.ts';
+import { PAGES, url } from '../i18n/routes.ts';
+import { content } from '../content/index.ts';
+import { CALENDLY, COMPANY } from '../config.ts';
+import { breadcrumb, organization } from '../schema.ts';
+import Base from '../layouts/Base.astro';
+import Thing from '../components/Thing.astro';
+
+const { lang } = Astro.props as { lang: Lang };
+const { site, booking: c } = content(lang);
+const { form: f, calendar } = c;
+const frame = `${CALENDLY}?embed_domain=codelli.tech&embed_type=Inline&primary_color=0b46b8&text_color=17191c`;
+---
+<Base
+  lang={lang}
+  paths={PAGES.booking}
+  page="booking"
+  {...c.meta}
+  under="#fff"
+  quietFooter
+  data={[organization(lang), breadcrumb(lang, site.book, url('booking', lang))]}
+>
+  <section class="top">
+    <div class="words">
+      <h1>{c.title}</h1>
+      <p>{c.text}</p>
+    </div>
+    <div class="slot" id="calendrier">
+      <div class="thing"><Thing name="dossier" sizes="(max-width: 960px) 100vw, 44vw" eager /></div>
+      <div class="sheet on-dark">
+        <h2>{calendar.title}</h2>
+        <p>{calendar.duration}</p>
+        <a class="btn light" id="open-calendar" href={CALENDLY} data-frame={frame} data-title={calendar.frame} rel="noopener"><span>{calendar.open}</span></a>
+        <p class="small">{calendar.note}</p>
+      </div>
+      <p class="note outside" hidden><a href={CALENDLY} target="_blank" rel="noopener">{calendar.outside}</a></p>
+    </div>
+  </section>
+
+  <section class="band white write" id="ecrire">
+    <h2>{f.title}</h2>
+    <div>
+      <form name="contact" method="POST" action={url('booking', lang, '#message-envoye')} data-netlify="true" netlify-honeypot="bot-field" id="contact" data-errors={JSON.stringify(f.errors)} data-sending={f.sending}>
+        <input type="hidden" name="form-name" value="contact" />
+        <input type="hidden" name="langue" value={lang} />
+        <p class="trap"><label>{f.trap} <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+        <p><label for="name">{f.name}</label><input id="name" name="name" autocomplete="name" required maxlength="120" aria-describedby="name-error" /><span class="error" id="name-error"></span></p>
+        <p><label for="email">{f.email}</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="email-error" /><span class="error" id="email-error"></span></p>
+        <p class="wide"><label for="message">{f.message}</label><textarea id="message" name="message" rows="4" required maxlength="5000" aria-describedby="message-error"></textarea><span class="error" id="message-error"></span></p>
+        <div class="send wide">
+          <button class="btn" type="submit"><span>{f.send}</span></button>
+          <a class="note" href={url('privacy', lang, '#donnees')}>{f.privacy}</a>
+        </div>
+        <p class="failed wide" role="alert" hidden set:html={f.failed.replace(COMPANY.email, `<a href="mailto:${COMPANY.email}">${COMPANY.email}</a>`)} />
+      </form>
+      <p class="sent" id="message-envoye" tabindex="-1">{f.sent}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px clamp(32px, 5vw, 80px); align-items: center; min-height: min(92svh, 900px); padding: 116px var(--side) clamp(64px, 7vw, 112px); }
+  h1 { font-size: clamp(46px, 6.8vw, 116px); }
+  .words p { margin-top: clamp(22px, 2.4vw, 36px); max-width: 23em; font-size: clamp(19px, 1.6vw, 25px); line-height: 1.38; }
+  /* Le dossier bleu de l'accueil : ce qu'il reste à décider. */
+  .thing { height: clamp(220px, 24vw, 380px); }
+  .thing :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+  .slot:has(iframe) .thing { display: none; }
+  .sheet { position: relative; padding: clamp(32px, 3.6vw, 56px); background: var(--cobalt); color: #fff; }
+  .sheet h2 { font-size: clamp(32px, 3.4vw, 52px); margin-bottom: 14px; }
+  .sheet > p { font-size: 18px; max-width: 20em; }
+  .sheet .btn { margin: 34px 0 16px; }
+  .sheet .small { font-size: 14px; color: #dce7ff; }
+  .slot :global(iframe) { display: block; width: 100%; height: 720px; border: 0; background: #fff; }
+  .outside { margin-top: 12px; }
+  .outside a { display: inline-block; padding: 8px 0; text-underline-offset: 4px; }
+  .write { display: grid; grid-template-columns: var(--thirds); gap: 40px var(--gap); align-items: start; }
+  .write h2 { font-size: clamp(32px, 3.3vw, 52px); }
+  .write > div { grid-column: span 2; }
+  form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px var(--gap); }
+  .wide { grid-column: 1 / -1; }
+  .trap { position: absolute; left: -9999px; }
+  form label { display: block; margin-bottom: 8px; font-weight: 600; }
+  form input:not([type='hidden']), form textarea { width: 100%; min-height: 52px; padding: 12px 14px; font: inherit; color: inherit; background: #fff; border: 1.5px solid #82878f; border-radius: 0; scroll-margin-top: 60px; }
+  form textarea { resize: vertical; field-sizing: content; min-height: 150px; }
+  form :is(input, textarea):focus-visible { outline-offset: 0; border-color: var(--cobalt); }
+  form [aria-invalid='true'] { border-color: var(--alert); box-shadow: inset 6px 0 0 var(--alert); padding-left: 20px; }
+  .error { display: block; color: var(--alert); font-weight: 600; font-size: 16px; }
+  .error:not(:empty) { margin-top: 6px; }
+  .send { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+  .send .note { padding: 10px 0; font-size: 15px; text-underline-offset: 4px; }
+  .failed { padding: 16px 18px; background: var(--ground); border-left: 9px solid var(--alert); font-weight: 600; }
+  .sent { display: none; padding: clamp(24px, 3vw, 40px); background: var(--ground); border-left: 11px solid var(--ink); font-size: clamp(22px, 2.2vw, 32px); font-weight: 600; line-height: 1.2; letter-spacing: -0.024em; }
+  /* Sans JavaScript, Netlify renvoie sur cette page avec l'ancre : le message s'affiche quand même. */
+  .sent:target, .sent.on { display: block; }
+  form:has(+ .sent:target) { display: none; }
+  @media (max-width: 960px) {
+    .top, .write { grid-template-columns: minmax(0, 1fr); }
+    .top { min-height: 0; padding-top: 120px; }
+    .thing { display: none; } /* sur téléphone, le bouton d'abord */
+    .write > div { grid-column: auto; }
+  }
+  @media (max-width: 560px) {
+    form { grid-template-columns: minmax(0, 1fr); }
+    .slot { margin-inline: calc(var(--side) * -0.5); }
+    .slot :global(iframe) { height: 860px; }
+  }
+</style>
+
+<script>
+  import '../scripts/booking.ts';
+</script>

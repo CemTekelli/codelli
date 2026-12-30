@@ -1,0 +1,81 @@
+---
+/** La seule mise en page : <head>, en-tête, pied de page, cookies. Chaque vue remplit <main>. */
+import '../styles/base.css';
+import font from '../assets/fonts/codelli-sans.woff2?url';
+import { COMPANY, SITE } from '../config.ts';
+import type { Lang, PageKey, Paths } from '../i18n/routes.ts';
+import { HTML_LANG, LANGS } from '../i18n/routes.ts';
+import { content } from '../content/index.ts';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Cookies from '../components/Cookies.astro';
+
+interface Props {
+  lang: Lang;
+  /** Adresse de la page dans chaque langue. */
+  paths: Paths;
+  page?: PageKey;
+  title: string;
+  description: string;
+  /** Haut de page foncé : le menu est blanc. */
+  darkTop?: boolean;
+  /** Pied de page : couleur de ce qui précède, version sans invitation. */
+  under?: string;
+  quietFooter?: boolean;
+  /** Données structurées, objets JSON-LD sans @context. */
+  data?: object[];
+  article?: { published: Date; modified: Date };
+  noindex?: boolean;
+}
+const { lang, paths, page, title, description, darkTop = false, under, quietFooter, data = [], article, noindex = false } = Astro.props;
+const { site } = content(lang);
+const canonical = SITE + paths[lang];
+const image = `${SITE}/partage-${lang}.jpg`;
+const graph = data.length ? JSON.stringify({ '@context': 'https://schema.org', '@graph': data }).replace(/</g, '\\u003c') : '';
+---
+<!doctype html>
+<html lang={HTML_LANG[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : (
+      <>
+        <link rel="canonical" href={canonical} />
+        {LANGS.map((l) => <link rel="alternate" hreflang={HTML_LANG[l]} href={SITE + paths[l]} />)}
+        <link rel="alternate" hreflang="x-default" href={SITE + paths.fr} />
+      </>
+    )}
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content={darkTop ? '#17191C' : '#EEEEEC'} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:site_name" content={COMPANY.name} />
+    <meta property="og:locale" content={{ fr: 'fr_BE', nl: 'nl_BE', en: 'en_GB' }[lang]} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={site.share.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {article && <meta property="article:published_time" content={article.published.toISOString()} />}
+    {article && <meta property="article:modified_time" content={article.modified.toISOString()} />}
+    <meta name="msvalidate.01" content="F12A6B621A5C420A368099B27AE624B6" />
+    {graph && <script is:inline type="application/ld+json" set:html={graph} />}
+  </head>
+  <body class:list={[{ 'dark-top': darkTop }]}>
+    <a class="skip" href="#contenu">{site.skip}</a>
+    <Header lang={lang} paths={paths} page={page} />
+    <main id="contenu" tabindex="-1"><slot /></main>
+    <Footer lang={lang} under={under} quiet={quietFooter} />
+    <Cookies lang={lang} />
+  </body>
+</html>

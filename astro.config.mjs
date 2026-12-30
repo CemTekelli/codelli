@@ -1,71 +1,32 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-
-const SITE = 'https://codelli.tech';
-
-// Blog articles with different slugs per language — sitemap plugin can't auto-detect these
-const BLOG_HREFLANG_MAP = {
-  '/blog/fastapi-vs-nodejs-mvp-2026/': {
-    'fr-BE': '/blog/fastapi-vs-nodejs-mvp-2026/',
-    'en':    '/en/blog/fastapi-vs-nodejs-mvp-2026-en/',
-    'nl-BE': '/nl/blog/fastapi-vs-nodejs-mvp-2026-nl/',
-  },
-  '/blog/integrer-chatbot-ia-pme-belgique/': {
-    'fr-BE': '/blog/integrer-chatbot-ia-pme-belgique/',
-    'en':    '/en/blog/integrer-chatbot-ia-pme-belgique-en/',
-    'nl-BE': '/nl/blog/integrer-chatbot-ia-pme-belgique-nl/',
-  },
-};
-
-// Build a lookup: any blog article path → its hreflang group
-const blogPathLookup = new Map();
-for (const [frPath, variants] of Object.entries(BLOG_HREFLANG_MAP)) {
-  for (const path of Object.values(variants)) {
-    blogPathLookup.set(path, variants);
-  }
-}
+import { SITE } from './src/config.ts';
+import { alternates } from './src/i18n/routes.ts';
 
 export default defineConfig({
   site: SITE,
   output: 'static',
-
+  trailingSlash: 'always',
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
+  build: { inlineStylesheets: 'always' },
+  markdown: { shikiConfig: { theme: 'github-dark-default' } },
+  vite: {
+    build: {
+      // Aucun script écrit dans la page : la politique de sécurité de netlify.toml les refuse.
+      assetsInlineLimit: 0,
+      // La compression CSS fusionne animation-timeline dans animation, une syntaxe que les navigateurs rejettent.
+      cssMinify: false,
+    },
+  },
   integrations: [
     sitemap({
-      i18n: {
-        defaultLocale: 'fr',
-        locales: {
-          fr: 'fr-BE',
-          en: 'en',
-          nl: 'nl-BE',
-        },
-      },
-      filter: (page) =>
-        !page.includes('/404') &&
-        !page.includes('/api/'),
+      filter: (page) => !page.includes('/404'),
+      // Les versions NL et EN de chaque adresse viennent de la table src/i18n/routes.ts.
       serialize(item) {
-        const path = item.url.replace(SITE, '');
-        const variants = blogPathLookup.get(path);
-        if (variants) {
-          return {
-            ...item,
-            links: Object.entries(variants).map(([lang, p]) => ({
-              lang,
-              url: `${SITE}${p}`,
-            })),
-          };
-        }
-        return item;
+        const links = alternates(new URL(item.url).pathname);
+        return links ? { ...item, links: links.map(({ hreflang, path }) => ({ lang: hreflang, url: SITE + path })) } : item;
       },
     }),
   ],
-
-  // i18n routing : FR à la racine, EN sous /en/, NL sous /nl/
-  i18n: {
-    defaultLocale: 'fr',
-    locales: ['fr', 'en', 'nl'],
-    routing: {
-      prefixDefaultLocale: false,
-    },
-  },
 });

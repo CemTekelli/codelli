@@ -1,0 +1,80 @@
+---
+import type { ArticleKey, Lang } from '../i18n/routes.ts';
+import { ARTICLES, HTML_LANG, articlePaths, url } from '../i18n/routes.ts';
+import { getEntry } from 'astro:content';
+import { content } from '../content/index.ts';
+import { typography } from '../i18n/text.ts';
+import { article as articleData, breadcrumb, organization } from '../schema.ts';
+import Base from '../layouts/Base.astro';
+
+const { lang, article } = Astro.props as { lang: Lang; article: ArticleKey };
+const { blog: c, site } = content(lang);
+const entry = (await getEntry('articles', `${lang}/${ARTICLES[article][lang]}`))!;
+const a = typography({ title: entry.data.title, seo: entry.data.seo, description: entry.data.description }, lang);
+const { published, updated, minutes } = entry.data;
+const paths = articlePaths(article);
+const headings = (entry.rendered?.metadata?.headings ?? []) as { depth: number; slug: string; text: string }[];
+/** Un tableau large défile dans son cadre, au clavier aussi. */
+let n = 0;
+const html = (entry.rendered?.html ?? '')
+  .replace(/<table>/g, () => `<div class="scroll" tabindex="0" role="region" aria-label="${{ fr: 'Tableau', nl: 'Tabel', en: 'Table' }[lang]} ${++n}"><table>`)
+  .replace(/<\/table>/g, '</table></div>');
+const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : HTML_LANG[lang], { dateStyle: 'long', timeZone: 'UTC' });
+const other = (Object.keys(ARTICLES) as ArticleKey[]).find((k) => k !== article)!;
+const next = typography({ title: (await getEntry('articles', `${lang}/${ARTICLES[other][lang]}`))!.data.title }, lang);
+---
+<Base
+  lang={lang}
+  paths={paths}
+  page="blog"
+  title={a.seo}
+  description={a.description}
+  article={{ published, modified: updated }}
+  data={[articleData({ title: a.title, description: a.description, path: paths[lang], lang, published, modified: updated }), organization(lang), breadcrumb(lang, a.title, paths[lang], { page: 'blog', name: c.title })]}
+>
+  <header class="top">
+    <p><a href={url('blog', lang)}>{c.title}</a></p>
+    <h1>{a.title}</h1>
+    <p class="meta"><a href={url('about', lang)}>{c.by}</a><span>{c.updated} <time datetime={updated.toISOString().slice(0, 10)}>{date.format(updated)}</time></span><span>{minutes} {c.minutes}</span></p>
+  </header>
+  <div class="band white">
+    <div class="cols">
+      <nav aria-label={c.contents}>
+        <p><b>{c.contents}</b></p>
+        <ol>{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+      </nav>
+      <article class="prose" set:html={html} />
+    </div>
+    <aside>
+      <p>{c.others}</p>
+      <h2><a href={articlePaths(other)[lang]}>{next.title}</a></h2>
+      <div class="actions"><a class="link" href={url('blog', lang)}>{c.back}</a><a class="link" href={url('booking', lang)}>{site.book}</a></div>
+    </aside>
+  </div>
+</Base>
+
+<style is:global>@import '../styles/prose.css';</style>
+<style>
+  .top { padding: clamp(124px, 18vh, 184px) var(--side) clamp(48px, 5vw, 80px); }
+  .top h1 { max-width: 13em; margin: 16px 0 28px; font-size: clamp(38px, 5.2vw, 84px); }
+  .top a { text-underline-offset: 5px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 28px; color: var(--grey); }
+  .meta a { display: inline-block; padding: 10px 0; margin: -10px 0; color: var(--ink); font-weight: 600; }
+  .cols { display: grid; grid-template-columns: var(--thirds); gap: 48px var(--gap); align-items: start; }
+  .cols nav { position: sticky; top: 116px; padding-right: 32px; font-size: 16px; line-height: 1.35; }
+  .cols nav ol { margin-top: 12px; border-bottom: 1px solid var(--line); }
+  .cols nav li { border-top: 1px solid var(--line); }
+  .cols nav a { display: block; padding: 9px 0; text-decoration: none; }
+  .cols nav a:hover { color: var(--cobalt); }
+  .cols article { grid-column: span 2; }
+  aside { margin-top: clamp(72px, 8vw, 128px); padding-top: 28px; border-top: 1px solid var(--line); }
+  aside p { color: var(--grey); }
+  aside h2 { margin: 8px 0 14px; max-width: 16em; font-size: clamp(26px, 3vw, 44px); letter-spacing: -0.034em; line-height: 1.06; }
+  aside h2 a { text-decoration-thickness: 2px; text-underline-offset: 7px; }
+  aside h2 a:hover { color: var(--cobalt); }
+  @media (max-width: 1000px) {
+    .cols { grid-template-columns: minmax(0, 1fr); }
+    .cols nav { position: static; padding: 0; }
+    .cols article { grid-column: auto; }
+  }
+</style>

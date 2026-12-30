@@ -1,0 +1,32 @@
+---
+/** Trois idées courtes, en grand. Numérotées quand c'est une suite d'étapes. */
+interface Props {
+  title: string;
+  items: { name: string; text: string }[];
+  numbered?: boolean;
+  id?: string;
+}
+const { title, items, numbered = false, id } = Astro.props;
+const Tag = numbered ? 'ol' : 'ul';
+---
+<div class="opens" style="--under:#fff;--bar:var(--ink)">
+  <section class="band ink on-dark" id={id}>
+    <h2>{title}</h2>
+    <Tag>
+      {items.map((x, i) => <li>{numbered && <b aria-hidden="true">{i + 1}</b>}<h3>{x.name}</h3><p>{x.text}</p></li>)}
+    </Tag>
+  </section>
+</div>
+
+<style>
+  h2 { margin-bottom: clamp(48px, 6vw, 96px); }
+  ol, ul { display: grid; grid-template-columns: var(--thirds); gap: 48px var(--gap); }
+  b { display: block; margin-bottom: 22px; font-size: clamp(64px, 7vw, 112px); font-weight: 650; font-stretch: 110%; letter-spacing: -0.05em; line-height: 0.8; color: var(--sky); }
+  h3 { font-size: clamp(28px, 2.9vw, 44px); font-stretch: 110%; letter-spacing: -0.036em; }
+  p { margin-top: 10px; max-width: 16em; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.36; color: #c4c7cb; }
+  @media (max-width: 760px) {
+    ol, ul { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    ol li { display: grid; grid-template-columns: 64px minmax(0, 1fr); }
+    ol b { grid-row: 1 / 3; margin: 4px 0 0; font-size: 56px; }
+  }
+</style>

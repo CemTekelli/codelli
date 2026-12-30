@@ -1,0 +1,38 @@
+---
+/** Qui fait le travail, et ce qu'en dit un client. */
+import type { Lang } from '../i18n/routes.ts';
+import { url } from '../i18n/routes.ts';
+import { content } from '../content/index.ts';
+import Thing from './Thing.astro';
+
+const { lang } = Astro.props as { lang: Lang };
+const { who, proof } = content(lang).home;
+---
+<section class="band white">
+  <div class="who">
+    <div class="thing"><Thing name="plan" sizes="(max-width: 1000px) 100vw, 56vw" /></div>
+    <div>
+      <h2>{who.title}</h2>
+      <p><strong>{who.name}</strong> {who.text}</p>
+      <a class="link" href={url('about', lang)}>{who.more}</a>
+    </div>
+  </div>
+  <figure>
+    <blockquote>{proof.quote}</blockquote>
+    <figcaption><strong>{proof.name}</strong>, {proof.role}<br />{proof.context}</figcaption>
+  </figure>
+</section>
+
+<style>
+  .who { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px clamp(32px, 5vw, 84px); align-items: center; }
+  .thing { height: clamp(380px, 37vw, 600px); margin-left: calc(var(--side) * -1); background: var(--ground); border-radius: 0 0 0 0; }
+  .thing :global(img) { width: 100%; height: 100%; object-fit: contain; }
+  p { margin: clamp(20px, 2vw, 32px) 0 10px; max-width: 22em; font-size: clamp(19px, 1.55vw, 24px); line-height: 1.4; letter-spacing: -0.012em; }
+  figure { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px clamp(32px, 6vw, 100px); align-items: end; margin-top: var(--pad); padding-left: clamp(24px, 3vw, 48px); border-left: 11px solid var(--ink); }
+  blockquote { max-width: 17em; font-size: clamp(30px, 4.3vw, 70px); font-weight: 620; font-stretch: 108%; line-height: 1.04; letter-spacing: -0.042em; text-wrap: balance; }
+  figcaption { max-width: 17em; padding-bottom: 6px; line-height: 1.5; }
+  @media (max-width: 1000px) {
+    .who, figure { grid-template-columns: minmax(0, 1fr); }
+    .thing { height: min(66vw, 520px); margin-inline: calc(var(--side) * -1); margin-top: calc(var(--pad) * -1); }
+  }
+</style>

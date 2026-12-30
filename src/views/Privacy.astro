@@ -1,0 +1,62 @@
+---
+import type { Lang } from '../i18n/routes.ts';
+import { PAGES } from '../i18n/routes.ts';
+import { content } from '../content/index.ts';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+
+const { lang } = Astro.props as { lang: Lang };
+const { privacy: c } = content(lang);
+const { legal, data: d, cookies: k, liability } = c;
+---
+<Base lang={lang} paths={PAGES.privacy} page="privacy" {...c.meta} quietFooter>
+  <PageHead title={c.title} text={c.updated} />
+  <section class="band white">
+    <div class="prose">
+      <h2 id="mentions">{legal.title}</h2>
+      <dl>{legal.rows.map(([a, b]) => <div><dt>{a}</dt><dd set:html={b} /></div>)}</dl>
+      <p>{legal.text}</p>
+
+      <h2 id="donnees">{d.title}</h2>
+      <p>{d.intro}</p>
+      <h3>{d.collected.title}</h3>
+      <ul>{d.collected.items.map((x) => <li>{x}</li>)}</ul>
+      <h3>{d.purposes.title}</h3>
+      <ul>{d.purposes.items.map((x) => <li set:html={x} />)}</ul>
+      <h3>{d.retention.title}</h3>
+      <p set:html={d.retention.text} />
+      <h3>{d.recipients.title}</h3>
+      <p>{d.recipients.intro}</p>
+      <ul>{d.recipients.items.map((x) => <li set:html={x} />)}</ul>
+      <p>{d.recipients.note}</p>
+      <h3>{d.rights.title}</h3>
+      <p>{d.rights.intro}</p>
+      <ul>{d.rights.items.map((x) => <li>{x}</li>)}</ul>
+      <p set:html={d.rights.contact} />
+
+      <h2 id="cookies">{k.title}</h2>
+      <p>{k.text}</p>
+      <p class="needs-js"><button class="act empty" type="button" data-cookies>{k.change}</button></p>
+      <div class="scroll" tabindex="0" role="region" aria-label={k.caption}>
+        <table>
+          <caption>{k.caption}</caption>
+          <thead><tr>{k.heads.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+          <tbody>{k.rows.map((r) => <tr>{r.map((x, i) => <td>{i === 0 ? <code>{x}</code> : x}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+      <p>{k.calendly}</p>
+
+      <h2 id="responsabilite">{liability.title}</h2>
+      <p>{liability.text}</p>
+    </div>
+  </section>
+</Base>
+
+<style is:global>@import '../styles/prose.css';</style>
+<style>
+  dl { border-bottom: 1px solid var(--line); margin-bottom: 1.2em; }
+  dl div { display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 1fr); gap: 2px 24px; padding: 11px 0; border-top: 1px solid var(--line); }
+  dt { color: var(--grey); }
+  @media (max-width: 560px) { dl div { grid-template-columns: minmax(0, 1fr); } }
+  @media (scripting: none) { .needs-js { display: none; } }
+</style>

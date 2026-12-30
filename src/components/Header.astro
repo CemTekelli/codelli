@@ -1,0 +1,177 @@
+---
+import type { Lang, PageKey, Paths } from '../i18n/routes.ts';
+import { HTML_LANG, LANGS, url } from '../i18n/routes.ts';
+import { content } from '../content/index.ts';
+import { COMPANY } from '../config.ts';
+import Logo from './Logo.astro';
+
+interface Props {
+  lang: Lang;
+  paths: Paths;
+  page?: PageKey;
+}
+const { lang, paths, page } = Astro.props;
+const { nav, book, home, footer } = content(lang).site;
+const links = [
+  { href: url('home', lang, '#problemes'), text: nav.examples, here: false },
+  { href: url('home', lang, '#prix'), text: nav.prices, here: false },
+  { href: url('about', lang), text: footer.about, here: page === 'about' },
+];
+---
+<header class="nav" id="nav">
+  <a class="mark" href={url('home', lang)} aria-label={home}><Logo /></a>
+  <nav aria-label={nav.label}>
+    {links.map((l) => <a href={l.href} aria-current={l.here ? 'page' : undefined}>{l.text}</a>)}
+  </nav>
+  <div class="right">
+    <ul class="langs" aria-label={nav.languages}>
+      {LANGS.map((l) => <li><a href={paths[l]} hreflang={HTML_LANG[l]} lang={HTML_LANG[l]} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a></li>)}
+    </ul>
+    <button class="open" type="button" command="show-modal" commandfor="menu" aria-haspopup="dialog"><span>{nav.menu}</span><i aria-hidden="true"></i></button>
+    <a class="open plain" href="#plan">{nav.menu}</a>
+    <a class="btn small" href={url('booking', lang)}><span>{book}</span></a>
+  </div>
+</header>
+
+<dialog class="menu on-dark" id="menu" aria-label={nav.menu}>
+  <div class="panel" tabindex="-1" autofocus>
+    <div class="top">
+      <a href={url('home', lang)} aria-label={home}><Logo /></a>
+      <button class="open shut" type="button" command="close" commandfor="menu"><span>{nav.close}</span><i aria-hidden="true"></i></button>
+    </div>
+    <ul class="links">
+      {links.map((l) => <li><a href={l.href} aria-current={l.here ? 'page' : undefined}>{l.text}</a></li>)}
+    </ul>
+    <ul class="more">
+      <li><a href={url('lawyers', lang)} aria-current={page === 'lawyers' ? 'page' : undefined}>{nav.lawyers}</a></li>
+      <li><a href={url('blog', lang)} aria-current={page === 'blog' ? 'page' : undefined}>{footer.blog}</a></li>
+      <li><a href={COMPANY.phoneHref}>{COMPANY.phone}</a></li>
+    </ul>
+    <div class="bottom">
+      <a class="btn light big" href={url('booking', lang)}><span>{book}</span></a>
+      <ul class="langs" aria-label={nav.languages}>
+        {LANGS.map((l) => <li><a href={paths[l]} hreflang={HTML_LANG[l]} lang={HTML_LANG[l]} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .nav { --h: 92px; position: fixed; z-index: 40; top: 0; left: 0; right: 0; height: var(--h); padding: 0 var(--side); display: flex; align-items: center; justify-content: space-between; gap: 24px; font-weight: 500; transition: transform 0.35s var(--ease); view-transition-name: nav; }
+  /* En défilant : le C blanc, et le bouton qui en devient la fin et la barre. */
+  .nav::before { content: ''; position: absolute; z-index: -1; inset: 12px calc(var(--side) * 0.5) 12px calc(var(--side) * 0.5); background: #fff; border-radius: 34px 0 0 34px; opacity: 0; transition: opacity 0.2s; box-shadow: 0 14px 34px -20px rgb(23 25 28 / 0.5); }
+  .nav.stuck::before { opacity: 1; }
+  /* Au clavier, l'en-tête reste visible tant qu'on est dedans. Après un toucher, non. */
+  .nav.away:not(:has(:focus-visible)) { transform: translateY(-104px); }
+  .mark { display: block; padding: 8px 0; }
+  .mark :global(svg) { width: 132px; height: auto; }
+  nav { display: flex; gap: clamp(22px, 2.6vw, 40px); margin-left: auto; font-size: 18px; }
+  nav a { position: relative; padding: 12px 0; text-decoration: none; }
+  nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 8px; height: 3px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.25s var(--ease); }
+  nav a:hover::after, nav a[aria-current]::after { transform: none; }
+  .right { display: flex; align-items: center; gap: clamp(20px, 2.2vw, 34px); margin-left: 8px; }
+  .langs { display: flex; gap: 4px; }
+  .langs a { display: block; padding: 10px 6px; text-decoration: none; color: var(--grey); }
+  .langs a:hover, .langs a[aria-current] { color: var(--ink); }
+  .langs a[aria-current] { font-weight: 600; }
+  .right .btn { transition: translate 0.25s var(--ease); }
+  .right .btn span, .right .btn::after { transition: height 0.25s var(--ease), border-radius 0.25s var(--ease), background 0.2s, transform 0.3s var(--ease); }
+  .nav.stuck .btn { translate: calc(var(--side) * 0.5) 0; }
+  .nav.stuck .btn span { height: 68px; border-radius: 0; padding-inline: 26px 22px; }
+  .nav.stuck .btn::after { height: 68px; }
+
+  .open { display: none; height: 52px; font-size: 18px; font-weight: 600; align-items: center; gap: 12px; }
+  .open i { position: relative; width: 26px; height: 14px; }
+  .open i::before, .open i::after { content: ''; position: absolute; left: 0; right: 0; height: 3px; background: currentColor; }
+  .open i::before { top: 0; }
+  .open i::after { bottom: 0; }
+  .plain { text-decoration: none; }
+
+  /* Sur un en-tête de page foncé, le menu est blanc tant qu'on n'a pas défilé. */
+  :global(.dark-top) .nav:not(.stuck) { color: #fff; }
+  :global(.dark-top) .nav:not(.stuck) .langs a { color: #b3b7bd; }
+  :global(.dark-top) .nav:not(.stuck) .langs a:is(:hover, [aria-current]) { color: #fff; }
+  :global(.dark-top) .nav:not(.stuck) :focus-visible { outline-color: #fff; }
+  :global(.dark-top) .nav:not(.stuck) .btn { --b: var(--sky); color: var(--ink); }
+
+  @media (max-width: 960px) {
+    nav { display: none; }
+    button.open { display: flex; }
+    .nav .langs { display: none; }
+  }
+  @media (max-width: 560px) {
+    .nav { --h: 80px; }
+    .mark :global(svg) { width: 116px; }
+    .nav .btn { display: none; }
+    /* Sans le bouton, la barre du logo ferme l'en-tête. */
+    .nav::before { right: calc(var(--side) * 0.5 + 13px); }
+    .nav::after { content: ''; position: absolute; inset: 12px calc(var(--side) * 0.5) 12px auto; width: 9px; background: #fff; opacity: 0; transition: opacity 0.2s; box-shadow: 0 14px 34px -20px rgb(23 25 28 / 0.5); }
+    .nav.stuck::after { opacity: 1; }
+    .right { margin-right: 0; transition: translate 0.25s var(--ease); }
+    .nav.stuck .right { translate: -12px 0; }
+  }
+  @media (scripting: none) {
+    .nav { position: absolute; }
+    button.open { display: none; }
+  }
+  @media (scripting: none) and (max-width: 960px) { .open.plain { display: flex; } }
+
+  /* Menu : il descend sur toute la page. Le logo et le bouton restent exactement à leur place. */
+  .menu { display: none; position: fixed; z-index: 60; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: #fff; overflow: clip; clip-path: inset(0 0 100% 0); }
+  .menu[open] { display: block; clip-path: inset(0); }
+  .menu::backdrop { background: none; }
+  .panel { height: 100%; padding: 0 var(--side) max(24px, env(safe-area-inset-bottom)); background: var(--ink); display: flex; flex-direction: column; overflow: auto; overscroll-behavior: contain; }
+  .top { display: flex; align-items: center; justify-content: space-between; flex: none; height: 92px; }
+  .top a { padding: 8px 0; }
+  .top :global(svg) { width: 132px; height: auto; }
+  .shut { display: flex; }
+  .shut i::before, .shut i::after { top: 5.5px; bottom: auto; }
+  .shut i::before { rotate: 45deg; }
+  .shut i::after { rotate: -45deg; }
+  .links { margin-top: clamp(4px, 3vh, 40px); border-bottom: 1.5px solid #3b3f45; }
+  .links li { border-top: 1.5px solid #3b3f45; }
+  .links a { position: relative; display: block; padding: clamp(14px, 2.4vh, 26px) 0; font-size: clamp(40px, min(12.6vw, 8.6vh), 92px); font-weight: 640; font-stretch: 110%; letter-spacing: -0.045em; line-height: 1; text-decoration: none; }
+  .links a:is([aria-current], :active) { color: var(--sky); }
+  .more { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 16px 0 28px; font-size: 18px; }
+  .more a { display: block; padding: 10px 0; text-decoration: none; color: #dcdee1; }
+  .more a:is(:hover, [aria-current]) { color: var(--sky); }
+  .bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; margin-top: auto; }
+  .bottom .btn { flex: 0 1 auto; }
+  .menu .langs { gap: 2px; font-size: 18px; }
+  .menu .langs a { padding: 12px 10px; color: #b3b7bd; }
+  .menu .langs a:is(:hover, [aria-current]) { color: #fff; }
+  :global(body:has(.menu[open])) .nav { opacity: 0; }
+  /* La page ne défile pas derrière le menu. */
+  :global(html:has(.menu[open])) { overflow: hidden; }
+  @media (max-width: 560px) {
+    .top { height: 80px; }
+    .top :global(svg) { width: 116px; }
+    .bottom .btn { flex: 1 0 100%; }
+    .bottom .btn span { flex: 1; }
+    .bottom .langs { margin-left: -10px; }
+  }
+  /* Téléphone tenu couché : tout tient sans défiler. */
+  @media (max-height: 520px) {
+    .top { height: 68px; }
+    .links { display: flex; gap: 32px; margin-top: 8px; }
+    .links li { flex: 1; }
+    .links a { padding: 16px 0; font-size: clamp(28px, 10vh, 40px); }
+    .more { margin: 10px 0 14px; }
+  }
+  /* Petit téléphone : pareil. */
+  @media (max-height: 640px) and (min-height: 521px) {
+    .links { margin-top: 0; }
+    .links a { padding: 10px 0; font-size: 38px; }
+    .more { margin: 8px 0 12px; }
+    .more a { padding: 6px 0; }
+    .bottom .btn span, .bottom .btn::after { height: 56px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu { transition: clip-path 0.34s var(--ease), display 0.34s allow-discrete, overlay 0.34s allow-discrete; }
+    @starting-style { .menu[open] { clip-path: inset(0 0 100% 0); } }
+  }
+</style>
+
+<script>
+  import '../scripts/nav.ts';
+</script>

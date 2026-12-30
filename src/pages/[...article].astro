@@ -1,0 +1,9 @@
+---
+import type { ArticleProps } from '../i18n/paths.ts';
+import { articleStaticPaths } from '../i18n/paths.ts';
+import Article from '../views/Article.astro';
+
+export const getStaticPaths = () => articleStaticPaths().map(({ params, props }) => ({ params: { article: params.path }, props }));
+const { lang, article } = Astro.props as ArticleProps;
+---
+<Article lang={lang} article={article} />

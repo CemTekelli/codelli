@@ -1,0 +1,26 @@
+---
+import type { Lang } from '../i18n/routes.ts';
+import { PAGES, url } from '../i18n/routes.ts';
+import { content } from '../content/index.ts';
+import { COMPANY } from '../config.ts';
+import { breadcrumb, organization, person } from '../schema.ts';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+
+const { lang } = Astro.props as { lang: Lang };
+const { site, about: c } = content(lang);
+---
+<Base lang={lang} paths={PAGES.about} page="about" {...c.meta} data={[organization(lang), { ...person(lang), sameAs: [COMPANY.linkedin] }, breadcrumb(lang, site.footer.about, url('about', lang))]}>
+  <PageHead title={c.title} text={c.text} thing="plan" />
+  <section class="band white">
+    <dl>{c.rows.map((x) => <div><dt>{x.name}</dt><dd>{x.text}</dd></div>)}</dl>
+  </section>
+</Base>
+
+<style>
+  dl { border-bottom: 1.5px solid var(--ink); }
+  dl div { display: grid; grid-template-columns: var(--thirds); gap: 4px var(--gap); align-items: baseline; padding: clamp(20px, 2.2vw, 32px) 0; border-top: 1.5px solid var(--ink); }
+  dt { font-size: 18px; color: var(--grey); }
+  dd { grid-column: span 2; font-size: clamp(24px, 2.7vw, 40px); font-weight: 600; letter-spacing: -0.032em; line-height: 1.12; text-wrap: balance; }
+  @media (max-width: 760px) { dl div { grid-template-columns: minmax(0, 1fr); } dd { grid-column: auto; } }
+</style>
