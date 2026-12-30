@@ -67,7 +67,17 @@ const banner = document.getElementById('cookies-banner')!;
 let opener: HTMLElement | null = null;
 const choice = store.get();
 if (choice === 'accepted') start();
-if (!choice) banner.hidden = false;
+if (!choice) {
+  // La question attend le premier défilement, ou huit secondes : elle ne couvre pas l'ouverture de la page.
+  const wait = new AbortController();
+  const ask = () => {
+    wait.abort();
+    clearTimeout(timer);
+    if (!store.get()) banner.hidden = false;
+  };
+  const timer = setTimeout(ask, 8000);
+  addEventListener('scroll', ask, { passive: true, signal: wait.signal });
+}
 
 banner.addEventListener('click', (e) => {
   const v = (e.target as HTMLElement).closest<HTMLElement>('[data-consent]')?.dataset.consent as Choice | undefined;

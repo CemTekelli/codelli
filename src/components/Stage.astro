@@ -1,0 +1,126 @@
+---
+/** Trois exemples à essayer. À gauche ce qui arrive, au milieu ce que l'IA prépare, à droite la décision. */
+import type { Lang } from '../i18n/routes.ts';
+import type { Stage } from '../content/types.ts';
+import { withDates } from '../i18n/dates.ts';
+
+interface Props {
+  lang: Lang;
+  stage: Stage;
+}
+const { lang, stage: s } = Astro.props;
+const html = (t: string) => withDates(t, lang);
+---
+<section class="band white" id="exemples">
+  <div class="line">
+    <h2>{s.title}</h2>
+    <div class="tabs" role="tablist" aria-label={s.title}>
+      {s.items.map((x, i) => <button type="button" role="tab" id={`onglet-${i}`} aria-controls={`exemple-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? undefined : -1}>{x.tab}</button>)}
+    </div>
+  </div>
+  <div class="stage demo" id="stage">
+    {s.items.map((x, i) => (
+      <div class="scene" role="tabpanel" id={`exemple-${i}`} aria-labelledby={`onglet-${i}`} hidden={i > 0}>
+        <div class="col arrives">
+          <h3>{s.steps.arrives}</h3>
+          <div class="sheet">
+            <p class="from"><b>{x.from}</b><span>{x.meta}</span></p>
+            {x.text && <p class="msg" set:html={html(x.text)} />}
+            {x.rows && <dl>{x.rows.map((r) => <div class:list={{ mark: r.mark }}><dt>{r.label}</dt><dd>{r.value}</dd></div>)}</dl>}
+            {x.pieces && <div class="pieces" aria-hidden="true">{Array.from({ length: x.pieces.total }, (_, k) => <i class={k === x.pieces!.missing ? 'none' : undefined}></i>)}</div>}
+          </div>
+        </div>
+        <div class="col prepares">
+          <h3>{s.steps.prepares}</h3>
+          <div class="work">
+            <ul>{x.checks.map((c) => <li class:list={{ bad: c.bad }}>{c.text}</li>)}</ul>
+            <p class="draft" set:html={html(x.draft)} />
+          </div>
+        </div>
+        <div class="col decides">
+          <h3>{s.steps.decides}</h3>
+          <div class="call on-dark" data-ask={x.ask}>
+            <p aria-live="polite">{x.ask}</p>
+            <div class="choice"><button type="button" data-say={x.doneYes}>{x.yes}</button><button type="button" data-say={x.doneNo}>{x.no}</button></div>
+            <button class="again" type="button" hidden>{s.again}</button>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+  <p class="note after">{s.note}</p>
+</section>
+
+<style>
+  .line { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 40px; margin-bottom: clamp(28px, 3.4vw, 48px); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px clamp(20px, 2.4vw, 36px); }
+  .tabs button { position: relative; min-height: 48px; font-size: clamp(19px, 1.7vw, 24px); font-weight: 600; letter-spacing: -0.02em; color: var(--grey); }
+  .tabs button::after { content: ''; position: absolute; left: 0; right: 0; bottom: 2px; height: 4px; background: var(--cobalt); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.4s var(--ease); }
+  .tabs button:hover, .tabs button[aria-selected='true'] { color: var(--ink); }
+  .tabs button[aria-selected='true']::after { transform: none; }
+  .stage { display: grid; }
+  .scene { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--gap); }
+  .col { display: grid; grid-template-rows: auto 1fr; gap: 16px; }
+  h3 { font-size: clamp(20px, 1.6vw, 24px); }
+  .col > div { min-height: clamp(320px, 29vw, 420px); padding: clamp(24px, 2.6vw, 40px); display: flex; flex-direction: column; }
+  .sheet { background: var(--ground); }
+  /* La forme du logo : le C, puis la barre. */
+  .arrives > div { border-radius: clamp(72px, 7vw, 104px) 0 0 clamp(72px, 7vw, 104px); padding-left: clamp(36px, 3.6vw, 56px); }
+  .from { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid #cfd1d3; }
+  .from span { color: var(--grey); white-space: nowrap; }
+  .msg { margin-top: 20px; font-size: clamp(21px, 1.95vw, 28px); line-height: 1.36; letter-spacing: -0.018em; }
+  .msg :global(mark) { font-weight: 400; background: linear-gradient(var(--sky), var(--sky)) 0 0 / 100% 100% no-repeat; }
+  dl { margin-top: 8px; font-size: clamp(18px, 1.45vw, 21px); letter-spacing: -0.012em; }
+  dl div { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #cfd1d3; }
+  dl div:last-child { border: 0; font-weight: 600; font-size: 1.2em; padding-top: 18px; }
+  dl .mark { background: linear-gradient(var(--sky), var(--sky)) 0 0 / 100% 100% no-repeat; margin-inline: -10px; padding-inline: 10px; }
+  .pieces { flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; align-content: center; margin-top: 16px; }
+  .pieces i { aspect-ratio: 0.72; background: #fff; box-shadow: 0 1px 2px rgb(23 25 28 / 0.16); }
+  .pieces .none { background: none; box-shadow: inset 0 0 0 2.5px var(--cobalt); }
+  .work { justify-content: space-between; gap: 24px; box-shadow: inset 0 0 0 1.5px var(--line); }
+  .work li { position: relative; padding: 9px 0 9px 32px; font-size: clamp(17px, 1.35vw, 19px); line-height: 1.35; }
+  .work li::before { content: ''; position: absolute; left: 1px; top: 0.98em; width: 15px; height: 8px; border: solid var(--ink); border-width: 0 0 3px 3px; transform: rotate(-45deg); }
+  .work li.bad { font-weight: 600; color: var(--alert); }
+  .work li.bad::before { left: 3px; top: 0.95em; width: 14px; height: 14px; border: 0; transform: none; background: linear-gradient(45deg, transparent 42%, currentColor 42% 58%, transparent 58%), linear-gradient(-45deg, transparent 42%, currentColor 42% 58%, transparent 58%); }
+  .draft { padding: 18px 20px 20px; background: var(--ground); border-left: 6px solid var(--ink); font-size: clamp(18px, 1.5vw, 21px); line-height: 1.4; letter-spacing: -0.012em; }
+  .call { justify-content: space-between; gap: 28px; background: var(--cobalt); color: #fff; transition: background 0.5s; }
+  .call p { font-size: clamp(28px, 2.9vw, 42px); font-weight: 640; font-stretch: 108%; line-height: 1.04; letter-spacing: -0.036em; text-wrap: balance; }
+  .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .choice button { min-height: 64px; font-size: 20px; font-weight: 600; text-align: center; background: #fff; color: var(--cobalt); transition: background 0.2s; }
+  .choice button:last-child { background: none; color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+  .choice button:hover { background: var(--sky); color: var(--ink); box-shadow: none; }
+  .again { align-self: flex-start; min-height: 64px; font-weight: 600; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+  .call.done { background: var(--ink); }
+
+  /* Chaque scène se joue de gauche à droite : ça arrive, l'IA prépare, à vous. */
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .stage:not(.seen) .col > div { opacity: 0; }
+    .scene.play .col > div { animation: in 0.6s var(--ease) both; }
+    .scene.play .prepares > div { animation-delay: 1.15s; }
+    .scene.play .decides > div { animation-delay: 2.5s; }
+    .scene.play :is(.msg :global(mark), dl .mark) { animation: mark 0.5s 0.6s var(--ease) both; }
+    .scene.play .pieces .none { animation: blink 0.4s 0.7s both; }
+    .scene.play .work :is(li, .draft) { animation: show 0.3s both; }
+    .scene.play .work li:nth-child(1) { animation-delay: 1.55s; }
+    .scene.play .work li:nth-child(2) { animation-delay: 1.85s; }
+    .scene.play .work .draft { animation-delay: 2.15s; }
+  }
+  @keyframes in { from { opacity: 0; transform: translateX(-36px); } to { opacity: 1; transform: none; } }
+  @keyframes show { from { opacity: 0; } }
+  @keyframes blink { from { opacity: 0; } }
+  @keyframes mark { from { background-size: 0 100%; } }
+
+  @media (max-width: 900px) {
+    .scene { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .col { gap: 10px; }
+    .col > div { min-height: 0; padding: 22px 22px 24px; border-radius: 0; }
+    .pieces { flex: none; }
+    .call { gap: 22px; }
+  }
+  @media (scripting: none) { .tabs { display: none; } .scene, .scene[hidden] { display: grid !important; grid-area: auto; margin-bottom: 40px; } }
+</style>
+
+<script>
+  import '../scripts/dates.ts';
+  import '../scripts/stage.ts';
+</script>

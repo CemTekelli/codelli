@@ -1,87 +1,71 @@
 ---
 import type { Lang } from '../i18n/routes.ts';
 import { PAGES, url } from '../i18n/routes.ts';
+import { atComma } from '../i18n/text.ts';
 import { content } from '../content/index.ts';
-import { faq, offers, organization, person, website } from '../schema.ts';
+import { offers, organization, person, website } from '../schema.ts';
 import Base from '../layouts/Base.astro';
-import HeroPhoto from '../components/HeroPhoto.astro';
-import Ways from '../components/Ways.astro';
-import Story from '../components/Story.astro';
-import Steps from '../components/Steps.astro';
-import Faq from '../components/Faq.astro';
+import HeroFilm from '../components/HeroFilm.astro';
+import Stage from '../components/Stage.astro';
+import Trio from '../components/Trio.astro';
+import Prices from '../components/Prices.astro';
+import Letter from '../components/Letter.astro';
 
 const { lang } = Astro.props as { lang: Lang };
 const { site, home } = content(lang);
-const { hero, proof, prices } = home;
+const { hero, lawyers, proof } = home;
 ---
-<Base
-  lang={lang}
-  paths={PAGES.home}
-  page="home"
-  {...home.meta}
-  under="var(--ground)"
-  data={[organization(lang), website(lang), person(lang), ...offers(lang), faq(home.faq.items)]}
->
+<Base lang={lang} paths={PAGES.home} page="home" {...home.meta} data={[organization(lang), website(lang), person(lang), ...offers(lang)]}>
   <section class="hero">
     <div class="words">
-      <h1>{hero.title}</h1>
+      <h1 set:html={atComma(hero.title)} />
       <p>{hero.text}</p>
-      <div class="actions">
-        <a class="btn" href={url('booking', lang)}><span>{site.book}</span></a>
-        <a class="link" href={url('lawyers', lang, '#demo')}>{hero.demo}</a>
-      </div>
+      <a class="btn big" href={url('booking', lang)}><span>{site.book}</span></a>
     </div>
-    <HeroPhoto lang={lang} />
+    <HeroFilm lang={lang} />
   </section>
 
-  <Ways lang={lang} />
-  <Story lang={lang} />
+  <Stage lang={lang} stage={home.stage} />
+  <Trio title={home.how.title} items={home.how.items} numbered />
+  <Prices lang={lang} />
 
-  <section class="band white proof">
+  <section class="band white last">
+    <a class="lawyers on-dark" href={url('lawyers', lang)}>
+      <div>
+        <h2>{lawyers.title}</h2>
+        <p>{lawyers.text}</p>
+        <span class="btn light"><span>{lawyers.cta}</span></span>
+      </div>
+      <Letter lang={lang} {...lawyers.letter} />
+    </a>
     <figure>
       <blockquote>{proof.quote}</blockquote>
       <figcaption><strong>{proof.name}</strong><br />{proof.role}</figcaption>
     </figure>
-    <div class="side">
-      <p>{proof.text}</p>
-      <a class="link" href={url('about', lang)}>{proof.link}</a>
-    </div>
   </section>
-
-  <div class="opens" style="--under:#fff;--bar:var(--cobalt)">
-    <section class="band blue on-dark" id="prix">
-      <div class="head"><h2>{prices.title}</h2><p>{prices.text}</p></div>
-      <Steps lang={lang} />
-      <a class="link more" href={url('custom', lang, '#prix')}>{prices.link}</a>
-    </section>
-  </div>
-
-  <Faq {...home.faq} />
 </Base>
 
 <style>
-  .hero { position: relative; height: 100svh; min-height: 620px; max-height: 1180px; padding: clamp(104px, 14vh, 140px) var(--side) 0; overflow: hidden; }
-  .words { position: relative; z-index: 1; pointer-events: none; }
-  .words > * { pointer-events: auto; }
-  h1 { width: fit-content; max-width: 7.4em; }
-  .words > p { margin-top: clamp(18px, 2.6vh, 28px); max-width: min(25em, 27.5vw); font-size: clamp(17px, 1.25vw, 20px); line-height: 1.45; }
-  .words .actions { margin-top: clamp(18px, 2.8vh, 30px); max-width: 27vw; }
-  @media (max-width: 1100px) {
-    .hero { height: auto; max-height: none; min-height: min(100svh, 1100px); padding-bottom: calc(max(100vw, 860px) * 0.3667 + 90px); }
-    .words > p, .words .actions { max-width: 36em; }
+  .hero { position: relative; min-height: min(100svh, 1100px); padding: clamp(150px, 25vh, 250px) var(--side) 60px; overflow: clip; }
+  .words { position: relative; z-index: 1; width: min(52vw, 860px); }
+  h1 { font-size: clamp(46px, min(7vw, 13vh), 124px); }
+  .words p { margin: clamp(22px, 3.4vh, 36px) 0 clamp(26px, 4vh, 42px); max-width: 23em; font-size: clamp(19px, 1.6vw, 25px); line-height: 1.38; letter-spacing: -0.012em; }
+  @media (max-width: 900px) {
+    .hero { min-height: 0; padding: 116px var(--side) 0; }
+    .words { width: auto; }
+    h1 { font-size: min(14.2vw, 84px); }
+    h1:lang(nl) { font-size: min(12.6vw, 84px); }
   }
-  @media (max-width: 700px) {
-    .hero { min-height: 0; padding-top: 104px; padding-bottom: calc(225vw * 0.3667 + 204px); }
-  }
-  .proof { display: grid; grid-template-columns: var(--thirds); gap: 40px var(--gap); align-items: end; }
-  figure { grid-column: span 2; padding-right: 4%; }
+  .last { display: grid; gap: clamp(72px, 9vw, 140px); }
+  .lawyers { position: relative; overflow: clip; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: center; padding: clamp(40px, 5vw, 84px) clamp(28px, 6vw, 96px) clamp(40px, 5vw, 84px) clamp(72px, 10vw, 168px); background: var(--ink); color: #fff; border-radius: clamp(120px, 16vw, 260px) 0 0 clamp(120px, 16vw, 260px); text-decoration: none; }
+  .lawyers p { max-width: 18em; }
+  .lawyers div > p { margin: 18px 0 30px; font-size: clamp(19px, 1.6vw, 25px); line-height: 1.36; color: #c4c7cb; }
+  .lawyers:hover .btn { --b: #c4d8ff; }
+  .lawyers:hover .btn::after { transform: translateX(7px); }
+  figure { max-width: 1120px; }
   blockquote { font-size: clamp(28px, 4vw, 60px); font-weight: 600; font-stretch: 106%; line-height: 1.06; letter-spacing: -0.038em; text-wrap: balance; }
-  figcaption { margin-top: 28px; }
-  .side p { max-width: 25em; }
-  .side .link { margin-top: 10px; }
-  .more { margin-top: 22px; }
-  @media (max-width: 860px) {
-    .proof { grid-template-columns: minmax(0, 1fr); }
-    figure { grid-column: auto; }
+  figcaption { margin-top: 26px; }
+  @media (max-width: 900px) {
+    .lawyers { grid-template-columns: minmax(0, 1fr); gap: 48px; border-radius: 110px 0 0 0; padding: 72px 28px 60px 32px; margin-right: calc(var(--side) * -1); }
   }
 </style>

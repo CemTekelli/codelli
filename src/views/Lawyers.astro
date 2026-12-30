@@ -1,103 +1,47 @@
 ---
 import type { Lang } from '../i18n/routes.ts';
 import { PAGES, url } from '../i18n/routes.ts';
-import { withDates } from '../i18n/dates.ts';
+import { atComma } from '../i18n/text.ts';
 import { content } from '../content/index.ts';
 import { breadcrumb, lawyersService, organization } from '../schema.ts';
 import Base from '../layouts/Base.astro';
-import Inbox from '../components/Inbox.astro';
+import Letter from '../components/Letter.astro';
+import Stage from '../components/Stage.astro';
+import Trio from '../components/Trio.astro';
 
 const { lang } = Astro.props as { lang: Lang };
 const { site, lawyers: c } = content(lang);
 ---
-<Base
-  lang={lang}
-  paths={PAGES.lawyers}
-  page="lawyers"
-  {...c.meta}
-  darkTop
-  closing={c.closing}
-  data={[organization(lang), lawyersService(lang), breadcrumb(lang, site.nav.lawyers, url('lawyers', lang))]}
->
+<Base lang={lang} paths={PAGES.lawyers} page="lawyers" {...c.meta} darkTop under="var(--ground)" data={[organization(lang), lawyersService(lang), breadcrumb(lang, site.nav.lawyers, url('lawyers', lang))]}>
   <section class="top ink on-dark">
-    <p class="trail"><a href={url('home', lang, '#deux-facons')}>{c.breadcrumb}</a><span>/ {c.trade}</span><span class="status">{c.status}</span></p>
-    <div class="one">
-      <h1>{c.title}</h1>
-      <div class="letter" aria-hidden="true"><b>{c.letter.title}</b><i></i><i style="width:72%"></i><p>{c.letter.label}</p><mark set:html={withDates('{{53|full}}', lang)} /><i></i><i style="width:54%"></i><span>{c.letter.tag}</span></div>
-    </div>
-    <div class="two">
-      <p>{c.text}</p>
-      <div class="actions"><a class="btn light" href="#demo"><span>{c.tryIt}</span></a><a class="link" href={url('booking', lang)}>{site.book}</a></div>
-    </div>
-  </section>
-
-  <section class="band white lists">
-    <div><h2>{c.does.title}</h2><ul>{c.does.items.map((x) => <li>{x}</li>)}</ul></div>
-    <div class="not"><h2>{c.doesNot.title}</h2><ul>{c.doesNot.items.map((x) => <li>{x}</li>)}</ul></div>
-  </section>
-
-  <Inbox lang={lang} />
-
-  <section class="band white pilot">
     <div>
-      <h2>{c.pilot.title}</h2>
-      <ul>{c.pilot.items.map((x) => <li>{x}</li>)}</ul>
+      <p class="status">{c.status}</p>
+      <h1 set:html={atComma(c.title)} />
+      <p class="lead">{c.text}</p>
+      <div class="actions"><a class="btn light" href="#exemples"><span>{c.tryIt}</span></a><a class="link" href={url('booking', lang)}>{site.book}</a></div>
     </div>
-    <div class="cards">
-      <div class="card blue on-dark">
-        <h3>{c.pilot.card}</h3>
-        <p>{c.pilot.text}</p>
-        <a class="btn light" href={url('booking', lang)}><span>{site.book}</span></a>
-      </div>
-      <div class="card secrecy">
-        <h3>{c.pilot.secrecyTitle}</h3>
-        <p>{c.pilot.secrecy}</p>
-      </div>
-    </div>
+    <Letter lang={lang} {...c.letter} />
+  </section>
+
+  <Stage lang={lang} stage={c.stage} />
+  <Trio {...c.limits} />
+
+  <section class="band pilot">
+    <h2>{c.pilot.title}</h2>
+    <p>{c.pilot.text}</p>
   </section>
 </Base>
 
 <style>
-  .top { overflow: clip; padding: clamp(120px, 17vh, 168px) var(--side) clamp(56px, 6vw, 96px); }
-  .trail { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; margin-bottom: 26px; color: #c4c7cb; }
-  .trail a { text-underline-offset: 5px; }
-  .status { padding: 5px 12px; margin-left: 8px; background: var(--sky); color: var(--ink); font-weight: 600; line-height: 1.5; }
-  .one { display: grid; grid-template-columns: var(--thirds); gap: 32px var(--gap); align-items: center; }
-  h1 { grid-column: span 2; font-size: clamp(42px, 6vw, 102px); }
-  .letter { position: relative; max-width: 340px; margin: 0 14px 26px 0; padding: 26px 26px 30px 35px; background: #fff; color: var(--ink); transform: rotate(3deg); line-height: 1.35; }
-  .letter::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 11px; background: var(--cobalt); }
-  .letter b { display: block; font-size: 26px; letter-spacing: -0.025em; margin-bottom: 18px; }
-  .letter i { display: block; height: 7px; background: #d5d6d8; margin-bottom: 11px; }
-  .letter p { margin-top: 20px; }
-  .letter mark { display: block; margin: 4px 0 20px -8px; padding: 4px 8px; font-size: 27px; font-weight: 620; letter-spacing: -0.025em; line-height: 1.3; }
-  .letter span { position: absolute; right: -18px; bottom: -22px; padding: 9px 14px; background: var(--cobalt); color: #fff; font-weight: 600; }
-  @media (prefers-reduced-motion: no-preference) {
-    .letter { animation: land 0.9s var(--ease) both; }
-    .letter span { animation: stamp 0.4s 0.95s var(--ease) both; }
+  .top { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 48px clamp(24px, 4vw, 64px); align-items: center; min-height: min(100svh, 980px); padding: 140px var(--side) 96px; overflow: clip; }
+  .status { display: inline-block; margin-bottom: 24px; padding: 5px 12px; background: var(--sky); color: var(--ink); font-weight: 600; }
+  h1 { font-size: clamp(42px, 5.5vw, 100px); }
+  .lead { margin: clamp(22px, 2.4vw, 36px) 0 clamp(28px, 3vw, 44px); max-width: 22em; font-size: clamp(19px, 1.6vw, 25px); line-height: 1.38; color: #dcdee1; }
+  .pilot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px var(--gap); align-items: end; }
+  .pilot h2 { max-width: 7em; }
+  .pilot p { max-width: 24em; font-size: clamp(20px, 1.8vw, 27px); line-height: 1.34; letter-spacing: -0.015em; }
+  @media (max-width: 900px) {
+    .top, .pilot { grid-template-columns: minmax(0, 1fr); }
+    .top { min-height: 0; padding-top: 124px; }
   }
-  @keyframes land { from { transform: translateY(-60px) rotate(9deg); opacity: 0; } }
-  @keyframes stamp { from { transform: scale(1.35); opacity: 0; } }
-  .two { display: grid; grid-template-columns: var(--thirds); gap: 28px var(--gap); align-items: end; margin-top: clamp(26px, 3vw, 44px); }
-  .two p { grid-column: span 2; max-width: 32em; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.42; }
-  .lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px var(--gap); }
-  .lists h2 { font-size: clamp(32px, 3.7vw, 56px); margin-bottom: 28px; }
-  .lists ul { border-bottom: 1px solid var(--line); }
-  .lists li { position: relative; padding: 17px 0 17px 28px; border-top: 1px solid var(--line); font-size: clamp(18px, 1.55vw, 22px); line-height: 1.35; }
-  .lists li::before { content: ''; position: absolute; left: 0; top: 19px; width: 9px; height: 1.1em; background: var(--ink); }
-  .not li::before { background: none; box-shadow: inset 0 0 0 2px #8b9097; }
-  .pilot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px var(--gap); align-items: start; }
-  .pilot h2 { max-width: 8em; }
-  .pilot ul { max-width: 560px; margin-top: clamp(32px, 3.4vw, 48px); border-bottom: 1px solid var(--line); }
-  .pilot li { padding: 13px 0; border-top: 1px solid var(--line); }
-  .cards { display: grid; gap: var(--gap); }
-  .card { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: clamp(28px, 3.4vw, 48px); }
-  .card.blue p { font-size: clamp(20px, 1.9vw, 27px); font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; margin-bottom: 14px; }
-  .secrecy { background: var(--ground); border-left: 11px solid var(--ink); }
-  @media (max-width: 1000px) {
-    .one, .two { grid-template-columns: minmax(0, 1fr); }
-    h1, .two p { grid-column: auto; }
-    .letter { max-width: 320px; margin: 8px 0 26px 4px; }
-  }
-  @media (max-width: 560px) { .status { margin-left: 0; } }
-  @media (max-width: 860px) { .lists, .pilot { grid-template-columns: minmax(0, 1fr); } }
 </style>

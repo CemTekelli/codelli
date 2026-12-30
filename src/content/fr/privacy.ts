@@ -27,7 +27,7 @@ const privacy = {
     collected: {
       title: 'Ce que nous recevons',
       items: [
-        'Votre nom, votre e-mail, le nom de votre entreprise et votre message, si vous remplissez le formulaire',
+        'Votre nom, votre e-mail et votre message, si vous remplissez le formulaire',
         'Les informations que vous donnez à Calendly, si vous réservez un appel',
         'Vos visites sur ce site, seulement si vous avez accepté la mesure d’audience',
       ],

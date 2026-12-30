@@ -7,74 +7,66 @@ import Logo from './Logo.astro';
 
 interface Props {
   lang: Lang;
-  /** Question de l'appel final. Une page peut avoir la sienne. */
-  title?: string;
   /** Couleur de la section qui précède. */
   under?: string;
-  /** Sans grand appel final, pour les pages où l'on réserve déjà. */
+  /** Sans l'invitation à réserver, pour les pages où l'on réserve déjà. */
   quiet?: boolean;
 }
 const { lang, quiet = false, under = '#fff' } = Astro.props;
 const { site } = content(lang);
-const title = Astro.props.title ?? site.closing.title;
 const year = new Date().getFullYear();
 ---
-<div class="opens no-print" style={`--under:${under};--bar:var(--ink)`}>
-  <footer class:list={['on-dark', { quiet }]} aria-label={site.footer.label}>
-    <div class="top">
-      {!quiet && <h2>{title}</h2>}
-      <div class="contact">
-        {!quiet && <a class="btn light" href={url('booking', lang)}><span>{site.book}</span></a>}
-        <p>
-          <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
-          <a href={COMPANY.phoneHref}>{COMPANY.phone}</a>
-          <span>{site.closing.city}</span>
-        </p>
+<div class="opens no-print" style={`--under:${under};--bar:var(--cobalt)`}>
+  <footer class="on-dark" aria-label={site.footer.label}>
+    {!quiet && (
+      <div class="call">
+        <h2>{site.closing.title}</h2>
+        <div><p>{site.closing.text}</p><a class="btn light big" href={url('booking', lang)}><span>{site.book}</span></a></div>
       </div>
-    </div>
-    <Logo class="giant" />
+    )}
     <div class="plan" id="plan" tabindex="-1">
+      <a class="mark" href={url('home', lang)} aria-label={site.home}><Logo /></a>
+      <ul>
+        <li><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></li>
+        <li><a href={COMPANY.phoneHref}>{COMPANY.phone}</a></li>
+        <li class="city">{site.closing.city}</li>
+      </ul>
       <ul>
         <li><a href={url('lawyers', lang)}>{site.nav.lawyers}</a></li>
-        <li><a href={url('custom', lang)}>{site.nav.custom}</a></li>
-        <li><a href={url('custom', lang, '#prix')}>{site.nav.prices}</a></li>
-        <li><a href={url('about', lang)}>{site.nav.about}</a></li>
+        <li><a href={url('about', lang)}>{site.footer.about}</a></li>
         <li><a href={url('blog', lang)}>{site.footer.blog}</a></li>
+      </ul>
+      <ul>
         <li><a href={COMPANY.linkedin} rel="noopener">LinkedIn</a></li>
         <li><a href={COMPANY.instagram} rel="noopener">Instagram</a></li>
       </ul>
-      <ul class="fine">
-        <li>© {year} {site.footer.company} {COMPANY.number}</li>
-        <li><a href={url('privacy', lang)}>{site.footer.privacy}</a></li>
-        <li><a href={url('privacy', lang, '#mentions')}>{site.footer.legal}</a></li>
-        <li class="needs-js"><button type="button" data-cookies>{site.footer.cookies}</button></li>
-      </ul>
     </div>
+    <ul class="fine">
+      <li>© {year} {site.footer.company} {COMPANY.number}</li>
+      <li><a href={url('privacy', lang)}>{site.footer.privacy}</a></li>
+      <li><a href={url('privacy', lang, '#mentions')}>{site.footer.legal}</a></li>
+      <li class="needs-js"><button type="button" data-cookies>{site.footer.cookies}</button></li>
+    </ul>
   </footer>
 </div>
 
 <style>
-  footer { min-height: 100svh; padding: clamp(80px, 9vw, 140px) var(--side) 24px; display: flex; flex-direction: column; justify-content: space-between; gap: clamp(56px, 7vw, 110px); background: var(--ink); color: #fff; }
-  footer.quiet { min-height: 0; }
-  .top { display: grid; grid-template-columns: var(--thirds); gap: 36px var(--gap); align-items: start; }
-  h2 { grid-column: span 2; font-size: clamp(40px, 6.2vw, 104px); }
-  .contact { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
-  .contact p { display: grid; justify-items: start; }
-  .contact p a { padding: 4px 0; text-decoration: none; }
-  .contact p span { padding: 4px 0; color: #c4c7cb; }
-  footer a:hover:not(.btn), button:hover { text-decoration: underline; text-underline-offset: 5px; }
-  .quiet .contact { grid-column: 1 / -1; }
-  .quiet .contact p { display: flex; flex-wrap: wrap; gap: 4px 28px; }
-  footer :global(.giant) { width: 100%; height: auto; }
-  .plan ul { display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 2.4vw, 34px); }
-  .plan ul a, .plan button { display: inline-block; padding: 10px 0; text-decoration: none; }
-  .plan .fine { margin-top: 8px; padding-top: 8px; border-top: 1px solid #383d44; font-size: 14px; color: #c4c7cb; align-items: center; }
+  footer { padding: clamp(72px, 9vw, 150px) var(--side) 20px; background: var(--cobalt); color: #fff; }
+  .call { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px var(--gap); align-items: end; margin-bottom: clamp(80px, 11vw, 190px); }
+  h2 { font-size: clamp(52px, 9.4vw, 160px); line-height: 0.92; }
+  .call p { margin-bottom: 20px; font-size: clamp(20px, 1.8vw, 27px); }
+  .plan { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 32px var(--gap); padding-bottom: 32px; }
+  .mark :global(svg) { width: 148px; height: auto; }
+  .plan a, .city { display: inline-block; padding: 6px 0; text-decoration: none; }
+  footer a:hover:not(.btn, .mark), button:hover { text-decoration: underline; text-underline-offset: 5px; }
+  .fine { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; padding-top: 8px; border-top: 1px solid #6f96e4; font-size: 14px; color: #dce7ff; }
+  .fine a, .fine button { display: inline-block; padding: 10px 0; text-decoration: none; }
   .fine li:first-child { margin-right: auto; padding: 10px 0; }
   @media (scripting: none) { .needs-js { display: none; } }
-  @media (max-width: 760px) {
-    footer { min-height: 0; }
-    .top { grid-template-columns: minmax(0, 1fr); }
-    h2 { grid-column: auto; }
+  @media (max-width: 860px) {
+    .call { grid-template-columns: minmax(0, 1fr); }
+    .plan { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mark { grid-column: 1 / -1; }
     .fine li:first-child { flex-basis: 100%; }
   }
 </style>

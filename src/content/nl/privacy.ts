@@ -28,7 +28,7 @@ const privacy: Privacy = {
     collected: {
       title: 'Wat we ontvangen',
       items: [
-        'Uw naam, uw e-mailadres, de naam van uw bedrijf en uw bericht, als u het formulier invult',
+        'Uw naam, uw e-mailadres en uw bericht, als u het formulier invult',
         'De gegevens die u aan Calendly geeft, als u een gesprek plant',
         'Uw bezoeken aan deze site, alleen als u de bezoekersmeting hebt aanvaard',
       ],

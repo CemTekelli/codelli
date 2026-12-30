@@ -28,7 +28,7 @@ const privacy: Privacy = {
     collected: {
       title: 'What we receive',
       items: [
-        'Your name, your email, your company’s name and your message, if you fill in the form',
+        'Your name, your email and your message, if you fill in the form',
         'The information you give Calendly, if you book a call',
         'Your visits to this site, only if you have accepted visitor statistics',
       ],

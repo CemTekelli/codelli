@@ -53,6 +53,7 @@ h3 { font-size: clamp(24px, 2.3vw, 32px); font-weight: 620; font-stretch: 106%; 
 h4 { font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; }
 p { text-wrap: pretty; }
 a { color: inherit; }
+a, button { text-decoration-thickness: 1.5px; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
 img, svg { display: block; }
 [hidden] { display: none !important; }
@@ -97,6 +98,10 @@ mark { background: var(--pale); color: inherit; font-weight: 600; padding: 2px 0
 .btn.light:hover { --b: #c4d8ff; }
 .btn.small span { height: 44px; padding: 0 16px 0 22px; }
 .btn.small::after { height: 44px; width: 7px; }
+/* Bouton principal de l'accueil */
+.btn.big { font-size: 20px; }
+.btn.big span { height: 66px; padding: 0 26px 0 36px; border-radius: 33px 0 0 33px; }
+.btn.big::after { height: 66px; width: 11px; }
 .btn[aria-disabled='true'] { pointer-events: none; opacity: 0.6; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
 .link { display: inline-block; font-weight: 600; text-underline-offset: 6px; text-decoration-thickness: 2px; padding: 12px 0; }

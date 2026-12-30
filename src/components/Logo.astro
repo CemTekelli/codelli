@@ -1,5 +1,5 @@
 ---
-/** Le logotype. Il s’ouvre au survol ; la version « giant » du pied de page s’ouvre au défilement. */
+/** Le logotype. Il s'ouvre au survol. */
 interface Props {
   class?: string;
 }
@@ -22,13 +22,6 @@ const clip = `logo-${Math.random().toString(36).slice(2, 8)}`;
     a:hover > .logo .a, a:hover > .logo .r { animation-name: logo-a; }
     a:hover > .logo .b { animation-name: logo-b; }
     a:hover > .logo .c { animation-name: logo-c; }
-    @supports (animation-timeline: view()) {
-      .logo.giant { view-timeline: --giant; }
-      .logo.giant :is(.a, .b, .c, .r) { animation: linear both; animation-timeline: --giant; animation-range: entry 0% cover 48%; }
-      .logo.giant .a, .logo.giant .r { animation-name: logo-a; }
-      .logo.giant .b { animation-name: logo-b; }
-      .logo.giant .c { animation-name: logo-c; }
-    }
   }
   @keyframes logo-a { 0% { transform: translateX(-452.47px); } 60%, 100% { transform: none; } }
   @keyframes logo-b { 0% { transform: translateX(-508.97px); } 60% { transform: translateX(-56.5px); } 86%, 100% { transform: none; } }

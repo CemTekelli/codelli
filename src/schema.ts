@@ -54,7 +54,7 @@ export function offers(lang: Lang) {
     areaServed: 'BE',
     offers: {
       '@type': 'Offer',
-      url: SITE + url('custom', lang, '#prix'),
+      url: SITE + url('home', lang, '#prix'),
       priceSpecification: {
         '@type': k === 'care' ? 'UnitPriceSpecification' : 'PriceSpecification',
         ...(k === 'diagnosis' ? { price: PRICES[k] } : { minPrice: PRICES[k] }),
@@ -65,11 +65,6 @@ export function offers(lang: Lang) {
     },
   }));
 }
-
-export const faq = (items: { q: string; a: string }[]) => ({
-  '@type': 'FAQPage',
-  mainEntity: items.map(({ q, a }) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(a) } })),
-});
 
 export const breadcrumb = (lang: Lang, name: string, path: string, parent?: { page: PageKey; name: string }) => ({
   '@type': 'BreadcrumbList',

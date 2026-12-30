@@ -19,8 +19,7 @@ interface Props {
   description: string;
   /** Haut de page foncé : le menu est blanc. */
   darkTop?: boolean;
-  /** Question de l'appel final, couleur de ce qui précède, version discrète. */
-  closing?: string;
+  /** Pied de page : couleur de ce qui précède, version sans invitation. */
   under?: string;
   quietFooter?: boolean;
   /** Données structurées, objets JSON-LD sans @context. */
@@ -28,7 +27,7 @@ interface Props {
   article?: { published: Date; modified: Date };
   noindex?: boolean;
 }
-const { lang, paths, page, title, description, darkTop = false, closing, under, quietFooter, data = [], article, noindex = false } = Astro.props;
+const { lang, paths, page, title, description, darkTop = false, under, quietFooter, data = [], article, noindex = false } = Astro.props;
 const { site } = content(lang);
 const canonical = SITE + paths[lang];
 const image = `${SITE}/partage-${lang}.jpg`;
@@ -76,7 +75,7 @@ const graph = data.length ? JSON.stringify({ '@context': 'https://schema.org', '
     <a class="skip" href="#contenu">{site.skip}</a>
     <Header lang={lang} paths={paths} page={page} />
     <main id="contenu" tabindex="-1"><slot /></main>
-    <Footer lang={lang} title={closing} under={under} quiet={quietFooter} />
+    <Footer lang={lang} under={under} quiet={quietFooter} />
     <Cookies lang={lang} />
   </body>
 </html>

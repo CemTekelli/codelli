@@ -13,7 +13,6 @@ export type Paths = Record<Lang, string>;
 export const PAGES = {
   home: { fr: '/', nl: '/nl/', en: '/en/' },
   lawyers: { fr: '/agent-avocats/', nl: '/nl/agent-advocaten/', en: '/en/law-firm-agent/' },
-  custom: { fr: '/sur-mesure/', nl: '/nl/op-maat/', en: '/en/custom-systems/' },
   about: { fr: '/cem-tekelli/', nl: '/nl/cem-tekelli/', en: '/en/cem-tekelli/' },
   booking: { fr: '/rendez-vous/', nl: '/nl/afspraak/', en: '/en/book-a-call/' },
   blog: { fr: '/blog/', nl: '/nl/blog/', en: '/en/blog/' },

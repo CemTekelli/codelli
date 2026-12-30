@@ -4,7 +4,7 @@ Consignes pour travailler sur ce dépôt. Répondre en français.
 
 ## Le projet
 
-Site vitrine de **Codelli** (Bruxelles) : systèmes d'IA sur mesure et agent prêt à l'emploi pour les entreprises belges de 20 à 250 personnes. Site statique Astro, trois langues, hébergé sur Netlify à `https://codelli.tech`. Pas de backend, pas de framework côté navigateur.
+Site vitrine de **Codelli** (Bruxelles) : une IA qui traite les e-mails, les factures et les dossiers des entreprises belges, et une version pour les cabinets d'avocats. Site statique Astro, trois langues, hébergé sur Netlify à `https://codelli.tech`. Pas de backend, pas de framework côté navigateur.
 
 ## Commandes
 
@@ -25,6 +25,7 @@ Netlify lance `build` puis `verif`. Il n'y a pas de tests unitaires ni de linter
 5. Ne jamais envoyer le formulaire de contact ni réserver un créneau pour tester.
 6. Le logo, les couleurs et la police ne changent pas.
 7. Le dépôt est public : pas de stratégie, pas de notes internes.
+8. **Simple d'abord.** On comprend l'accueil en 5 secondes. Une idée par section, une phrase par idée. Un seul vocabulaire : « l'IA » et « vous ». Pas d'agent, de système, de processus ou de périmètre dans les pages (les noms des offres font exception). Avant d'ajouter un texte, en retirer un.
 
 ## Architecture
 
@@ -35,10 +36,11 @@ src/
   i18n/text.ts       espaces insécables, écriture des prix
   i18n/dates.ts      dates des démonstrations
   content/{fr,nl,en} textes, un fichier par page
+  content/types.ts   forme des exemples à essayer
   articles/{fr,nl,en} articles en Markdown
   pages/             un fichier par type de page : il donne ses 3 adresses
   views/             une vue par page, commune aux 3 langues
-  components/        sections et démonstrations
+  components/        sections (HeroFilm, Stage, Trio, Prices, Letter)
   scripts/           tout le JavaScript du navigateur
   layouts/Base.astro la seule mise en page (head, en-tête, pied, cookies)
   schema.ts          données structurées
@@ -49,7 +51,9 @@ src/
 
 **Textes.** Le fichier français définit le type, NL et EN doivent avoir exactement la même forme. On écrit avec des espaces simples : `typography()` pose les insécables. Les balises `<mark>`, `<strong>` et `<a>` sont permises dans les champs affichés avec `set:html`. Le néerlandais est celui de Belgique.
 
-**Prix.** Uniquement dans `config.ts`. Attention, les descriptions pour moteurs de recherche de `custom.ts` et l'article `integrer-chatbot-ia-pme-belgique` les citent en toutes lettres.
+**Prix.** Uniquement dans `config.ts`. Attention, l'article `integrer-chatbot-ia-pme-belgique` les cite en toutes lettres.
+
+**Exemples.** `Stage.astro` sert à l'accueil et à la page avocats. Un exemple : ce qui arrive, deux contrôles, un brouillon, une question, oui ou non.
 
 **Dates des démonstrations.** `{{53|long}}` veut dire 53 jours après le lundi de la semaine en cours. Écrit à la construction, remis à jour à la visite. Aucune date de démonstration en dur.
 
@@ -60,9 +64,9 @@ src/
 Deux formes, celles du logo : le panneau arrondi à gauche (C) et la barre (l). Barre noire : c'est réglé. **Barre cobalt : c'est à vous de décider.** Le cobalt ne sert qu'aux décisions et aux liens.
 
 - Jetons en haut de `styles/base.css`. Coins droits partout, sauf le C. Pas de dégradé, pas d'ombre décorative, pas de capitales pour les étiquettes, pas d'apparition en fondu à chaque section.
-- Le mouvement montre un changement. Une seule courbe, `--ease`. Les ouvertures de section et le logo du pied de page suivent le défilement en CSS (`animation-timeline`), sans script : un navigateur qui ne connaît pas voit la version ouverte.
+- Le mouvement montre un changement. Une seule courbe, `--ease`. Les ouvertures de section suivent le défilement en CSS (`animation-timeline`), sans script : un navigateur qui ne connaît pas voit la version ouverte.
 - `prefers-reduced-motion` coupe tout. Sans JavaScript (`@media (scripting: none)`), chaque page reste lisible.
-- La photo de l'accueil vient de rendus préparés par `scripts/photos.py`. Les repères en pourcentage de `HeroPhoto.astro` dépendent de ce cadrage.
+- Le film de l'accueil (la pile qui se vide) et ses deux images sont préparés par `scripts/film.py`, qui cale le fond des rendus sur `--ground`. Le nombre de départ, 17, est le nombre de dossiers dans l'image. Sans JavaScript ou en mouvement réduit, la première image suffit.
 - Police : `codelli-sans.woff2` est une version allégée de Mona Sans (licence OFL, renommée comme elle l'exige). Graisses 400 à 650, largeurs 100 à 110 %, alphabet latin.
 
 ## Netlify, mesure et sécurité
@@ -70,7 +74,7 @@ Deux formes, celles du logo : le panneau arrondi à gauche (C) et la barre (l). 
 - `netlify.toml` contient les redirections (les trois règles 404 restent en dernier) et la **CSP**. Elle refuse tout script écrit dans une page : `assetsInlineLimit: 0` garde les scripts en fichiers. Un nouveau service extérieur doit y être ajouté, sinon il marche en local et casse en ligne.
 - Google Tag Manager (`GTM-N6J49WQW`) se charge **après accord seulement**, voir `scripts/consent.ts`. GA4 est réglé dans GTM. Une balise HTML personnalisée dans GTM serait bloquée par la CSP.
 - Évènements envoyés : `calendly_open`, `calendly_booked`, `contact_sent`.
-- Le formulaire s'appelle `contact` dans Netlify Forms (champs `name`, `email`, `company`, `message`, `langue`, piège `bot-field`). La détection des formulaires doit être activée dans Netlify (Forms), puis le site redéployé. Signe qu'elle marche : `data-netlify` disparaît du HTML en ligne.
+- Le formulaire s'appelle `contact` dans Netlify Forms (champs `name`, `email`, `message`, `langue`, piège `bot-field`). La détection des formulaires doit être activée dans Netlify (Forms), puis le site redéployé. Signe qu'elle marche : `data-netlify` disparaît du HTML en ligne.
 - Calendly est une iframe créée au clic. Ne pas masquer son bandeau cookies.
 
 ## Avant de dire que c'est fini

@@ -26,7 +26,8 @@ export function formatDate(offset: number, format: DateFormat, lang: string, now
   const d = monday(now);
   d.setDate(d.getDate() + offset);
   const s = new Intl.DateTimeFormat(LOCALE[lang] ?? lang, FORMATS[format]).format(d);
-  return lang === 'fr' ? s.replace(/^((?:\S+ )?)1 /, '$11er ') : s;
+  // Le jour ne se sépare jamais de son mois en fin de ligne.
+  return (lang === 'fr' ? s.replace(/^((?:\S+ )?)1 /, '$11er ') : s).replace(/(\d(?:er)?) (?=\p{L})/u, '$1\u00a0');
 }
 
 /** Remplace les {{jour|format}} par une balise que le navigateur saura remettre à jour. */

@@ -12,10 +12,9 @@ interface Props {
 const { lang, paths, page } = Astro.props;
 const { nav, book, home } = content(lang).site;
 const links = [
+  { href: url('home', lang, '#exemples'), text: nav.examples, here: false },
+  { href: url('home', lang, '#prix'), text: nav.prices, here: false },
   { href: url('lawyers', lang), text: nav.lawyers, here: page === 'lawyers' },
-  { href: url('custom', lang), text: nav.custom, here: page === 'custom' },
-  { href: url('custom', lang, '#prix'), text: nav.prices, here: false },
-  { href: url('about', lang), text: nav.about, here: page === 'about' },
 ];
 ---
 <header class="nav" id="nav">
@@ -84,7 +83,7 @@ const links = [
   :global(.dark-top) .nav:not(.stuck) :focus-visible { outline-color: #fff; }
   :global(.dark-top) .nav:not(.stuck) .btn { --b: var(--sky); color: var(--ink); }
 
-  @media (max-width: 1100px) {
+  @media (max-width: 960px) {
     nav { display: none; }
     button.open { display: flex; }
     .nav .langs { display: none; }
@@ -99,7 +98,7 @@ const links = [
     .nav { position: absolute; }
     button.open { display: none; }
   }
-  @media (scripting: none) and (max-width: 1100px) { .open.plain { display: flex; } }
+  @media (scripting: none) and (max-width: 960px) { .open.plain { display: flex; } }
 
   /* Menu plein écran : le C qui arrive de la droite */
   .menu { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: #fff; overflow: hidden; }

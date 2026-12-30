@@ -21,5 +21,5 @@ menu.addEventListener('click', (e) => {
   const t = e.target as HTMLElement;
   if (t === menu || t.closest('a')) menu.close();
 });
-matchMedia('(min-width: 1101px)').addEventListener('change', (e) => e.matches && menu.close());
+matchMedia('(min-width: 961px)').addEventListener('change', (e) => e.matches && menu.close());
 export {};

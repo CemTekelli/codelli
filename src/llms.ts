@@ -50,21 +50,19 @@ ${contact}
 
 export async function full(): Promise<string> {
   const parts = LANGS.map((lang) => {
-    const { site, home, lawyers, custom, about, booking } = content(lang);
-    const t = custom.tasks;
+    const { site, home, lawyers, about, booking } = content(lang);
+    const example = (x: (typeof home.stage.items)[number]) => `${x.tab} : ${x.checks.map((c) => c.text).join(', ')}. ${x.ask}`;
     return `# ${plain(home.hero.title)} (${NAMES[lang]})
 
 ${plain(home.hero.text)}
 
-## ${plain(home.ways.title)}
+## ${plain(home.how.title)}
 
-### ${plain(home.ways.ready.title)}
+${list(home.how.items.map((x) => `${x.name} : ${x.text}`))}
 
-${plain(home.ways.ready.text)} ${plain(home.ways.ready.when)} ${plain(home.ways.ready.status)}.
+## ${plain(home.stage.note)}
 
-### ${plain(home.ways.custom.title)}
-
-${plain(home.ways.custom.text)} ${plain(home.ways.custom.when)}
+${list(home.stage.items.map(example))}
 
 ## ${plain(home.prices.title)}
 
@@ -74,55 +72,25 @@ ${prices(lang)}
 
 ## ${plain(lawyers.title)}
 
-${plain(lawyers.text)} ${plain(lawyers.status)}, ${plain(lawyers.trade)}.
+${plain(lawyers.trade)}. ${plain(lawyers.status)}. ${plain(lawyers.text)}
 
-### ${plain(lawyers.does.title)}
+### ${plain(lawyers.limits.title)}
 
-${list(lawyers.does.items)}
-
-### ${plain(lawyers.doesNot.title)}
-
-${list(lawyers.doesNot.items)}
+${list(lawyers.limits.items.map((x) => `${x.name}. ${x.text}`))}
 
 ### ${plain(lawyers.pilot.title)}
 
-${list(lawyers.pilot.items)}
-
-${plain(lawyers.pilot.text)} ${plain(lawyers.pilot.secrecy)}
-
-## ${plain(custom.title)}
-
-${plain(custom.text)}
-
-### ${plain(t.title)}
-
-${list([t.sort, t.check, t.complete, t.find, t.watch].map((x) => `${x.name} : ${x.lead} ${x.text}`))}
-
-### ${plain(custom.sectors.title)}
-
-${plain(custom.sectors.text)}
-
-${list(custom.sectors.rows.map((r) => `${r.name} (${r.input}) : ${r.finds}. ${r.makes}.`))}
-
-### ${plain(custom.method.title)}
-
-${list(custom.method.steps.map((s) => `${s.name}. ${custom.method.you} : ${s.you} ${custom.method.us} : ${s.us}`))}
-
-## ${plain(home.faq.title)}
-
-${home.faq.items.map((x) => `### ${plain(x.q)}\n\n${plain(x.a)}`).join('\n\n')}
+${plain(lawyers.pilot.text)}
 
 ## ${plain(about.title)}
 
-${plain(about.text)} ${plain(about.before.title)}. ${plain(about.before.text)}
+${plain(about.text)}
 
-${list(about.principles.items.map((x) => `${x.name} : ${x.text}`))}
-
-${plain(about.noctix.title)} : ${plain(about.noctix.text)}
+${list(about.rows.map((x) => `${x.name} : ${x.text}`))}
 
 ## ${plain(site.book)}
 
-${plain(booking.text)} ${plain(booking.who)}
+${plain(booking.text)} ${plain(booking.calendar.duration)}
 
 ${plain(home.proof.quote)} ${home.proof.name}, ${home.proof.role}
 `;

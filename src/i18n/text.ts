@@ -18,6 +18,9 @@ function mapText<T>(value: T, f: (s: string) => string): T {
 }
 export const typography = <T>(content: T, lang: Lang): T => mapText(content, lang === 'fr' ? frenchSpaces : otherSpaces);
 
+/** Les grands titres en deux temps : la virgule est aussi le retour à la ligne. */
+export const atComma = (title: string): string => title.replace(/, /, ',<br>');
+
 /**
  * Prix écrit comme on l'écrit dans chaque langue. À la main : Intl change d'une version de Node à l'autre.
  */
