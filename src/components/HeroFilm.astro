@@ -83,6 +83,20 @@ const sizes = '(max-width: 900px) 110vw, min(62vw, 108vh)';
     .count p { grid-template-columns: auto 1fr; }
     .count button { top: 50%; width: auto; margin: -36px 0 0; font-size: 16px; }
   }
+  /* Grand téléphone tenu couché : les étiquettes restent dans l'écran. */
+  @media (min-width: 901px) and (max-height: 560px) {
+    .film { right: 5vw; }
+    .tags li { font-size: 12.5px; }
+    .count { display: none; }
+  }
+  /* Téléphone : le film commence sous le bouton, aucune étiquette ne passe derrière lui ni hors de l'écran. */
+  @media (max-width: 600px) {
+    .film { margin-top: 4vw; }
+    .frame { translate: -17% 0; }
+    .tags li { font-size: clamp(11.5px, 3.4vw, 18px); }
+    .done { left: auto; right: calc(var(--side) - 17%); top: 0; }
+    .count p { transform-origin: 0 60%; }
+  }
 </style>
 
 <script>

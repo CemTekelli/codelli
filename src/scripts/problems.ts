@@ -27,7 +27,11 @@ radios.forEach((r, i) =>
     reset(scene);
     box.classList.add('seen');
     play(scene);
-    // Sur téléphone, l'exemple est sous la liste : on y amène celui qui vient de choisir du doigt.
+  }),
+);
+// Sur téléphone, l'exemple est sous la liste : on y amène celui qui vient de choisir du doigt, même si c'était déjà coché.
+radios.forEach((r) =>
+  r.addEventListener('click', () => {
     if (narrow.matches && touched && box.getBoundingClientRect().top > innerHeight * 0.35) box.scrollIntoView();
   }),
 );

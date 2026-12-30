@@ -59,7 +59,7 @@ const next = (await getEntry('articles', `${lang}/${ARTICLES[other][lang]}`))!.d
   .top h1 { max-width: 13em; margin: 16px 0 28px; font-size: clamp(38px, 5.2vw, 84px); }
   .top a { text-underline-offset: 5px; }
   .meta { display: flex; flex-wrap: wrap; gap: 4px 28px; color: var(--grey); }
-  .meta a { color: var(--ink); font-weight: 600; }
+  .meta a { display: inline-block; padding: 10px 0; margin: -10px 0; color: var(--ink); font-weight: 600; }
   .cols { display: grid; grid-template-columns: var(--thirds); gap: 48px var(--gap); align-items: start; }
   .cols nav { position: sticky; top: 116px; padding-right: 32px; font-size: 16px; line-height: 1.35; }
   .cols nav ol { margin-top: 12px; border-bottom: 1px solid var(--line); }
