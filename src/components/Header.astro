@@ -34,10 +34,10 @@ const links = [
 </header>
 
 <dialog class="menu on-dark" id="menu" aria-label={nav.menu}>
-  <div class="panel">
+  <div class="panel" tabindex="-1" autofocus>
     <div class="top">
       <a href={url('home', lang)} aria-label={home}><Logo /></a>
-      <button type="button" command="close" commandfor="menu" autofocus>{nav.close}</button>
+      <button type="button" command="close" commandfor="menu">{nav.close}</button>
     </div>
     <ul class="big">
       {links.map((l) => <li><a href={l.href} aria-current={l.here ? 'page' : undefined}>{l.text}</a></li>)}
@@ -54,14 +54,15 @@ const links = [
 <style>
   .nav { position: fixed; z-index: 40; top: 0; left: 0; right: 0; height: 92px; padding: 0 var(--side); display: flex; align-items: center; justify-content: space-between; gap: 24px; font-weight: 500; transition: transform 0.45s var(--ease); view-transition-name: nav; }
   .nav::before { content: ''; position: absolute; z-index: -1; inset: 12px calc(var(--side) * 0.5 + 14px) 12px calc(var(--side) * 0.5); background: #fff; border-radius: 34px 0 0 34px; opacity: 0; transition: opacity 0.3s; box-shadow: 0 10px 28px -18px rgb(23 25 28 / 0.4); }
-  .progress { position: absolute; top: 12px; bottom: 12px; right: calc(var(--side) * 0.5); width: 10px; padding: 2px; background: #fff; box-shadow: 0 10px 28px -18px rgb(23 25 28 / 0.4); opacity: 0; transition: opacity 0.3s; }
+  .progress { position: absolute; top: 12px; bottom: 12px; right: calc(var(--side) * 0.5); width: 10px; border: 2px solid #fff; background: #c4c7cb; opacity: 0; transition: opacity 0.3s; }
   .progress i { display: block; height: 100%; background: var(--ink); transform-origin: 50% 0; }
   @supports (animation-timeline: scroll()) {
     .progress i { animation: grow linear both; animation-timeline: scroll(root); }
   }
   @keyframes grow { from { transform: scaleY(0); } to { transform: none; } }
   .nav.stuck::before, .nav.stuck .progress { opacity: 1; }
-  .nav.away:not(:focus-within) { transform: translateY(-104px); }
+  /* Au clavier, l'en-tête reste visible tant qu'on est dedans. Après un toucher, non. */
+  .nav.away:not(:has(:focus-visible)) { transform: translateY(-104px); }
   .mark { display: block; padding: 8px 0; }
   .mark :global(svg) { width: 132px; height: auto; }
   nav { display: flex; gap: clamp(20px, 2.4vw, 34px); }
@@ -101,9 +102,9 @@ const links = [
   @media (scripting: none) and (max-width: 960px) { .open.plain { display: flex; } }
 
   /* Menu plein écran : le C qui arrive de la droite */
-  .menu { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: #fff; overflow: hidden; }
+  .menu { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: #fff; overflow: clip; }
   .menu::backdrop { background: rgb(23 25 28 / 0.5); }
-  .panel { height: 100%; margin-left: 14px; padding: 0 var(--side) 40px clamp(28px, 7vw, 72px); background: var(--ink); border-radius: min(22vh, 150px) 0 0 min(14vh, 100px); display: flex; flex-direction: column; overflow: auto; }
+  .panel { height: 100%; margin-left: 14px; padding: 0 var(--side) 40px clamp(28px, 7vw, 72px); background: var(--ink); border-radius: min(22vh, 150px) 0 0 min(14vh, 100px); display: flex; flex-direction: column; overflow: auto; overscroll-behavior: contain; }
   .top { display: flex; align-items: center; justify-content: space-between; flex: none; height: 80px; padding-left: clamp(26px, 9vw, 60px); }
   .top :global(svg) { width: 112px; height: auto; }
   .top button { height: 44px; padding: 0 4px; font-weight: 600; }
@@ -114,6 +115,16 @@ const links = [
   .menu .langs a { color: #b3b7bd; padding: 10px 14px 10px 0; }
   .menu .langs a[aria-current] { color: #fff; }
   :global(body:has(.menu[open])) .nav { opacity: 0; }
+  /* La page ne défile pas derrière le menu. */
+  :global(html:has(.menu[open])) { overflow: hidden; }
+  /* Téléphone tenu couché : tout tient sans défiler. */
+  @media (max-height: 520px) {
+    .panel { padding-bottom: 22px; border-radius: 80px 0 0 56px; }
+    .top { height: 68px; }
+    .big { padding-block: 6px; }
+    .big a { font-size: clamp(28px, 10vh, 44px); }
+    .bottom { flex-direction: row; align-items: center; gap: 28px; }
+  }
   @media (prefers-reduced-motion: no-preference) {
     .menu[open] .panel { animation: menu-in 0.5s var(--ease) both; }
     .menu[open]::backdrop { animation: veil 0.3s both; }
