@@ -52,7 +52,7 @@ Mesurez avant de commencer : combien de fois par semaine, et combien de minutes 
 
 ## Combien prévoir
 
-Chez Codelli, un diagnostic coûte 2 500 €, une automatisation commence à 8 000 € et un système métier complet à 25 000 €, hors TVA. D’autres prestataires auront d’autres prix. Ce qui compte, c’est de comparer des offres qui contiennent la même chose.
+Chez Codelli, un diagnostic coûte 2 500 €, déduits si vous continuez dans les 3 mois. Une automatisation commence à 8 000 €, puis 250 € par mois de suivi. Un système métier complet commence à 28 000 €, puis 500 € par mois. Tous ces prix sont hors TVA. D’autres prestataires auront d’autres prix. Ce qui compte, c’est de comparer des offres qui contiennent la même chose.
 
 Demandez toujours ces trois montants par écrit :
 

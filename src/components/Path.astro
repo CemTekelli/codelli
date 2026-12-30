@@ -8,13 +8,13 @@ import { PRICES } from '../config.ts';
 const { lang } = Astro.props as { lang: Lang };
 const { site, home } = content(lang);
 const { path } = home;
-const o = site.offers;
-const from = (n: number) => ({ from: site.from, text: price(n, lang), unit: '' });
-const prices = [
-  [{ name: path.call, from: '', text: path.free, unit: '' }],
-  [{ name: o.diagnosis.name, from: '', text: price(PRICES.diagnosis, lang), unit: '' }],
+type Price = { name: string; from?: string; text: string; unit?: string; under?: string };
+const from = (n: number) => ({ from: site.from, text: price(n, lang) });
+const prices: Price[][] = [
+  [{ name: path.call, text: path.free }],
+  [{ name: site.offers.diagnosis.name, text: price(PRICES.diagnosis, lang), under: path.deducted }],
   [{ name: path.one, ...from(PRICES.automation) }, { name: path.several, ...from(PRICES.system) }],
-  [{ name: o.care.name, ...from(PRICES.care), unit: site.perMonth }],
+  [{ name: path.one, ...from(PRICES.care), unit: site.perMonth }, { name: path.many, ...from(PRICES.systemCare), unit: site.perMonth }],
 ];
 ---
 <div class="opens" style="--under:var(--ground);--bar:var(--ink)">
@@ -25,7 +25,7 @@ const prices = [
         <li>
           <b class="n" aria-hidden="true">{i + 1}</b>
           <div class="what"><h3>{x.name}</h3><p>{x.text}</p></div>
-          <ul>{prices[i]!.map((p) => <li><span>{p.name}</span>{' '}<strong>{p.from && <small>{p.from}</small>}{' '}{p.text}{p.unit && <small>{p.unit}</small>}</strong></li>)}</ul>
+          <ul>{prices[i]!.map((p) => <li><span>{p.name}</span>{' '}<strong>{p.from && <small>{p.from}</small>}{' '}{p.text}{p.unit && <small>{p.unit}</small>}</strong>{p.under && <em>{p.under}</em>}</li>)}</ul>
         </li>
       ))}
     </ol>
@@ -42,10 +42,14 @@ const prices = [
   ul li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
   ul span { font-size: 18px; color: #c4c7cb; }
   strong { margin-left: auto; font-size: clamp(31px, 3.4vw, 52px); font-weight: 640; font-stretch: 108%; letter-spacing: -0.045em; line-height: 0.95; white-space: nowrap; }
+  em { flex-basis: 100%; text-wrap: balance; margin-top: 4px; font-style: normal; font-size: 18px; line-height: 1.35; text-align: right; color: var(--sky); }
   small { font-size: 18px; font-weight: 400; font-stretch: 100%; letter-spacing: 0; }
   @media (max-width: 860px) {
     ol > li { grid-template-columns: 56px minmax(0, 1fr); }
     .n { font-size: 50px; }
     ul { grid-column: 1 / -1; padding-top: 6px; }
+    ul li { column-gap: 8px; }
+    ul span { font-size: 17px; }
+    strong { font-size: 29px; }
   }
 </style>

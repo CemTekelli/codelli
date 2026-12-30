@@ -149,8 +149,10 @@ const home: Home = {
     ],
     call: '30-minute call',
     free: 'Free',
+    deducted: 'Deducted if you go ahead within 3 months',
     one: 'One problem',
     several: 'Several, connected',
+    many: 'Several',
   },
   who: {
     title: 'Who does it?',

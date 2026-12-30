@@ -154,8 +154,10 @@ const home = {
     ],
     call: 'Appel de 30 minutes',
     free: 'Gratuit',
+    deducted: 'Déduit si vous continuez dans les 3 mois',
     one: 'Un problème',
     several: 'Plusieurs, reliés',
+    many: 'Plusieurs',
   },
   who: {
     title: 'Qui s’en occupe ?',

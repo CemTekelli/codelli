@@ -149,8 +149,10 @@ const home: Home = {
     ],
     call: 'Gesprek van 30 minuten',
     free: 'Gratis',
+    deducted: 'Afgetrokken als u binnen 3 maanden verdergaat',
     one: 'Eén probleem',
     several: 'Meerdere, gekoppeld',
+    many: 'Meerdere',
   },
   who: {
     title: 'Wie doet dat?',

@@ -53,13 +53,13 @@ src/
 
 **Textes.** Le fichier français définit le type, NL et EN doivent avoir exactement la même forme. On écrit avec des espaces simples : `typography()` pose les insécables. Les balises `<mark>`, `<strong>` et `<a>` sont permises dans les champs affichés avec `set:html`. Le néerlandais est celui de Belgique.
 
-**Prix.** Uniquement dans `config.ts`. Attention, l'article `integrer-chatbot-ia-pme-belgique` les cite en toutes lettres.
+**Prix.** Uniquement dans `config.ts`. Attention, l'article `integrer-chatbot-ia-pme-belgique` les cite en toutes lettres. Le diagnostic est déduit si le client continue dans les 3 mois.
 
 **Problèmes.** `Problems.astro` sert à l'accueil et à la page avocats. Une ligne : le problème dit par le client, ce qui arrive, deux contrôles, un brouillon, une question, oui ou non. Ce sont des boutons radio, le choix marche sans JavaScript (`:has()`).
 
 **Le fil de l'accueil.** Les titres se répondent, à garder dans cet ordre : quel problème vous coûte le plus cher ? combien vous coûte-t-il ? comment on le règle, qui s'en occupe ? on parle de votre problème ? Le problème choisi en haut est repris par le calcul.
 
-**Calcul.** `cost.ts` : deux curseurs par problème, dans l'ordre de `stage.items`, les libellés sont dans `home.cost.items`. 48 € de l'heure est le coût horaire moyen en Belgique (Eurostat, 2024, à mettre à jour avec la note des trois `home.ts`), les autres valeurs de départ sont des exemples et la page le dit. Le calcul montre ce que le problème coûte, jamais ce que l'IA rapporterait. On compare une année à une année : la perte, et le prix de la première année (diagnostic, une automatisation, douze mois de suivi). Si la perte est plus petite, il dit que l'IA ne se justifie pas : à garder.
+**Calcul.** `cost.ts` : deux curseurs par problème, dans l'ordre de `stage.items`, les libellés sont dans `home.cost.items`. 48 € de l'heure est le coût horaire moyen en Belgique (Eurostat, 2024, à mettre à jour avec la note des trois `home.ts`), les autres valeurs de départ sont des exemples et la page le dit. Le calcul montre ce que le problème coûte, jamais ce que l'IA rapporterait. On compare une année à une année : la perte, et le prix de la première année (une automatisation, diagnostic déduit, et douze mois de suivi). Si la perte est plus petite, il dit que l'IA ne se justifie pas : à garder.
 
 **Dates des démonstrations.** `{{53|long}}` veut dire 53 jours après le lundi de la semaine en cours. Écrit à la construction, remis à jour à la visite. Aucune date de démonstration en dur.
 

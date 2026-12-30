@@ -39,10 +39,11 @@ const site: Site = {
   from: 'vanaf',
   perMonth: '/maand',
   offers: {
-    diagnosis: { name: 'Diagnose', short: 'Drie problemen bij u onderzocht, elk met een bedrag.' },
+    diagnosis: { name: 'Diagnose', short: 'Drie problemen bij u onderzocht, elk met een bedrag. Afgetrokken als u binnen 3 maanden verdergaat.' },
     automation: { name: 'Automatisering', short: 'AI voor één probleem, gekoppeld aan uw tools.' },
     system: { name: 'Bedrijfssysteem', short: 'Meerdere problemen gekoppeld, met uw eigen scherm.' },
-    care: { name: 'Opvolging', short: 'We bewaken en verbeteren uw AI.' },
+    care: { name: 'Opvolging van een automatisering', short: 'We bewaken en verbeteren uw AI.' },
+    systemCare: { name: 'Opvolging van een bedrijfssysteem', short: 'We bewaken en verbeteren het geheel.' },
   },
 };
 export default site;

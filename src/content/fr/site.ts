@@ -38,10 +38,11 @@ const site = {
   from: 'dès',
   perMonth: '/mois',
   offers: {
-    diagnosis: { name: 'Diagnostic', short: 'Trois problèmes étudiés chez vous, chacun chiffré.' },
+    diagnosis: { name: 'Diagnostic', short: 'Trois problèmes étudiés chez vous, chacun chiffré. Déduit si vous continuez dans les 3 mois.' },
     automation: { name: 'Automatisation', short: 'Une IA pour un problème, branchée sur vos outils.' },
     system: { name: 'Système métier', short: 'Plusieurs problèmes reliés, avec votre propre écran.' },
-    care: { name: 'Suivi', short: 'Nous surveillons et améliorons votre IA.' },
+    care: { name: 'Suivi d’une automatisation', short: 'Nous surveillons et améliorons votre IA.' },
+    systemCare: { name: 'Suivi d’un système métier', short: 'Nous surveillons et améliorons l’ensemble.' },
   },
 };
 export default site;

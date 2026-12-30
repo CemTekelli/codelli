@@ -39,10 +39,11 @@ const site: Site = {
   from: 'from',
   perMonth: '/month',
   offers: {
-    diagnosis: { name: 'Diagnosis', short: 'Three problems studied at your company, each with a figure.' },
+    diagnosis: { name: 'Diagnosis', short: 'Three problems studied at your company, each with a figure. Deducted if you go ahead within 3 months.' },
     automation: { name: 'Automation', short: 'AI for one problem, connected to your tools.' },
     system: { name: 'Business system', short: 'Several problems connected, with your own screen.' },
-    care: { name: 'Follow-up', short: 'We monitor and improve your AI.' },
+    care: { name: 'Follow-up of an automation', short: 'We monitor and improve your AI.' },
+    systemCare: { name: 'Follow-up of a business system', short: 'We monitor and improve the whole.' },
   },
 };
 export default site;

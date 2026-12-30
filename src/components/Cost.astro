@@ -43,7 +43,7 @@ const words = { h: c.h, month: `${TIMES.month} ${c.months}`, week: `${TIMES.week
       <div class="fix">
         <p><b><small>{site.from}</small> {price(FIRST_YEAR, lang)}</b> <span>{c.fix}</span></p>
         <i style={`--w:${FIRST_YEAR / max}`}></i>
-        <p class="sum">{price(PRICES.diagnosis, lang)} + {price(PRICES.automation, lang)} + 12 × {price(PRICES.care, lang)}, {c.then.replace('{p}', price(CARE_YEAR, lang))}</p>
+        <p class="sum">{price(PRICES.automation, lang)} + 12 × {price(PRICES.care, lang)}, {c.then.replace('{p}', price(CARE_YEAR, lang))}</p>
       </div>
       <p class="verdict" id="verdict" aria-live="polite">{c.worth}</p>
     </div>

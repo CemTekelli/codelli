@@ -1,6 +1,6 @@
 /** Contenu de /llms.txt et /llms-full.txt, écrit à partir des textes du site : rien à tenir à jour à la main. */
 import { getEntry } from 'astro:content';
-import { COMPANY, PRICES, SITE } from './config.ts';
+import { COMPANY, PRICES, SITE, fixed, monthly, type Offer } from './config.ts';
 import type { ArticleKey, Lang, PageKey } from './i18n/routes.ts';
 import { ARTICLES, LANGS, PAGES, articlePaths, url } from './i18n/routes.ts';
 import { price } from './i18n/text.ts';
@@ -12,8 +12,8 @@ const list = (items: string[]) => items.map((x) => `- ${plain(x)}`).join('\n');
 
 const prices = (lang: Lang) => {
   const { site } = content(lang);
-  return list((Object.keys(PRICES) as (keyof typeof PRICES)[]).map((k) =>
-    `${site.offers[k].name} : ${k === 'diagnosis' ? '' : `${site.from} `}${price(PRICES[k], lang)}${k === 'care' ? site.perMonth : ''}. ${site.offers[k].short}`));
+  return list((Object.keys(PRICES) as Offer[]).map((k) =>
+    `${site.offers[k].name} : ${fixed(k) ? '' : `${site.from} `}${price(PRICES[k], lang)}${monthly(k) ? site.perMonth : ''}. ${site.offers[k].short}`));
 };
 const pages = (lang: Lang) => {
   const c = content(lang);

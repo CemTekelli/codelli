@@ -1,5 +1,5 @@
 /** Données structurées schema.org. Les prix et les coordonnées viennent de src/config.ts, les textes des contenus. */
-import { COMPANY, PRICES, SITE } from './config.ts';
+import { COMPANY, PRICES, SITE, fixed, monthly, type Offer } from './config.ts';
 import type { Lang, PageKey } from './i18n/routes.ts';
 import { HTML_LANG, url } from './i18n/routes.ts';
 import { content } from './content/index.ts';
@@ -46,7 +46,7 @@ export const website = (lang: Lang) => ({
 
 export function offers(lang: Lang) {
   const { offers: names } = content(lang).site;
-  return (Object.keys(PRICES) as (keyof typeof PRICES)[]).map((k) => ({
+  return (Object.keys(PRICES) as Offer[]).map((k) => ({
     '@type': 'Service',
     name: plain(names[k].name),
     description: plain(names[k].short),
@@ -56,9 +56,9 @@ export function offers(lang: Lang) {
       '@type': 'Offer',
       url: SITE + url('home', lang, '#prix'),
       priceSpecification: {
-        '@type': k === 'care' ? 'UnitPriceSpecification' : 'PriceSpecification',
-        ...(k === 'diagnosis' ? { price: PRICES[k] } : { minPrice: PRICES[k] }),
-        ...(k === 'care' ? { unitCode: 'MON' } : {}),
+        '@type': monthly(k) ? 'UnitPriceSpecification' : 'PriceSpecification',
+        ...(fixed(k) ? { price: PRICES[k] } : { minPrice: PRICES[k] }),
+        ...(monthly(k) ? { unitCode: 'MON' } : {}),
         priceCurrency: 'EUR',
         valueAddedTaxIncluded: false,
       },
