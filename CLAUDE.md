@@ -70,7 +70,7 @@ Deux formes, celles du logo : le panneau arrondi à gauche (C) et la barre (l). 
 - `netlify.toml` contient les redirections (les trois règles 404 restent en dernier) et la **CSP**. Elle refuse tout script écrit dans une page : `assetsInlineLimit: 0` garde les scripts en fichiers. Un nouveau service extérieur doit y être ajouté, sinon il marche en local et casse en ligne.
 - Google Tag Manager (`GTM-N6J49WQW`) se charge **après accord seulement**, voir `scripts/consent.ts`. GA4 est réglé dans GTM. Une balise HTML personnalisée dans GTM serait bloquée par la CSP.
 - Évènements envoyés : `calendly_open`, `calendly_booked`, `contact_sent`.
-- Le formulaire s'appelle `contact` dans Netlify Forms (champs `name`, `email`, `company`, `message`, `langue`, piège `bot-field`).
+- Le formulaire s'appelle `contact` dans Netlify Forms (champs `name`, `email`, `company`, `message`, `langue`, piège `bot-field`). La détection des formulaires doit être activée dans Netlify (Forms), puis le site redéployé. Signe qu'elle marche : `data-netlify` disparaît du HTML en ligne.
 - Calendly est une iframe créée au clic. Ne pas masquer son bandeau cookies.
 
 ## Avant de dire que c'est fini

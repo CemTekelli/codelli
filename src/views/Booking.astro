@@ -2,7 +2,7 @@
 import type { Lang } from '../i18n/routes.ts';
 import { PAGES, url } from '../i18n/routes.ts';
 import { content } from '../content/index.ts';
-import { CALENDLY } from '../config.ts';
+import { CALENDLY, COMPANY } from '../config.ts';
 import { breadcrumb, organization } from '../schema.ts';
 import Base from '../layouts/Base.astro';
 
@@ -57,7 +57,7 @@ const frame = `${CALENDLY}?embed_domain=codelli.tech&embed_type=Inline&primary_c
           <button class="btn" type="submit"><span>{f.send}</span></button>
           <a class="note" href={url('privacy', lang, '#donnees')}>{f.privacy}</a>
         </div>
-        <p class="failed" role="alert" hidden>{f.failed}</p>
+        <p class="failed" role="alert" hidden set:html={f.failed.replace(COMPANY.email, `<a href="mailto:${COMPANY.email}">${COMPANY.email}</a>`)} />
       </form>
       <p class="sent" id="message-envoye" tabindex="-1">{f.sent}</p>
     </div>

@@ -113,7 +113,7 @@
 # ── En-têtes ───────────────────────────────────────────────────────────────────
 # La politique de sécurité (CSP) ne s'applique qu'en ligne, pas avec `npm run dev`.
 # Elle refuse tout script écrit dans une page : passer par src/scripts/.
-# Un nouveau service extérieur doit être ajouté ici.
+# Un nouveau service extérieur doit être ajouté ici. app.netlify.com sert la barre d'outils des aperçus.
 
 [[headers]]
   for = "/*"
@@ -122,7 +122,7 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://www.google.com/g/collect https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://calendly.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://www.google.com/g/collect https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://calendly.com https://app.netlify.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
 
 [[headers]]
   for = "/_astro/*"

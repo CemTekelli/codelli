@@ -61,6 +61,9 @@ form.addEventListener('submit', async (e) => {
     sent.focus();
     track('contact_sent');
   } catch {
+    // Le texte n'est jamais perdu : le lien ouvre un e-mail déjà rempli.
+    const text = fields.map((f) => f.value.trim());
+    failed.querySelector('a')!.search = new URLSearchParams({ subject: `Codelli - ${text[0]}`, body: `${text[2]}\n\n${text[0]}\n${text[1]}` }).toString().replace(/\+/g, '%20');
     failed.hidden = false;
   } finally {
     button.removeAttribute('aria-disabled');
