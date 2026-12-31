@@ -9,10 +9,10 @@ const home: Home = {
   hero: {
     title: 'AI bereidt voor, u beslist',
     text: 'We bouwen AI op maat die aanpakt wat uw bedrijf het meeste geld kost.',
-    alt: 'Een hoge, slordige stapel dossiers, met helemaal onderaan een blauw dossier',
+    alt: 'Papieren en gereedschap door elkaar op een tafel, eronder steekt een blauw blad uit',
     tags: ['Offerte te laat', 'Uren niet gefactureerd', 'Planning in de war', 'Defect op komst', 'Vraag zonder antwoord'],
     done: ['Offerte klaar', 'Factuur klaar', 'Planning rond', 'Defect gemeld', 'Antwoord gevonden'],
-    start: { n: 17, text: 'problemen vanmorgen' },
+    start: { n: 13, text: 'problemen vanmorgen' },
     end: { n: 1, text: 'beslissing voor u' },
     see: 'Bekijk voorbeelden',
     replay: 'Opnieuw',

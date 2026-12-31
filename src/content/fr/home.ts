@@ -110,12 +110,12 @@ const home = {
   hero: {
     title: 'L’IA prépare, vous décidez',
     text: 'Nous construisons l’IA sur mesure qui s’attaque à ce qui coûte le plus cher à votre entreprise.',
-    alt: 'Une haute pile de dossiers en désordre, et tout en bas un dossier bleu',
-    /** De haut en bas de la pile. Cinq, comme les repères du film. */
+    alt: 'Des papiers et des outils en désordre sur une table, une page bleue dépasse dessous',
+    /** Dans l’ordre des repères du film : le mètre, le bon de travail, le téléphone, la bride, le carnet. */
     tags: ['Devis en retard', 'Heures non facturées', 'Planning à refaire', 'Panne à éviter', 'Question sans réponse'],
     /** Les mêmes, une fois le film fini. */
     done: ['Devis prêt', 'Facture prête', 'Planning refait', 'Panne repérée', 'Réponse trouvée'],
-    start: { n: 17, text: 'problèmes ce matin' },
+    start: { n: 13, text: 'problèmes ce matin' },
     end: { n: 1, text: 'décision pour vous' },
     see: 'Voir des exemples',
     replay: 'Revoir',

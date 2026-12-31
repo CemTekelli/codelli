@@ -8,7 +8,7 @@ const replay = film.querySelector<HTMLButtonElement>('button')!;
 const [from, to] = number.dataset.count!.split('-').map(Number) as [number, number];
 
 const tags = [...film.querySelectorAll<HTMLElement>('.tags:not(.done) li')];
-/** Place de chaque étiquette à l'image `f` (24 par seconde), entre deux repères. */
+/** Place de chaque étiquette à l'image `f` (30 par seconde), entre deux repères. */
 const stick = (f: number) =>
   tags.forEach((tag, i) => {
     const path = marks[i]!;
@@ -20,11 +20,12 @@ const stick = (f: number) =>
     tag.style.left = `${a[0]! + (b[0]! - a[0]!) * t}%`;
     const top = a[1]! + (b[1]! - a[1]!) * t;
     tag.style.top = `${top}%`;
-    tag.style.opacity = String(Math.min(1, Math.max(0, (top - 3) / 9))); // s'efface avant l'en-tête
+    // Chaque étiquette suit son objet et s'efface quand il se pose. Elles reviennent rangées à la fin.
+    tag.style.opacity = String((a[2] ?? 1) + ((b[2] ?? 0) - (a[2] ?? 1)) * t);
   });
 
 const follow = () => {
-  stick(video.currentTime * 24);
+  stick(video.currentTime * 30);
   const k = video.duration ? Math.min(1, video.currentTime / (video.duration * 0.94)) : 0;
   number.textContent = String(Math.round(from + (to - from) * k));
   if (k === 1) film.classList.add('one');

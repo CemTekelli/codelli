@@ -9,10 +9,10 @@ const home: Home = {
   hero: {
     title: 'AI prepares, you decide',
     text: 'We build custom AI that tackles what costs your company the most.',
-    alt: 'A tall, messy pile of files with a blue folder at the very bottom',
+    alt: 'Papers and tools in a mess on a table, with a blue page sticking out underneath',
     tags: ['Quote overdue', 'Hours not billed', 'Schedule to redo', 'Breakdown ahead', 'Question unanswered'],
     done: ['Quote ready', 'Invoice ready', 'Schedule redone', 'Breakdown spotted', 'Answer found'],
-    start: { n: 17, text: 'problems this morning' },
+    start: { n: 13, text: 'problems this morning' },
     end: { n: 1, text: 'decision for you' },
     see: 'See examples',
     replay: 'Replay',
