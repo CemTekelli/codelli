@@ -41,7 +41,7 @@ src/
   articles/{fr,nl,en} articles en Markdown
   pages/             un fichier par type de page : il donne ses 3 adresses
   views/             une vue par page, commune aux 3 langues
-  components/        sections (HeroFilm, Problems, Cost, Path, Who, Trio, Letter) et photos (Thing)
+  components/        sections (HeroFilm, Problems, Cost, Path, Who, Trio) et photos (Thing)
   scripts/           tout le JavaScript du navigateur
   layouts/Base.astro la seule mise en page (head, en-tête, pied, cookies)
   cost.ts            hypothèses du calcul de l'accueil
@@ -55,7 +55,7 @@ src/
 
 **Prix.** Uniquement dans `config.ts`. Attention, l'article `integrer-chatbot-ia-pme-belgique` les cite en toutes lettres. Le diagnostic est déduit si le client continue dans les 3 mois. L'utilisation de l'IA et l'hébergement sont facturés en plus, au prix coûtant.
 
-**Problèmes.** `Problems.astro` sert à l'accueil et à la page avocats. Une ligne : le problème dit par le client, ce qui arrive, deux contrôles, un brouillon, une question, oui ou non. Ce sont des boutons radio, le choix marche sans JavaScript (`:has()`). Chaque problème a sa photo (`things`, dans le même ordre). Sur téléphone, l'exemple s'ouvre sous la réponse choisie. Tout est visible dès l'arrivée : ne jamais cacher un contenu en attendant une animation.
+**Problèmes.** `Problems.astro` sert à l'accueil et à la page avocats. Une ligne : le problème dit par le client, ce qui arrive, deux contrôles, un brouillon, une question, oui ou non. Ce sont des boutons radio, le choix marche sans JavaScript (`:has()`). Chaque problème a sa photo (`things`, dans le même ordre) : sur ordinateur elle tient dans la moitié gauche du panneau et les fiches dans la moitié droite, rien n'est caché. Sur téléphone, l'exemple s'ouvre sous la réponse choisie. Tout est visible dès l'arrivée : ne jamais cacher un contenu en attendant une animation.
 
 **Le fil de l'accueil.** Les titres se répondent, à garder dans cet ordre : quel problème vous coûte le plus cher ? combien vous coûte-t-il ? comment on le règle, qui s'en occupe ? on parle de votre problème ? Le problème choisi en haut est repris par le calcul.
 
@@ -70,10 +70,11 @@ src/
 Deux formes, celles du logo : le panneau arrondi à gauche (C) et la barre (l). Barre noire : c'est réglé. **Barre cobalt : c'est à vous de décider.** Le cobalt ne sert qu'aux décisions et aux liens.
 
 - Jetons en haut de `styles/base.css`. Le calcul est la seule section noire de l'accueil : c'est la perte. Les quatre volets des prix forment le C et la barre. Coins droits partout, sauf le C. Pas de dégradé, pas d'ombre décorative, pas de capitales pour les étiquettes, pas d'apparition en fondu à chaque section.
-- **Les photos d'objets** (`src/assets/objets`) viennent du même studio que la pile : papier blanc, noir, acier, et **un seul élément bleu, ce qui reste à décider**. Fond calé sur `--ground` par `scripts/objets.py`, à poser sur un fond `--ground`.
+- **Les photos d'objets** (`src/assets/objets`) : les objets du métier de l'exemple, rangés, vus exactement du dessus, lumière dure venue d'en haut à gauche, et **une seule chose cobalt, ce qui reste à décider** (l'étiquette de prix, la fiche des heures, le troisième trousseau, le joint neuf, la fiche la plus récente). Seuls des chiffres et des unités s'y lisent : la même image sert aux trois langues. Aucune marque. Rendus carrés (3:2 pour `qui`), fond déjà calé sur `--ground` ; `scripts/objets.py` ajoute une marge de fond, éteint les ombres au bord et signale un objet coupé. À poser sur un fond `--ground`, en `object-fit: contain`.
+- Pas d'image quand elle ne dit rien : le blog et la page de rendez-vous n'en ont pas.
 - Le mouvement montre un changement. Il démarre tout de suite et dure moins d'une demi-seconde, sauf le film. Une seule courbe, `--ease`. Les ouvertures de section suivent le défilement en CSS (`animation-timeline`), sans script : un navigateur qui ne connaît pas voit la version ouverte.
 - `prefers-reduced-motion` coupe tout. Sans JavaScript (`@media (scripting: none)`), chaque page reste lisible.
-- Le film de l'accueil (la pile qui se vide) et ses deux images sont préparés par `scripts/film.py`, qui cale le fond des rendus sur `--ground`. Le nombre de départ, 17, est le nombre de dossiers dans l'image. `reperes.json` donne la place des cinq étiquettes image par image : si le film change, le recalculer. Sans JavaScript ou en mouvement réduit, la première image suffit.
+- Le film de l'accueil (la pile qui se vide) et ses deux images sont préparés par `scripts/film.py`, qui cale le fond des rendus sur `--ground`. Le film est encodé en 720 px (environ 200 ko) et part dès qu'il est prêt. Le nombre de départ, 17, est le nombre de dossiers dans l'image. `reperes.json` donne la place des cinq étiquettes image par image : si le film change, le recalculer. Sans JavaScript ou en mouvement réduit, la première image suffit.
 - Police : `codelli-sans.woff2` est une version allégée de Mona Sans (licence OFL, renommée comme elle l'exige). Graisses 400 à 650, largeurs 100 à 110 %, alphabet latin.
 
 ## Netlify, mesure et sécurité

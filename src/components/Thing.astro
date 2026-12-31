@@ -1,15 +1,15 @@
 ---
-/** Une photo d'objet sur le fond --ground, sans bord visible. Préparée par scripts/objets.py (le dossier bleu, par scripts/film.py). */
+/** Une photo des objets d'un métier, rangés, vus du dessus, sur le fond --ground, sans bord visible. Une seule chose y est cobalt : ce qui reste à décider. Préparée par scripts/objets.py. */
 import type { ImageMetadata } from 'astro';
 
-export type ThingName = 'bac' | 'pique' | 'cartes' | 'roulement' | 'carnet' | 'plan' | 'dossier';
+export type ThingName = 'devis' | 'facture' | 'planning' | 'panne' | 'savoir' | 'qui' | 'avocats' | 'delai' | 'piece' | 'croise';
 interface Props {
   name: ThingName;
   sizes: string;
   eager?: boolean;
 }
 const { name, sizes, eager = false } = Astro.props;
-const files = import.meta.glob<ImageMetadata>(['../assets/objets/*.{avif,webp}', '../assets/film/dossier-*.{avif,webp}'], { eager: true, import: 'default' });
+const files = import.meta.glob<ImageMetadata>('../assets/objets/*.{avif,webp}', { eager: true, import: 'default' });
 const set = (type: string) =>
   Object.entries(files)
     .flatMap(([path, img]) => {

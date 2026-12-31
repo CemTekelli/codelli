@@ -66,7 +66,7 @@ else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       new IntersectionObserver((entries, io) => {
         if (!entries.some((x) => x.isIntersecting)) return;
         io.disconnect();
-        void start(350);
+        void start(80); // l'image fixe ne reste qu'un instant : le film part dès qu'il est prêt
       }, { threshold: 0.15 }).observe(film);
     if (video.readyState >= 3) play();
     else video.addEventListener('canplay', play, { once: true });

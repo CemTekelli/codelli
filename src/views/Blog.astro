@@ -17,7 +17,7 @@ const list = (await Promise.all((Object.keys(ARTICLES) as ArticleKey[]).map(asyn
 const date = new Intl.DateTimeFormat(HTML_LANG[lang] === 'en' ? 'en-GB' : HTML_LANG[lang], { dateStyle: 'long', timeZone: 'UTC' });
 ---
 <Base lang={lang} paths={PAGES.blog} page="blog" {...c.meta} data={[organization(lang), breadcrumb(lang, c.title, url('blog', lang))]}>
-  <PageHead title={c.title} text={c.text} thing="pique" />
+  <PageHead title={c.title} text={c.text} />
   <section class="band white">
     <ul>
       {list.map((a) => (

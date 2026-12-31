@@ -96,8 +96,8 @@ const sizes = '(max-width: 900px) 110vw, min(62vw, 108vh)';
     .film { margin-top: 4vw; }
     .frame { translate: -17% 0; }
     .tags li { font-size: clamp(10.5px, 3.3vw, 18px); }
-    .done { left: auto; right: calc(var(--side) - 17%); top: 0; }
-    .count p { transform-origin: 0 60%; }
+    .done { left: auto; right: calc(var(--side) - 17% + 2px); top: 0; }
+    .count p { transform-origin: 0 60%; justify-self: start; } /* le nombre grossit un instant sans sortir de l'écran */
   }
   @media (max-width: 350px) { .frame { translate: -19% 0; } .done { right: calc(var(--side) - 19%); } }
 </style>

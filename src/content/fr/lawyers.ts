@@ -69,7 +69,6 @@ const lawyers = {
   title: 'Votre courrier lu, vos délais surveillés',
   text: 'L’IA classe chaque courrier et vous signale les dates absentes de votre agenda.',
   tryIt: 'Essayer',
-  letter: { title: 'Courrier', label: 'Conclusions au plus tard le', tag: 'Absente de l’agenda' },
   stage,
   limits: {
     title: 'Ce qu’elle ne fait jamais',

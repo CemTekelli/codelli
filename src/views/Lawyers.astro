@@ -5,7 +5,6 @@ import { atComma } from '../i18n/text.ts';
 import { content } from '../content/index.ts';
 import { breadcrumb, lawyersService, organization } from '../schema.ts';
 import Base from '../layouts/Base.astro';
-import Letter from '../components/Letter.astro';
 import Problems from '../components/Problems.astro';
 import Thing from '../components/Thing.astro';
 import Trio from '../components/Trio.astro';
@@ -21,10 +20,10 @@ const { site, lawyers: c } = content(lang);
       <p class="lead">{c.text}</p>
       <div class="actions"><a class="btn big" href="#problemes"><span>{c.tryIt}</span></a><a class="link" href={url('booking', lang)}>{site.book}</a></div>
     </div>
-    <div class="show"><Thing name="carnet" sizes="(max-width: 900px) 100vw, 56vw" eager /><Letter lang={lang} {...c.letter} /></div>
+    <div class="show"><Thing name="avocats" sizes="(max-width: 900px) 100vw, 46vw" eager /></div>
   </section>
 
-  <Problems lang={lang} stage={c.stage} things={['carnet', 'bac', 'cartes']} />
+  <Problems lang={lang} stage={c.stage} things={['delai', 'piece', 'croise']} />
   <Trio {...c.limits} />
 
   <section class="band pilot">
@@ -39,12 +38,7 @@ const { site, lawyers: c } = content(lang);
   h1 { font-size: clamp(42px, 5.5vw, 100px); }
   .lead { margin: clamp(22px, 2.4vw, 36px) 0 clamp(28px, 3vw, 44px); max-width: 22em; font-size: clamp(19px, 1.6vw, 25px); line-height: 1.38; }
   .show { position: relative; margin-right: calc(var(--side) * -1); }
-  .show :global(img) { width: 118%; max-width: none; margin-left: -12%; height: auto; }
-  /* La fiche tient en deux lignes : la date, et ce qui cloche. */
-  .show :global(.letter) { position: absolute; left: 1%; bottom: 9%; width: min(300px, 64%); padding: 20px 20px 34px 31px; }
-  .show :global(.letter :is(i, b)) { display: none; }
-  .show :global(.letter p) { margin-top: 0; }
-  .show :global(.letter mark) { margin-bottom: 0; }
+  .show :global(img) { width: 100%; height: auto; max-height: min(74svh, 720px); object-fit: contain; }
   .pilot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px var(--gap); align-items: end; }
   .pilot h2 { max-width: 7em; }
   .pilot p { max-width: 24em; font-size: clamp(20px, 1.8vw, 27px); line-height: 1.34; letter-spacing: -0.015em; }
@@ -52,7 +46,6 @@ const { site, lawyers: c } = content(lang);
     .top, .pilot { grid-template-columns: minmax(0, 1fr); }
     .top { min-height: 0; padding-top: 112px; padding-bottom: 28px; gap: 0; }
     .show { margin-inline: calc(var(--side) * -1); }
-    .show :global(img) { width: 100%; margin: 0; }
-    .show :global(.letter) { left: var(--side); bottom: 7%; }
+    .show :global(img) { max-height: none; }
   }
 </style>

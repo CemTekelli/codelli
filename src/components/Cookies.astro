@@ -20,6 +20,12 @@ const { cookies } = content(lang).site;
   .cookies a { white-space: nowrap; text-underline-offset: 4px; }
   .acts { flex: none; flex-wrap: nowrap; gap: 8px; }
   .act { --cobalt: var(--ink); min-width: 64px; padding-inline: 16px; }
+  /* Téléphone : une bande basse sur toute la largeur, deux boutons de même taille. Elle ne cache qu'une ligne de la page. */
+  @media (max-width: 560px) {
+    .cookies { left: 0; right: 0; bottom: 0; max-width: none; gap: 10px; padding: 8px 10px max(8px, env(safe-area-inset-bottom)) 12px; border-left-width: 7px; font-size: 14px; line-height: 1.25; }
+    .acts { gap: 6px; }
+    .act { min-width: 58px; min-height: 44px; padding-inline: 10px; font-size: 15px; }
+  }
   @media (prefers-reduced-motion: no-preference) {
     .cookies { animation: arrive 0.5s var(--ease) both; }
   }

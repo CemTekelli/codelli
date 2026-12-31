@@ -134,6 +134,11 @@ const links = [
   .links a:is([aria-current], :active) { color: var(--sky); }
   .more { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 16px 0 28px; font-size: 18px; }
   .more a { display: block; padding: 10px 0; text-decoration: none; color: #dcdee1; }
+  /* Téléphone debout : la deuxième liste remplit la place, une ligne par lien. */
+  @media (max-width: 560px) and (min-height: 641px) {
+    .more { display: block; margin-top: 22px; font-size: 21px; font-weight: 600; letter-spacing: -0.02em; }
+    .more a { padding: 11px 0; }
+  }
   .more a:is(:hover, [aria-current]) { color: var(--sky); }
   .bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; margin-top: auto; }
   .bottom .btn { flex: 0 1 auto; }

@@ -112,9 +112,9 @@ mark { background: var(--pale); color: inherit; font-weight: 600; padding: 2px 0
 
 input[type='range'] { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; }
 /* La partie parcourue est pleine, le reste est discret. */
-input[type='range']::-webkit-slider-runnable-track { height: 5px; background: linear-gradient(var(--track, var(--ink)), var(--track, var(--ink))) 0 0 / calc(var(--p, 1) * 100%) 100% no-repeat, var(--rest, var(--line)); }
-input[type='range']::-moz-range-track { height: 5px; background: linear-gradient(var(--track, var(--ink)), var(--track, var(--ink))) 0 0 / calc(var(--p, 1) * 100%) 100% no-repeat, var(--rest, var(--line)); }
-input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 40px; margin-top: -17.5px; background: var(--track, var(--ink)); border: 0; border-radius: 0; }
+input[type='range']::-webkit-slider-runnable-track { height: 7px; background: linear-gradient(var(--track, var(--ink)), var(--track, var(--ink))) 0 0 / calc(var(--p, 1) * 100%) 100% no-repeat, var(--rest, var(--line)); }
+input[type='range']::-moz-range-track { height: 7px; background: linear-gradient(var(--track, var(--ink)), var(--track, var(--ink))) 0 0 / calc(var(--p, 1) * 100%) 100% no-repeat, var(--rest, var(--line)); }
+input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 40px; margin-top: -16.5px; background: var(--track, var(--ink)); border: 0; border-radius: 0; }
 input[type='range']::-moz-range-thumb { width: 16px; height: 40px; background: var(--track, var(--ink)); border: 0; border-radius: 0; }
 
 /* Une section colorée s'ouvre comme le symbole : le C, suivi de sa barre. */

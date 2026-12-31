@@ -11,7 +11,6 @@ const lawyers: Lawyers = {
   title: 'Uw post gelezen, uw termijnen bewaakt',
   text: 'AI klasseert elke brief en meldt u de datums die niet in uw agenda staan.',
   tryIt: 'Probeer het',
-  letter: { title: 'Brief', label: 'Conclusie uiterlijk op', tag: 'Niet in de agenda' },
   stage: {
     title: 'Drie brieven, vanmorgen',
     steps: { arrives: 'Er komt iets binnen', prepares: 'AI bereidt voor', decides: 'U beslist' },

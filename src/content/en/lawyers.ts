@@ -11,7 +11,6 @@ const lawyers: Lawyers = {
   title: 'Your mail read, your deadlines watched',
   text: 'AI files every letter and flags the dates missing from your diary.',
   tryIt: 'Try it',
-  letter: { title: 'Letter', label: 'Submissions due by', tag: 'Not in the diary' },
   stage: {
     title: 'Three letters, this morning',
     steps: { arrives: 'Something arrives', prepares: 'AI prepares', decides: 'You decide' },

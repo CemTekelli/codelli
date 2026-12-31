@@ -33,7 +33,7 @@ F = sorted(glob.glob(f'{SRC}/f[0-9][0-9][0-9].png'))
 if F:
     w = Image.open(F[0]).width
     p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{w}', '-r', '24', '-i', '-',
-        '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-crf', '20', '-preset', 'veryslow', '-tune', 'animation',
+        '-vf', 'scale=720:720:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-crf', '22', '-preset', 'veryslow', '-tune', 'animation',
         '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', '-an', f'{OUT}/pile.mp4'], stdin=subprocess.PIPE)
     for f in F: p.stdin.write(np.asarray(caler(f)).tobytes())
     p.stdin.close(); p.wait()
