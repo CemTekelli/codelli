@@ -35,7 +35,7 @@ const site: Site = {
     text: 'The site has changed, and so has this page.',
     back: 'Back to the home page',
   },
-  share: { alt: 'A key board in the dark, a single tag is blue' },
+  share: { alt: 'A schedule redone by AI, and one question: approve it?' },
   from: 'from',
   perMonth: '/month',
   offers: {

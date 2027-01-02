@@ -1,0 +1,32 @@
+---
+/** Le devis se remplit ligne par ligne, avec le prix du verre d'aujourd'hui. Le total attend la décision. */
+import type { Lang } from '../../i18n/routes.ts';
+import { content } from '../../content/index.ts';
+import { price } from '../../i18n/text.ts';
+
+const { lang } = Astro.props as { lang: Lang };
+const { quote: q } = content(lang).home.visuals;
+/** La somme fait le total écrit dans l'exemple : 46 200 €. */
+const lines = [{ name: q.frames, now: 31500 }, { name: q.glass, was: 7560, now: 8400 }, { name: q.fitting, now: 6300 }];
+const total = lines.reduce((sum, x) => sum + x.now, 0);
+---
+<dl class="quote" aria-hidden="true">
+  {lines.map((x, i) => <div style={`--i:${i}`}><dt>{x.name}</dt><dd>{x.was && <s>{price(x.was, lang)}</s>}{price(x.now, lang)}</dd></div>)}
+  <div class="total"><dt>{q.total}</dt><dd>{price(total, lang)}</dd></div>
+</dl>
+
+<style>
+  .quote { font-size: clamp(17px, 1.3vw, 19px); letter-spacing: -0.012em; }
+  .quote div { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: clamp(48px, 7svh, 62px); border-top: 1px solid var(--line); }
+  dd { font-weight: 600; white-space: nowrap; }
+  s { margin-right: 12px; font-weight: 400; color: var(--grey); }
+  .quote .total { min-height: clamp(66px, 9.4svh, 84px); margin-left: -20px; padding: 0 20px 0 26px; border: 0; border-radius: 42px 0 0 42px; background: var(--deal); color: #fff; transition: background 0.3s, opacity 0.3s; }
+  .total dd { font-size: clamp(24px, 2.1vw, 32px); font-stretch: 106%; letter-spacing: -0.04em; }
+  :global(.no) .total { background: #fff; color: var(--ink); }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.play) .quote div { animation: in 0.4s calc(0.1s + var(--i) * 0.12s) cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+    :global(.play) .quote .total { animation: open 0.55s 0.5s var(--ease) backwards; }
+  }
+  @keyframes in { from { opacity: 0; translate: 0 10px; } }
+  @keyframes open { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+</style>

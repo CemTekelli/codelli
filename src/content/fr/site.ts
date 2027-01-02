@@ -34,7 +34,7 @@ const site = {
     text: 'Le site a changé, elle aussi.',
     back: 'Retour à l’accueil',
   },
-  share: { alt: 'Un tableau de clés dans l’ombre, une seule étiquette est bleue' },
+  share: { alt: 'Un planning refait par l’IA, et une question : le valider ?' },
   from: 'dès',
   perMonth: '/mois',
   offers: {

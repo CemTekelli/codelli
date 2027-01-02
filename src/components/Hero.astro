@@ -1,0 +1,36 @@
+---
+/** Un seul écran. Deux colonnes : à gauche l'IA prépare, à droite vous décidez. Le titre, le bouton et l'exemple s'y rangent. */
+import type { Lang } from '../i18n/routes.ts';
+import { url } from '../i18n/routes.ts';
+import { content } from '../content/index.ts';
+import Decision from './Decision.astro';
+import Planning from './visuals/Planning.astro';
+
+const { lang } = Astro.props as { lang: Lang };
+const { site, home } = content(lang);
+const [prepares, decide] = home.hero.title.split(/(?<=,) /);
+---
+<section class="hero">
+  <h1><span>{prepares}</span> <span>{decide}</span></h1>
+  <p class="lead">{home.hero.text}</p>
+  <div class="actions"><a class="btn" href={url('booking', lang)}><span>{site.book}</span></a><a class="link" href="#problemes">{home.hero.see}</a></div>
+  <div class="first"><Decision lang={lang} x={home.stage.items[2]!} again={home.stage.again} play><Planning lang={lang} /></Decision></div>
+</section>
+
+<style>
+  .hero { --cols: minmax(0, 1.45fr) minmax(0, 1fr); display: grid; grid-template: auto auto minmax(0, 1fr) / var(--cols); column-gap: 6px; min-height: min(100svh, 940px); padding: clamp(92px, 14.6svh, 148px) var(--side) clamp(18px, 3svh, 32px); }
+  h1 { grid-column: 1 / -1; display: grid; grid-template-columns: var(--cols); column-gap: 6px; font-size: clamp(44px, 6.25vw, 104px); font-weight: 600; font-stretch: 106%; letter-spacing: -0.048em; line-height: 1; white-space: nowrap; }
+  h1 span { margin-left: -0.035em; }
+  .lead { margin: clamp(18px, 2.6svh, 28px) 0 clamp(24px, 4svh, 44px); max-width: 25em; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.4; letter-spacing: -0.014em; color: var(--ink); }
+  .actions { align-self: start; margin-top: clamp(18px, 2.6svh, 28px); }
+  .first { --split: var(--cols); --ask: clamp(26px, 2.7vw, 42px); grid-column: 1 / -1; display: grid; }
+  @media (max-width: 820px) {
+    .hero { display: block; min-height: 0; padding-top: 104px; padding-bottom: 0; }
+    h1 { display: block; font-size: min(13.6vw, 88px); }
+    h1:lang(nl) { font-size: min(12.9vw, 88px); }
+    h1 span { display: block; }
+    .lead { margin: 18px 0 22px; }
+    .actions { margin: 0 0 34px; }
+    .first { --split: minmax(0, 1fr); margin-inline: calc(var(--side) * -1); }
+  }
+</style>

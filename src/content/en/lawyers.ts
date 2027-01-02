@@ -67,6 +67,7 @@ const lawyers: Lawyers = {
       },
     ],
   },
+  visuals: { hearing: 'Hearing', meeting: 'Expert' },
   limits: {
     title: 'What it never does',
     items: [

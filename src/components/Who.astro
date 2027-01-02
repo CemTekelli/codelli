@@ -3,19 +3,15 @@
 import type { Lang } from '../i18n/routes.ts';
 import { url } from '../i18n/routes.ts';
 import { content } from '../content/index.ts';
-import Thing from './Thing.astro';
 
 const { lang } = Astro.props as { lang: Lang };
 const { who, proof } = content(lang).home;
 ---
-<section class="band white">
-  <div class="who">
-    <div class="thing"><Thing name="qui" sizes="(max-width: 1000px) 100vw, 56vw" /></div>
-    <div>
-      <h2>{who.title}</h2>
-      <p><strong>{who.name}</strong> {who.text}</p>
-      <a class="link" href={url('about', lang)}>{who.more}</a>
-    </div>
+<section class="band">
+  <div>
+    <h2>{who.title}</h2>
+    <p><strong>{who.name}</strong> {who.text}</p>
+    <a class="link" href={url('about', lang)}>{who.more}</a>
   </div>
   <figure>
     <blockquote>{proof.quote}</blockquote>
@@ -24,15 +20,11 @@ const { who, proof } = content(lang).home;
 </section>
 
 <style>
-  .who { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px clamp(32px, 5vw, 84px); align-items: center; }
-  .thing { height: clamp(380px, 37vw, 600px); margin-left: calc(var(--side) * -1); background: var(--ground); border-radius: 0 0 0 0; }
-  .thing :global(img) { width: 100%; height: 100%; object-fit: contain; }
-  p { margin: clamp(20px, 2vw, 32px) 0 10px; max-width: 22em; font-size: clamp(19px, 1.55vw, 24px); line-height: 1.4; letter-spacing: -0.012em; }
-  figure { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px clamp(32px, 6vw, 100px); align-items: end; margin-top: var(--pad); padding-left: clamp(24px, 3vw, 48px); border-left: 11px solid var(--ink); }
-  blockquote { max-width: 17em; font-size: clamp(30px, 4.3vw, 70px); font-weight: 620; font-stretch: 108%; line-height: 1.04; letter-spacing: -0.042em; text-wrap: balance; }
-  figcaption { max-width: 17em; padding-bottom: 6px; line-height: 1.5; }
-  @media (max-width: 1000px) {
-    .who, figure { grid-template-columns: minmax(0, 1fr); }
-    .thing { height: min(66vw, 520px); margin-inline: calc(var(--side) * -1); margin-top: calc(var(--pad) * -1); }
-  }
+  section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 56px clamp(40px, 7vw, 112px); padding-top: clamp(20px, 3vw, 48px); }
+  p { margin: clamp(18px, 1.7vw, 26px) 0 8px; max-width: 24em; font-size: clamp(18px, 1.35vw, 21px); line-height: 1.42; letter-spacing: -0.01em; }
+  figure { padding-left: clamp(22px, 2.6vw, 40px); border-left: 11px solid var(--ink); }
+  blockquote { max-width: 19em; font-size: clamp(26px, 2.9vw, 46px); font-weight: 500; font-stretch: 104%; line-height: 1.14; letter-spacing: -0.034em; text-wrap: pretty; }
+  figcaption { margin-top: clamp(22px, 2.2vw, 34px); line-height: 1.5; color: var(--grey); }
+  figcaption strong { color: var(--ink); }
+  @media (max-width: 900px) { section { grid-template-columns: minmax(0, 1fr); } }
 </style>

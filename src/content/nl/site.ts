@@ -35,7 +35,7 @@ const site: Site = {
     text: 'De site is veranderd, deze pagina ook.',
     back: 'Naar de startpagina',
   },
-  share: { alt: 'Een sleutelbord in het donker, één label is blauw' },
+  share: { alt: 'Een planning die AI heeft aangepast, en één vraag: goedkeuren?' },
   from: 'vanaf',
   perMonth: '/maand',
   offers: {

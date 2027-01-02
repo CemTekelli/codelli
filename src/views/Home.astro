@@ -4,7 +4,13 @@ import { PAGES } from '../i18n/routes.ts';
 import { content } from '../content/index.ts';
 import { offers, organization, person, website } from '../schema.ts';
 import Base from '../layouts/Base.astro';
-import Day from '../components/Day.astro';
+import Hero from '../components/Hero.astro';
+import Problems from '../components/Problems.astro';
+import Quote from '../components/visuals/Quote.astro';
+import Hours from '../components/visuals/Hours.astro';
+import Planning from '../components/visuals/Planning.astro';
+import Machine from '../components/visuals/Machine.astro';
+import Notes from '../components/visuals/Notes.astro';
 import Cost from '../components/Cost.astro';
 import Path from '../components/Path.astro';
 import Who from '../components/Who.astro';
@@ -12,8 +18,9 @@ import Who from '../components/Who.astro';
 const { lang } = Astro.props as { lang: Lang };
 const { home } = content(lang);
 ---
-<Base lang={lang} paths={PAGES.home} page="home" darkTop {...home.meta} data={[organization(lang), website(lang), person(lang), ...offers(lang)]}>
-  <Day lang={lang} />
+<Base lang={lang} paths={PAGES.home} page="home" {...home.meta} data={[organization(lang), website(lang), person(lang), ...offers(lang)]}>
+  <Hero lang={lang} />
+  <Problems lang={lang} stage={home.stage} views={[Quote, Hours, Planning, Machine, Notes]} />
   <Cost lang={lang} />
   <Path lang={lang} />
 

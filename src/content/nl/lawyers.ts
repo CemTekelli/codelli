@@ -67,6 +67,7 @@ const lawyers: Lawyers = {
       },
     ],
   },
+  visuals: { hearing: 'Zitting', meeting: 'Deskundige' },
   limits: {
     title: 'Wat AI hier nooit doet',
     items: [

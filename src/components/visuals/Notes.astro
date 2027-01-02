@@ -1,0 +1,48 @@
+---
+/** Le manomètre se cale sur la dernière des trois fiches de Luc. */
+import type { Lang } from '../../i18n/routes.ts';
+import { content } from '../../content/index.ts';
+
+const { lang } = Astro.props as { lang: Lang };
+const { notes: n } = content(lang).home.visuals;
+const notes = [{ year: 2019, bars: 150 }, { year: 2021, bars: 150 }, { year: 2024, bars: 140 }];
+/** De 0 à 250 bars sur trois quarts de tour. */
+const turn = (bars: number) => -135 + (bars / 250) * 270;
+const ticks = Array.from({ length: 26 }, (_, i) => i * 10);
+---
+<div class="notes" aria-hidden="true">
+  <div class="gauge">
+    <svg viewBox="-100 -100 200 200">
+      {ticks.map((t) => <path class:list={{ big: t % 50 === 0 }} d={`M0 -96V${t % 50 === 0 ? -80 : -88}`} transform={`rotate(${turn(t)})`} />)}
+      <path class="needle" d="M0 10V-74" style={`--from:${turn(150)}deg;--to:${turn(140)}deg`} />
+      <circle r="6" />
+    </svg>
+    <p><b>140</b>{n.unit}</p>
+  </div>
+  <ul>{notes.map((x, i) => <li class:list={{ deal: i === 2 }} style={`--i:${i}`}><span>{n.name} {x.year}</span><b>{x.bars}</b></li>)}</ul>
+</div>
+
+<style>
+  .notes { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+  .gauge { position: relative; max-width: 220px; }
+  svg { width: 100%; height: auto; }
+  path { stroke: #a9abaf; stroke-width: 1.6; }
+  .big { stroke: var(--ink); stroke-width: 2.6; }
+  .needle { stroke: var(--deal); stroke-width: 7; rotate: var(--to); transition: stroke 0.3s; }
+  circle { fill: var(--deal); transition: fill 0.3s; }
+  .gauge p { position: absolute; left: 0; right: 0; bottom: 2%; text-align: center; font-size: 15px; line-height: 1.2; color: var(--grey); }
+  .gauge b { display: block; font-size: clamp(25px, 2.2vw, 34px); font-stretch: 106%; letter-spacing: -0.045em; line-height: 1; color: var(--ink); }
+  li { display: flex; align-items: center; justify-content: space-between; min-height: clamp(50px, 7.4svh, 62px); padding: 0 16px; border-top: 1px solid var(--line); font-size: 17px; white-space: nowrap; }
+  li b { font-size: 19px; }
+  .deal { margin-left: -14px; padding-left: 30px; border: 0; border-radius: 31px 0 0 31px; background: var(--deal); color: #fff; transition: background 0.3s; }
+  :global(.no) .deal { background: #fff; color: var(--ink); }
+  :global(.no) .needle { stroke: var(--grey); }
+  :global(.no) circle { fill: var(--grey); }
+  @media (max-width: 430px) { .notes { gap: 20px; } li { padding-inline: 10px; font-size: 16px; } }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.play) .notes li { animation: in 0.35s calc(var(--i) * 0.14s) cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+    :global(.play) .needle { animation: turn 0.7s 0.3s cubic-bezier(0.34, 1.4, 0.5, 1) backwards; }
+  }
+  @keyframes in { from { opacity: 0; translate: 0 10px; } }
+  @keyframes turn { from { rotate: -135deg; } 55% { rotate: var(--from); } }
+</style>

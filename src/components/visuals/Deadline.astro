@@ -1,0 +1,34 @@
+---
+/** Quatre semaines d'agenda. La date du greffe (53 jours) n'y est pas encore, son rappel non plus (39 jours). */
+import type { Lang } from '../../i18n/routes.ts';
+import { withDates } from '../../i18n/dates.ts';
+
+const { lang } = Astro.props as { lang: Lang };
+const days = Array.from({ length: 28 }, (_, i) => 28 + i);
+---
+<div class="weeks" aria-hidden="true">
+  <p set:html={withDates('{{53|month}}', lang)} />
+  <ol>
+    {days.slice(0, 7).map((d) => <li class="name" set:html={withDates(`{{${d}|letter}}`, lang)} />)}
+    {days.map((d) => <li class:list={{ off: d % 7 > 4, bell: d === 39, deal: d === 53 }} set:html={withDates(`{{${d}|number}}`, lang)} />)}
+  </ol>
+</div>
+
+<style>
+  p { margin-bottom: 10px; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
+  p::first-letter { text-transform: uppercase; }
+  ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  li { display: grid; place-items: center; height: clamp(36px, 5.4svh, 48px); background: #fff; font-size: 16px; font-weight: 500; }
+  .name { height: 24px; background: none; font-size: 14px; font-weight: 400; color: var(--grey); text-transform: uppercase; }
+  .off { background: none; color: var(--grey); }
+  .bell { box-shadow: inset 0 0 0 2px var(--deal); transition: box-shadow 0.3s; }
+  .deal { border-radius: 24px 0 0 24px; background: var(--deal); color: #fff; font-weight: 600; transition: background 0.3s, color 0.3s; }
+  :global(.no) .bell { box-shadow: none; }
+  :global(.no) .deal { border-radius: 0; background: #fff; color: var(--ink); font-weight: 500; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.play) .weeks .deal { animation: pop 0.45s 0.45s var(--ease) backwards; }
+    :global(.play) .weeks .bell { animation: ring 0.3s 0.95s backwards; }
+  }
+  @keyframes pop { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes ring { from { box-shadow: inset 0 0 0 2px transparent; } }
+</style>

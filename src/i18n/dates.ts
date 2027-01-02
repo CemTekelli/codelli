@@ -9,6 +9,9 @@ export const FORMATS = {
   weekday: { weekday: 'long', day: 'numeric', month: 'long' },
   day: { day: 'numeric', month: 'long' },
   short: { day: 'numeric', month: 'short' },
+  month: { month: 'long', year: 'numeric' },
+  number: { day: 'numeric' },
+  letter: { weekday: 'narrow' },
 } as const satisfies Record<string, Intl.DateTimeFormatOptions>;
 export type DateFormat = keyof typeof FORMATS;
 

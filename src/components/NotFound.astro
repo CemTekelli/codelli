@@ -7,7 +7,7 @@ import Base from '../layouts/Base.astro';
 const { lang } = Astro.props as { lang: Lang };
 const { site } = content(lang);
 ---
-<Base lang={lang} paths={PAGES.home} title={`${site.notFound.title} - Codelli`} description={site.notFound.text} noindex quietFooter under="var(--ground)">
+<Base lang={lang} paths={PAGES.home} title={`${site.notFound.title} - Codelli`} description={site.notFound.text} noindex quietFooter>
   <section>
     <svg viewBox="0 0 208 180" aria-hidden="true"><path d="M88 180H140V149.64H88C56.73 149.64 35.88 125.78 35.88 90C35.88 54.22 56.73 30.36 88 30.36H140V0H88C36.96 0 0 37.8 0 90C0 142.2 36.96 180 88 180Z" /><path class="bar" d="M156 0H190.5V180H156Z" /></svg>
     <h1>{site.notFound.title}</h1>
@@ -20,7 +20,7 @@ const { site } = content(lang);
   section { min-height: 88svh; padding: 140px var(--side) 96px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 22px; }
   svg { width: 104px; margin-bottom: 12px; overflow: visible; }
   .bar { fill: var(--cobalt); }
-  h1 { font-size: clamp(42px, 6.4vw, 104px); }
+  h1 { font-size: clamp(40px, 5.3vw, 88px); }
   p { font-size: clamp(18px, 1.5vw, 22px); }
   /* La barre s'est écartée : la page manque. */
   @media (prefers-reduced-motion: no-preference) { .bar { animation: off 1s 0.4s var(--ease) both; } }

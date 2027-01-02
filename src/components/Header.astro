@@ -57,15 +57,16 @@ const links = [
 </dialog>
 
 <style>
-  .nav { --h: 92px; position: fixed; z-index: 40; top: 0; left: 0; right: 0; height: var(--h); padding: 0 var(--side); display: flex; align-items: center; justify-content: space-between; gap: 24px; font-weight: 500; transition: transform 0.35s var(--ease); view-transition-name: nav; }
-  /* En défilant : le C blanc, et le bouton qui en devient la fin et la barre. */
-  .nav::before { content: ''; position: absolute; z-index: -1; inset: 12px calc(var(--side) * 0.5) 12px calc(var(--side) * 0.5); background: #fff; border-radius: 34px 0 0 34px; opacity: 0; transition: opacity 0.2s; box-shadow: 0 14px 34px -20px rgb(23 25 28 / 0.5); }
+  .nav { --h: clamp(72px, 10.2svh, 92px); position: fixed; z-index: 40; top: 0; left: 0; right: 0; height: var(--h); padding: 0 var(--side); display: flex; align-items: center; justify-content: space-between; gap: 24px; font-weight: 500; transition: transform 0.35s var(--ease), height 0.25s var(--ease); view-transition-name: nav; }
+  /* En défilant : plus bas, sur fond blanc. */
+  .nav::before { content: ''; position: absolute; z-index: -1; inset: 0; background: #fff; border-bottom: 1px solid var(--line); opacity: 0; transition: opacity 0.2s; }
+  .nav.stuck { --h: 72px; }
   .nav.stuck::before { opacity: 1; }
   /* Au clavier, l'en-tête reste visible tant qu'on est dedans. Après un toucher, non. */
   .nav.away:not(:has(:focus-visible)) { transform: translateY(-104px); }
   .mark { display: block; padding: 8px 0; }
   .mark :global(svg) { width: 132px; height: auto; }
-  nav { display: flex; gap: clamp(22px, 2.6vw, 40px); margin-left: auto; font-size: 18px; }
+  nav { display: flex; gap: clamp(22px, 2.6vw, 40px); margin-left: auto; font-size: 17px; }
   nav a { position: relative; padding: 12px 0; text-decoration: none; }
   nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 8px; height: 3px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.25s var(--ease); }
   nav a:hover::after, nav a[aria-current]::after { transform: none; }
@@ -74,11 +75,8 @@ const links = [
   .langs a { display: block; padding: 10px 6px; text-decoration: none; color: var(--grey); }
   .langs a:hover, .langs a[aria-current] { color: var(--ink); }
   .langs a[aria-current] { font-weight: 600; }
-  .right .btn { transition: translate 0.25s var(--ease); }
-  .right .btn span, .right .btn::after { transition: height 0.25s var(--ease), border-radius 0.25s var(--ease), background 0.2s, transform 0.3s var(--ease); }
-  .nav.stuck .btn { translate: calc(var(--side) * 0.5) 0; }
-  .nav.stuck .btn span { height: 68px; border-radius: 0; padding-inline: 26px 22px; }
-  .nav.stuck .btn::after { height: 68px; }
+  .right .btn { --b: var(--ink); }
+  .right .btn:hover { --b: #34383e; }
 
   .open { display: none; height: 52px; font-size: 18px; font-weight: 600; align-items: center; gap: 12px; }
   .open i { position: relative; width: 26px; height: 14px; }
@@ -86,13 +84,6 @@ const links = [
   .open i::before { top: 0; }
   .open i::after { bottom: 0; }
   .plain { text-decoration: none; }
-
-  /* Sur un en-tête de page foncé, le menu est blanc tant qu'on n'a pas défilé. */
-  :global(.dark-top) .nav:not(.stuck) { color: #fff; }
-  :global(.dark-top) .nav:not(.stuck) .langs a { color: #b3b7bd; }
-  :global(.dark-top) .nav:not(.stuck) .langs a:is(:hover, [aria-current]) { color: #fff; }
-  :global(.dark-top) .nav:not(.stuck) :focus-visible { outline-color: #fff; }
-  :global(.dark-top) .nav:not(.stuck) .btn { --b: var(--sky); color: var(--ink); }
 
   @media (max-width: 960px) {
     nav { display: none; }
@@ -103,12 +94,7 @@ const links = [
     .nav { --h: 80px; }
     .mark :global(svg) { width: 116px; }
     .nav .btn { display: none; }
-    /* Sans le bouton, la barre du logo ferme l'en-tête. */
-    .nav::before { right: calc(var(--side) * 0.5 + 13px); }
-    .nav::after { content: ''; position: absolute; inset: 12px calc(var(--side) * 0.5) 12px auto; width: 9px; background: #fff; opacity: 0; transition: opacity 0.2s; box-shadow: 0 14px 34px -20px rgb(23 25 28 / 0.5); }
-    .nav.stuck::after { opacity: 1; }
-    .right { margin-right: 0; transition: translate 0.25s var(--ease); }
-    .nav.stuck .right { translate: -12px 0; }
+    .nav.stuck { --h: 64px; }
   }
   @media (scripting: none) {
     .nav { position: absolute; }

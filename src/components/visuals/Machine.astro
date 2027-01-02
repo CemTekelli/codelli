@@ -1,0 +1,70 @@
+---
+/** La température du compresseur. Elle monte cette nuit comme avant la dernière panne. La réparation se pose avant l'arrêt. */
+import type { Lang } from '../../i18n/routes.ts';
+import { content } from '../../content/index.ts';
+
+const { lang } = Astro.props as { lang: Lang };
+const { visuals: { machine: m }, stage } = content(lang).home;
+const [usual, night] = stage.items[3]!.rows!;
+/** Temps de 0 à 100, degrés. La courbe s'arrête pendant la dernière panne. */
+const before: [number, number][] = [[0, 71.2], [5, 70.7], [10, 71.1], [14, 72.4], [17.5, 76.5], [20.5, 83.4]];
+const after: [number, number][] = [[30, 71], [38, 71.4], [46, 70.7], [54, 71.2], [59.5, 72.6], [63, 76.6], [66, 83]];
+const y = (t: number) => 100 - ((t - 64) / 24) * 100;
+/** Courbe lisse qui passe par chaque point : la tangente suit les deux voisins. */
+const path = (p: [number, number][]) => {
+  const slope = (i: number) => {
+    const [a, b] = [p[Math.max(0, i - 1)]!, p[Math.min(p.length - 1, i + 1)]!];
+    return (y(b[1]) - y(a[1])) / (b[0] - a[0]);
+  };
+  return p.map(([x, t], i) => {
+    if (!i) return `M${x} ${y(t).toFixed(1)}`;
+    const [u, v] = p[i - 1]!;
+    const third = (x - u) / 3;
+    return `C${(u + third).toFixed(1)} ${(y(v) + slope(i - 1) * third).toFixed(1)} ${(x - third).toFixed(1)} ${(y(t) - slope(i) * third).toFixed(1)} ${x} ${y(t).toFixed(1)}`;
+  }).join('');
+};
+---
+<div class="machine" aria-hidden="true">
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+    <path class="usual" d={`M0 ${y(71)}H100`} />
+  </svg>
+  <svg class="line" viewBox="0 0 100 100" preserveAspectRatio="none">
+    <path d={path(before)} />
+    <path d={path(after)} />
+  </svg>
+  <i class="stop"></i>
+  <span class="last">{m.last}</span>
+  <span class="base">{usual!.value}</span>
+  <p class="now"><b>{night!.value}</b>{m.night}</p>
+  <i class="dot"></i>
+  <i class="fix"></i>
+  <span class="when">{m.repair}</span>
+</div>
+
+<style>
+  .machine { position: relative; height: clamp(180px, 29svh, 260px); margin-top: 24px; font-size: 15px; line-height: 1.3; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  path { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .usual { stroke: #a9abaf; stroke-width: 1.5; stroke-dasharray: 5 5; }
+  .machine > :not(svg) { position: absolute; }
+  /* L'arrêt d'avant : un vide dans la courbe. */
+  .stop { left: 21.5%; width: 8%; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, #c9cacc 0 1.5px, transparent 1.5px 8px); }
+  .last { left: 21.5%; bottom: calc(100% + 4px); color: var(--grey); white-space: nowrap; }
+  .base { right: 0; top: 71.5%; color: var(--grey); }
+  .dot { left: 66%; top: 20.8%; width: 15px; height: 15px; margin: -7.5px; border: 4px solid var(--ground); border-radius: 50%; background: var(--alert); box-sizing: content-box; }
+  .now { right: 37%; top: 8%; text-align: right; }
+  .now b { display: block; font-size: clamp(25px, 2.2vw, 34px); font-stretch: 106%; letter-spacing: -0.045em; line-height: 1; color: var(--alert); }
+  /* La réparation : la barre du logo. */
+  .fix { left: 84%; top: 0; bottom: 0; width: 11px; background: var(--deal); transition: background 0.3s; }
+  .when { right: calc(16% - 11px); bottom: calc(100% + 4px); font-weight: 600; white-space: nowrap; }
+  :global(.no) :is(.fix, .when) { visibility: hidden; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.play) .line { animation: draw 1s 0.1s linear backwards; }
+    :global(.play) :is(.now, .dot) { animation: in 0.25s 1.05s backwards; }
+    :global(.play) .fix { animation: drop 0.4s 1.1s var(--ease) backwards; }
+    :global(.play) .when { animation: in 0.25s 1.3s backwards; }
+  }
+  @keyframes draw { from { clip-path: inset(-8px 100% -8px 0); } to { clip-path: inset(-8px 30% -8px 0); } }
+  @keyframes in { from { opacity: 0; } }
+  @keyframes drop { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+</style>

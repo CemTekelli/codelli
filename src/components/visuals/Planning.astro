@@ -1,0 +1,84 @@
+---
+/** La journée de l'équipe. Les trois clients de Karim glissent, à la même heure, chez ceux qui peuvent les prendre. */
+import type { Lang } from '../../i18n/routes.ts';
+import { content } from '../../content/index.ts';
+import { hour } from '../../i18n/text.ts';
+
+const { lang } = Astro.props as { lang: Lang };
+const { people, jobs } = content(lang).home.visuals;
+/** Heure de début, durée, ligne, et pour ceux de Karim de combien de lignes ils descendent. */
+const plan: { at: number; len: number; row: number; to?: number }[] = [
+  { at: 8.5, len: 1.5, row: 0, to: 1 },
+  { at: 10.5, len: 1.5, row: 0, to: 1 },
+  { at: 14, len: 2, row: 0, to: 2 },
+  { at: 13, len: 2.5, row: 1 },
+  { at: 8, len: 4.5, row: 2 },
+  { at: 8.5, len: 3.5, row: 3 },
+  { at: 13, len: 3, row: 3 },
+];
+const place = (x: (typeof plan)[number]) => `--s:${x.at - 8};--d:${x.len};--r:${x.row};--to:${x.to ?? 0}`;
+---
+<div class="plan" aria-hidden="true">
+  <div class="box">
+    <ul class="people">{people.map((x) => <li><b>{x.name}</b>{x.role && <small>{x.role}</small>}</li>)}</ul>
+    <ol class="hours">{[8, 10, 12, 14, 16].map((h) => <li style={`--s:${h - 8}`}>{hour(h, lang)}</li>)}</ol>
+    <div class="track">
+      {plan.filter((x) => x.to).map((x) => <i class="ghost" style={place(x)}></i>)}
+      {plan.map((x, i) => <p class:list={['job', { moved: x.to, far: x.row === 3 }]} style={`${place(x)};--i:${i}`}><b>{jobs[i]![0]}</b><span>{jobs[i]![1]}</span></p>)}
+    </div>
+  </div>
+</div>
+
+<style>
+  .plan { container-type: inline-size; }
+  /* Large : une ligne par personne, les heures vont vers la droite. */
+  .box { --row: clamp(44px, 7.5svh, 74px); --row: round(down, clamp(44px, 7.5svh, 74px), 1px); display: grid; grid-template: 28px auto / 96px minmax(0, 1fr); font-size: 15px; line-height: 1.25; }
+  .people { grid-area: 2 / 1; }
+  .people li { display: flex; flex-direction: column; justify-content: center; height: var(--row); border-top: 1px solid var(--line); }
+  .people b { font-size: 17px; letter-spacing: -0.01em; }
+  small { font-size: 14px; color: var(--grey); }
+  .people li:first-child b { color: var(--grey); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .people li:first-child small { color: var(--alert); font-weight: 600; }
+  .hours { grid-area: 1 / 2; position: relative; font-size: 14px; color: var(--grey); }
+  .hours li { position: absolute; left: calc(var(--s) / 9 * 100%); padding-left: 7px; white-space: nowrap; }
+  .track { grid-area: 2 / 2; position: relative; height: calc(var(--row) * 4);
+    background:
+      repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 9 * 2)),
+      repeating-linear-gradient(var(--line) 0 1px, transparent 1px var(--row)); }
+  .job, .ghost { position: absolute; left: calc(var(--s) / 9 * 100% + 4px); top: calc(var(--r) * var(--row) + 5px); width: calc(var(--d) / 9 * 100% - 8px); height: calc(var(--row) - 9px); border-radius: 20px 0 0 20px; }
+  .ghost { border: 1.5px dashed #a9abaf; }
+  .job { display: flex; flex-direction: column; justify-content: center; padding-left: 15px; background: #fff; white-space: nowrap; overflow: clip; transition: translate 0.6s var(--ease), background 0.3s, color 0.3s; }
+  .job span { font-size: 14px; color: var(--grey); transition: color 0.3s; }
+  .moved { z-index: 1; background: var(--deal); color: #fff; translate: 0 calc(var(--to) * var(--row)); }
+  .moved span { color: #dce7ff; }
+
+  @container (max-width: 700px) { .box { font-size: 14.5px; } .job { padding-left: 12px; } .job span { font-size: 13.5px; } }
+
+  /* Étroit : une colonne par personne, les heures descendent. */
+  @container (max-width: 600px) {
+    .box { --row: 27px; grid-template: auto auto / 46px minmax(0, 1fr); }
+    .people { grid-area: 1 / 2; display: grid; grid-template-columns: var(--thirds); }
+    .people li { height: auto; min-height: 42px; justify-content: start; border: 0; padding-left: 4px; }
+    .people li:nth-child(4), .far { display: none; }
+    .people b { font-size: 16px; }
+    .hours { grid-area: 2 / 1; }
+    .hours li { left: 0; top: calc(var(--s) * var(--row) - 10px); padding: 0; }
+    .track { height: calc(var(--row) * 8.5); background: repeating-linear-gradient(var(--line) 0 1px, transparent 1px calc(var(--row) * 2)); }
+    .job, .ghost { left: calc(var(--r) * 100% / 3 + 2px); top: calc(var(--s) * var(--row) + 2px); width: calc(100% / 3 - 6px); height: calc(var(--d) * var(--row) - 3px); border-radius: 16px 0 0 16px; }
+    .moved { translate: calc(var(--to) * (100cqw - 46px) / 3) 0; }
+    .job { padding-left: 12px; font-size: 13.5px; line-height: 1.18; }
+    .job span { font-size: 13px; }
+  }
+  @container (max-width: 320px) { .job { padding-left: 7px; font-size: 11.5px; } .job span { font-size: 12px; } .job, .ghost { border-radius: 12px 0 0 12px; } }
+
+  :global(.no) .moved { background: #fff; color: var(--ink); translate: 0 0; }
+  :global(.no) .moved span { color: var(--grey); }
+  :global(.no) .ghost { opacity: 0; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.play) .moved { animation: move 0.75s calc(0.5s + var(--i) * 0.11s) var(--ease) backwards; }
+    :global(.play) .moved span { animation: pale 0.75s calc(0.5s + var(--i) * 0.11s) var(--ease) backwards; }
+  }
+  @keyframes move { from { background: #fff; color: var(--ink); translate: 0 0; } }
+  @keyframes pale { from { color: var(--grey); } }
+</style>

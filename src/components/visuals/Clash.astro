@@ -1,0 +1,28 @@
+---
+/** La même matinée : une audience à 9 h 30, et l'expertise qu'on vous propose à 10 heures. */
+import type { Lang } from '../../i18n/routes.ts';
+import { content } from '../../content/index.ts';
+import { hour } from '../../i18n/text.ts';
+
+const { lang } = Astro.props as { lang: Lang };
+const { visuals: v } = content(lang).lawyers;
+---
+<div class="morning" aria-hidden="true">
+  {[9, 10, 11, 12].map((h) => <span style={`--h:${h - 9}`}>{hour(h, lang)}</span>)}
+  <p class="set">{v.hearing}</p>
+  <p class="deal">{v.meeting}</p>
+</div>
+
+<style>
+  .morning { --step: clamp(52px, 8.4svh, 74px); position: relative; height: calc(var(--step) * 3 + 1px); margin: 10px 0; background: repeating-linear-gradient(var(--line) 0 1px, transparent 1px var(--step)) 58px 0 / calc(100% - 58px) 100% no-repeat; }
+  span { position: absolute; left: 0; top: calc(var(--h) * var(--step) - 11px); font-size: 14px; line-height: 22px; color: var(--grey); }
+  p { position: absolute; padding: 14px 18px; border-radius: 22px 0 0 22px; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; }
+  .set { left: 62px; right: 32%; top: calc(var(--step) * 0.5); height: calc(var(--step) * 2); background: #fff; }
+  .deal { left: 46%; right: 0; top: var(--step); height: calc(var(--step) * 1.5); background: var(--deal); color: #fff; transition: background 0.3s, opacity 0.3s, translate 0.5s var(--ease); }
+  /* Réglé : l'expertise quitte cette matinée. */
+  :global(.yes) .deal { translate: 34% 0; opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.play) .morning .deal { animation: come 0.55s 0.35s var(--ease) backwards; }
+  }
+  @keyframes come { from { opacity: 0; translate: 34% 0; } }
+</style>

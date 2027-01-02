@@ -70,6 +70,8 @@ const lawyers = {
   text: 'L’IA classe chaque courrier et vous signale les dates absentes de votre agenda.',
   tryIt: 'Essayer',
   stage,
+  /** Les mots écrits dans les exemples dessinés. */
+  visuals: { hearing: 'Audience', meeting: 'Expertise' },
   limits: {
     title: 'Ce qu’elle ne fait jamais',
     items: [

@@ -30,9 +30,5 @@ export const price = (n: number, lang: Lang): string => {
   return lang === 'fr' ? `${s}\u00a0€` : lang === 'nl' ? `€\u00a0${s}` : `€${s}`;
 };
 
-/** Une heure de la journée, en minutes depuis minuit, écrite comme dans chaque langue. */
-export const clock = (minutes: number, lang: Lang): string => {
-  const h = Math.floor(minutes / 60) % 24;
-  const m = String(Math.floor(minutes) % 60).padStart(2, '0');
-  return lang === 'fr' ? `${h}\u00a0h\u00a0${m}` : lang === 'nl' ? `${h}.${m}\u00a0u.` : `${h % 12 || 12}:${m}\u00a0${h < 12 ? 'am' : 'pm'}`;
-};
+/** Une heure ronde, écrite comme dans chaque langue. */
+export const hour = (h: number, lang: Lang): string => (lang === 'fr' ? `${h}\u00a0h` : lang === 'nl' ? `${h}\u00a0u.` : `${h % 12 || 12}\u00a0${h < 12 ? 'am' : 'pm'}`);

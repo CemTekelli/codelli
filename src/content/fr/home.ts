@@ -4,24 +4,8 @@ const stage: Stage = {
   title: 'Quel problème vous coûte le plus cher ?',
   steps: { arrives: 'Ça arrive', prepares: 'L’IA prépare', decides: 'Vous décidez' },
   again: 'Recommencer',
-  note: 'Exemples de ce que nous pouvons construire. Données fictives, images créées avec l’IA.',
+  note: 'Exemples de ce que nous pouvons construire. Données fictives.',
   items: [
-    {
-      tab: 'Un absent et la journée saute',
-      trade: 'dans une société d’entretien',
-      from: 'Karim',
-      text: 'Je suis malade aujourd’hui, <mark>j’avais trois clients</mark>.',
-      checks: [
-        { text: 'Sofia passe à côté des deux premiers', bad: false },
-        { text: 'Le troisième exige un électricien agréé', bad: true },
-      ],
-      draft: 'Sofia prend les deux premiers. Marc, électricien, le troisième à 14 heures.',
-      ask: 'Valider ce planning ?',
-      yes: 'Oui',
-      no: 'Non',
-      doneYes: 'L’équipe et les clients sont prévenus.',
-      doneNo: 'Rien n’a changé.',
-    },
     {
       tab: 'Le devis part trop tard',
       trade: 'dans une menuiserie',
@@ -38,22 +22,6 @@ const stage: Stage = {
       no: 'Non',
       doneYes: 'Parti aujourd’hui, pas la semaine prochaine.',
       doneNo: 'Rien n’est parti.',
-    },
-    {
-      tab: 'Celui qui sait s’en va',
-      trade: 'dans un atelier',
-      from: 'Nadia',
-      text: 'Comment régler la presse pour le client Vasseur ? <mark>Luc est à la retraite</mark>.',
-      checks: [
-        { text: 'Réglage retrouvé dans trois fiches de Luc', bad: false },
-        { text: 'La plus récente dit autre chose', bad: true },
-      ],
-      draft: '140 bars, d’après sa dernière fiche.',
-      ask: 'Confirmer ce réglage ?',
-      yes: 'Oui',
-      no: 'Non',
-      doneYes: 'Nadia peut continuer, la fiche est à jour.',
-      doneNo: 'La question reste ouverte.',
     },
     {
       tab: 'Du travail n’est jamais facturé',
@@ -77,6 +45,23 @@ const stage: Stage = {
       doneNo: 'Rien n’est parti.',
     },
     {
+      tab: 'Un absent et la journée saute',
+      trade: 'dans une société d’entretien',
+      from: 'Karim',
+      meta: '6 h 42',
+      text: 'Je suis malade aujourd’hui, <mark>j’avais trois clients</mark>.',
+      checks: [
+        { text: 'Sofia passe à côté des deux premiers', bad: false },
+        { text: 'Le troisième exige un électricien agréé', bad: true },
+      ],
+      draft: 'Sofia prend les deux premiers. Marc, électricien, le troisième à 14 heures.',
+      ask: 'Valider ce planning ?',
+      yes: 'Oui',
+      no: 'Non',
+      doneYes: 'L’équipe et les clients sont prévenus.',
+      doneNo: 'Rien n’a changé.',
+    },
+    {
       tab: 'Une machine tombe en panne',
       trade: 'dans une usine',
       from: 'Compresseur 2',
@@ -96,6 +81,23 @@ const stage: Stage = {
       doneYes: 'Samedi, 7 heures. Le technicien est prévenu.',
       doneNo: 'Rien n’est planifié.',
     },
+    {
+      tab: 'Celui qui sait s’en va',
+      trade: 'dans un atelier',
+      from: 'Nadia',
+      meta: '10 h 15',
+      text: 'Comment régler la presse pour le client Vasseur ? <mark>Luc est à la retraite</mark>.',
+      checks: [
+        { text: 'Réglage retrouvé dans trois fiches de Luc', bad: false },
+        { text: 'La plus récente dit autre chose', bad: true },
+      ],
+      draft: '140 bars, d’après sa dernière fiche.',
+      ask: 'Confirmer ce réglage ?',
+      yes: 'Oui',
+      no: 'Non',
+      doneYes: 'Nadia peut continuer, la fiche est à jour.',
+      doneNo: 'La question reste ouverte.',
+    },
   ],
 };
 
@@ -108,28 +110,28 @@ const home = {
   hero: {
     title: 'L’IA prépare, vous décidez',
     text: 'Nous construisons l’IA sur mesure qui s’attaque à ce qui coûte le plus cher à votre entreprise.',
-    alt: 'Un tableau de clés avant l’aube, une seule est bleue, un téléphone s’allume sur le comptoir',
-    see: 'Vivre une journée',
+    see: 'Voir des exemples',
   },
-  /** La journée : cinq décisions, dans l’ordre des heures. Les heures sont dans src/day.ts. */
-  day: {
-    label: 'Les heures de la journée',
-    skip: 'Passer',
-    end: 'Cinq décisions. L’IA a préparé le reste.',
-    /** Quand le visiteur a répondu cinq fois : son vrai temps de réponse. */
-    timed: 'Cinq décisions en {n} secondes. L’IA a préparé le reste.',
-    endAlt: 'Le même tableau en plein jour, toutes les clés sont à leur place',
+  /** Les mots écrits dans les exemples dessinés (src/components/visuals). Les chiffres sont dans les composants. */
+  visuals: {
+    people: [{ name: 'Karim', role: 'Absent' }, { name: 'Sofia', role: '' }, { name: 'Marc', role: 'Électricien' }, { name: 'Inès', role: '' }],
+    /** Les trois premiers sont ceux de Karim. */
+    jobs: [['Bureaux', 'Ixelles'], ['École', 'Ixelles'], ['Électricité', 'Uccle'], ['Crèche', 'Ixelles'], ['Éclairage', 'Uccle'], ['Bureaux', 'Jette'], ['Magasin', 'Laeken']],
+    quote: { frames: '42 châssis', glass: 'Vitrage', fitting: 'Pose', total: 'Total hors TVA' },
+    machine: { last: 'Dernière panne', night: 'Cette nuit', repair: 'Samedi' },
+    notes: { name: 'Fiche', unit: 'bars' },
   },
   stage,
   cost: {
     title: 'Combien vous coûte-t-il ?',
+    which: 'Votre problème',
     /** Les deux curseurs de chaque problème, dans l’ordre de `stage.items`. Les valeurs sont dans src/cost.ts. */
     items: [
-      { amountLabel: 'Heures perdues par semaine, toute l’équipe', valueLabel: 'Coût d’une heure de travail' },
       { amountLabel: 'Devis perdus par mois', valueLabel: 'Marge sur un devis' },
-      { amountLabel: 'Heures perdues à chercher, par semaine', valueLabel: 'Coût d’une heure de travail' },
       { amountLabel: 'Heures oubliées par mois', valueLabel: 'Prix facturé de l’heure' },
+      { amountLabel: 'Heures perdues par semaine, toute l’équipe', valueLabel: 'Coût d’une heure de travail' },
       { amountLabel: 'Heures d’arrêt par mois', valueLabel: 'Coût d’une heure d’arrêt' },
+      { amountLabel: 'Heures perdues à chercher, par semaine', valueLabel: 'Coût d’une heure de travail' },
     ],
     h: 'h',
     months: 'mois',

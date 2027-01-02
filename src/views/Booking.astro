@@ -16,7 +16,6 @@ const frame = `${CALENDLY}?embed_domain=codelli.tech&embed_type=Inline&primary_c
   paths={PAGES.booking}
   page="booking"
   {...c.meta}
-  under="#fff"
   quietFooter
   data={[organization(lang), breadcrumb(lang, site.book, url('booking', lang))]}
 >
@@ -58,11 +57,11 @@ const frame = `${CALENDLY}?embed_domain=codelli.tech&embed_type=Inline&primary_c
 </Base>
 
 <style>
-  .top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px clamp(32px, 5vw, 80px); align-items: center; min-height: min(92svh, 900px); padding: 116px var(--side) clamp(64px, 7vw, 112px); }
-  h1 { font-size: clamp(46px, 6.8vw, 116px); }
-  .words p { margin-top: clamp(22px, 2.4vw, 36px); max-width: 23em; font-size: clamp(19px, 1.6vw, 25px); line-height: 1.38; }
+  .top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px clamp(32px, 5vw, 80px); align-items: start; padding: clamp(128px, 20svh, 200px) var(--side) clamp(64px, 7vw, 112px); }
+  h1 { font-size: clamp(40px, 5.3vw, 88px); }
+  .words p { margin-top: clamp(18px, 1.9vw, 30px); max-width: 24em; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.42; letter-spacing: -0.012em; }
   .sheet { position: relative; padding: clamp(32px, 3.6vw, 56px); background: var(--cobalt); color: #fff; }
-  .sheet h2 { font-size: clamp(32px, 3.4vw, 52px); margin-bottom: 14px; }
+  .sheet h2 { font-size: clamp(28px, 2.8vw, 44px); margin-bottom: 14px; }
   .sheet > p { font-size: 18px; max-width: 20em; }
   .sheet .btn { margin: 34px 0 16px; }
   .sheet .small { font-size: 14px; color: #dce7ff; }
@@ -70,7 +69,7 @@ const frame = `${CALENDLY}?embed_domain=codelli.tech&embed_type=Inline&primary_c
   .outside { margin-top: 12px; }
   .outside a { display: inline-block; padding: 8px 0; text-underline-offset: 4px; }
   .write { display: grid; grid-template-columns: var(--thirds); gap: 40px var(--gap); align-items: start; }
-  .write h2 { font-size: clamp(32px, 3.3vw, 52px); }
+  .write h2 { font-size: clamp(28px, 2.8vw, 44px); }
   .write > div { grid-column: span 2; }
   form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px var(--gap); }
   .wide { grid-column: 1 / -1; }
@@ -91,7 +90,7 @@ const frame = `${CALENDLY}?embed_domain=codelli.tech&embed_type=Inline&primary_c
   form:has(+ .sent:target) { display: none; }
   @media (max-width: 960px) {
     .top, .write { grid-template-columns: minmax(0, 1fr); }
-    .top { min-height: 0; padding-top: 120px; }
+    .top { padding-top: 112px; }
     .write > div { grid-column: auto; }
   }
   @media (max-width: 560px) {

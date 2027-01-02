@@ -1,0 +1,34 @@
+---
+/** Prévu, presté, facturé : trois barres à la même échelle. Il manque 14 heures sur la troisième. */
+import type { Lang } from '../../i18n/routes.ts';
+import { content } from '../../content/index.ts';
+
+const { lang } = Astro.props as { lang: Lang };
+const rows = content(lang).home.stage.items[1]!.rows!;
+const MAX = 134;
+const BASE = 120;
+---
+<ul class="hours" aria-hidden="true">
+  {rows.map((x, i) => (
+    <li style={`--i:${i}`}>
+      <span>{x.label}</span>
+      <p><b style={`--w:${BASE / MAX}`}>{x.value}</b>{i > 0 && <i class:list={{ deal: i === 2 }} style={`--w:${(MAX - BASE) / MAX}`}>+{'\u202f'}14</i>}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .hours { display: grid; gap: clamp(12px, 2.2svh, 20px); font-size: 16px; }
+  span { display: block; margin-bottom: 6px; }
+  p { display: flex; height: clamp(44px, 6.6svh, 58px); }
+  b { display: flex; align-items: center; width: calc(var(--w) * 100%); padding-left: 24px; background: #fff; border-radius: 29px 0 0 29px; font-size: 20px; letter-spacing: -0.02em; }
+  i { display: flex; align-items: center; justify-content: center; width: calc(var(--w) * 100%); background: var(--sky); font-style: normal; font-weight: 600; font-size: 15px; white-space: nowrap; }
+  .deal { background: var(--deal); color: #fff; transition: background 0.3s; }
+  :global(.no) .deal { background: none; color: var(--grey); box-shadow: inset 0 0 0 1.5px #a9abaf; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.play) .hours b { animation: grow 0.5s calc(var(--i) * 0.1s) var(--ease) backwards; }
+    :global(.play) .hours i { animation: grow 0.35s 0.55s var(--ease) backwards; }
+    :global(.play) .hours .deal { animation-delay: 0.85s; }
+  }
+  @keyframes grow { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+</style>

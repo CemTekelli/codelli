@@ -17,17 +17,14 @@ interface Props {
   page?: PageKey;
   title: string;
   description: string;
-  /** Haut de page foncé : le menu est blanc. */
-  darkTop?: boolean;
-  /** Pied de page : couleur de ce qui précède, version sans invitation. */
-  under?: string;
+  /** Pied de page sans l'invitation. */
   quietFooter?: boolean;
   /** Données structurées, objets JSON-LD sans @context. */
   data?: object[];
   article?: { published: Date; modified: Date };
   noindex?: boolean;
 }
-const { lang, paths, page, title, description, darkTop = false, under, quietFooter, data = [], article, noindex = false } = Astro.props;
+const { lang, paths, page, title, description, quietFooter, data = [], article, noindex = false } = Astro.props;
 const { site } = content(lang);
 const canonical = SITE + paths[lang];
 const image = `${SITE}/partage-${lang}.jpg`;
@@ -54,7 +51,7 @@ const graph = data.length ? JSON.stringify({ '@context': 'https://schema.org', '
     <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content={darkTop ? '#17191C' : '#EEEEEC'} />
+    <meta name="theme-color" content="#FFFFFF" />
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:site_name" content={COMPANY.name} />
     <meta property="og:locale" content={{ fr: 'fr_BE', nl: 'nl_BE', en: 'en_GB' }[lang]} />
@@ -71,11 +68,11 @@ const graph = data.length ? JSON.stringify({ '@context': 'https://schema.org', '
     <meta name="msvalidate.01" content="F12A6B621A5C420A368099B27AE624B6" />
     {graph && <script is:inline type="application/ld+json" set:html={graph} />}
   </head>
-  <body class:list={[{ 'dark-top': darkTop }]}>
+  <body>
     <a class="skip" href="#contenu">{site.skip}</a>
     <Header lang={lang} paths={paths} page={page} />
     <main id="contenu" tabindex="-1"><slot /></main>
-    <Footer lang={lang} under={under} quiet={quietFooter} />
+    <Footer lang={lang} quiet={quietFooter} />
     <Cookies lang={lang} />
   </body>
 </html>
