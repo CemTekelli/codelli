@@ -5,7 +5,7 @@ description: 'Chatbot ou agent IA, quelle tâche choisir, combien prévoir, ce q
 published: 2026-04-15
 updated: 2026-12-30
 minutes: 6
-order: 1
+order: 2
 ---
 
 Beaucoup d’entreprises commencent par demander un chatbot. C’est souvent la mauvaise première question. La bonne est plus simple : quelle tâche prend chaque semaine du temps à votre équipe, sans lui demander beaucoup de réflexion ?

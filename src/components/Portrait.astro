@@ -1,0 +1,17 @@
+---
+/**
+ * La photo de Cem, découpée comme le panneau du logo. Il suffit de déposer le fichier src/assets/cem.jpg (ou .png, .webp),
+ * cadré en hauteur, 1000 px de large au moins : elle apparaît à l'accueil et sur la page À propos. Sans fichier, rien ne s'affiche.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { COMPANY } from '../config.ts';
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/cem.{jpg,jpeg,png,webp}', { eager: true });
+const photo = Object.values(files)[0]?.default;
+---
+{photo && <Image class="portrait" src={photo} alt={COMPANY.founder} widths={[360, 560, 840]} sizes="(max-width: 900px) 60vw, 420px" />}
+
+<style>
+  .portrait { width: 100%; max-width: 420px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: clamp(56px, 6.4vw, 104px) 0 0 clamp(56px, 6.4vw, 104px); }
+</style>

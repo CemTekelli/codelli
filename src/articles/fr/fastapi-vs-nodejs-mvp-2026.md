@@ -6,6 +6,7 @@ published: 2026-04-14
 updated: 2026-12-30
 minutes: 13
 order: 2
+listed: false
 ---
 
 ## Contexte 2026 : pourquoi ce choix est différent d'il y a 2 ans

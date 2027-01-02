@@ -13,7 +13,7 @@ const site: Site = {
     languages: 'Language',
   },
   book: 'Book a call',
-  closing: { title: 'Shall we talk about your problem?', text: '30 minutes, free.', city: 'Brussels' },
+  closing: { title: 'Tell us about your problem', text: '30 minutes, free.', city: 'Brussels' },
   footer: {
     label: 'Footer',
     about: 'About',
@@ -25,10 +25,10 @@ const site: Site = {
   },
   cookies: {
     label: 'Visitor statistics',
-    text: 'May we count your visit?',
-    more: 'Find out more',
-    accept: 'Accept',
-    refuse: 'Decline',
+    text: 'May we',
+    more: 'count your visit?',
+    accept: 'Yes',
+    refuse: 'No',
   },
   notFound: {
     title: 'This page no longer exists',
@@ -39,11 +39,11 @@ const site: Site = {
   from: 'from',
   perMonth: '/month',
   offers: {
-    diagnosis: { name: 'Diagnosis', short: 'Three problems studied at your company, each with a figure. Deducted if you go ahead within 3 months.' },
-    automation: { name: 'Automation', short: 'AI for one problem, connected to your tools.' },
-    system: { name: 'Business system', short: 'Several problems connected, with your own screen.' },
-    care: { name: 'Follow-up of an automation', short: 'We monitor and improve your AI. AI usage and hosting are extra, charged at cost.' },
-    systemCare: { name: 'Follow-up of a business system', short: 'We monitor and improve the whole. AI usage and hosting are extra, charged at cost.' },
+    diagnosis: { name: 'Assessment', short: 'Three problems studied at your company, with a figure on each one. Deducted if you go ahead within 3 months.' },
+    automation: { name: 'Automation', short: 'AI for one problem, connected to the tools you already use.' },
+    system: { name: 'Custom system', short: 'Several problems connected, with a screen of your own.' },
+    care: { name: 'Support for one automation', short: 'We keep an eye on your AI and improve it. AI usage and hosting are extra, charged at cost.' },
+    systemCare: { name: 'Support for a custom system', short: 'We keep an eye on the whole system and improve it. AI usage and hosting are extra, charged at cost.' },
   },
 };
 export default site;

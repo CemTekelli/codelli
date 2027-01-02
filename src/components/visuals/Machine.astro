@@ -4,8 +4,7 @@ import type { Lang } from '../../i18n/routes.ts';
 import { content } from '../../content/index.ts';
 
 const { lang } = Astro.props as { lang: Lang };
-const { visuals: { machine: m }, stage } = content(lang).home;
-const [usual, night] = stage.items[3]!.rows!;
+const { machine: m } = content(lang).home.visuals;
 /** Temps de 0 à 100, degrés. La courbe s'arrête pendant la dernière panne. */
 const before: [number, number][] = [[0, 71.2], [5, 70.7], [10, 71.1], [14, 72.4], [17.5, 76.5], [20.5, 83.4]];
 const after: [number, number][] = [[30, 71], [38, 71.4], [46, 70.7], [54, 71.2], [59.5, 72.6], [63, 76.6], [66, 83]];
@@ -34,8 +33,8 @@ const path = (p: [number, number][]) => {
   </svg>
   <i class="stop"></i>
   <span class="last">{m.last}</span>
-  <span class="base">{usual!.value}</span>
-  <p class="now"><b>{night!.value}</b>{m.night}</p>
+  <span class="base">{'71\u00a0°C'}</span>
+  <p class="now"><b>{'83\u00a0°C'}</b>{m.night}</p>
   <i class="dot"></i>
   <i class="fix"></i>
   <span class="when">{m.repair}</span>

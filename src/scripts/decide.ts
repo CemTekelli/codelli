@@ -1,4 +1,6 @@
 /** Les exemples : Oui fait passer le cobalt sur le panneau, et tout ce qui attendait devient noir. Non laisse les choses en place. */
+import { track } from './track.ts';
+
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 const show = (box: HTMLElement, text: string, answer: 'yes' | 'no' | undefined) => {
@@ -24,6 +26,7 @@ document.addEventListener('click', (e) => {
     return;
   }
   const yes = 'yes' in b.dataset;
+  track('example_decided', { answer: yes ? 'yes' : 'no' });
   const settle = () => {
     show(box, b.dataset.say!, yes ? 'yes' : 'no');
     box.querySelector<HTMLElement>('.again')!.focus({ preventScroll: true });

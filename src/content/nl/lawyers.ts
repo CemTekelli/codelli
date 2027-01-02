@@ -4,21 +4,20 @@ const lawyers: Lawyers = {
   meta: {
     title: 'AI voor advocaten: post en termijnen - Codelli',
     description:
-      'AI leest de post van uw kantoor, klasseert ze en meldt termijnen die niet in de agenda staan. U keurt alles goed. Pilootprogramma.',
+      'AI leest de post van uw kantoor, klasseert ze en meldt termijnen die niet in de agenda staan. U beslist over alles. Pilootprogramma.',
   },
   trade: 'Advocatenkantoren',
   status: 'Pilootprogramma',
   title: 'Uw post gelezen, uw termijnen bewaakt',
-  text: 'AI klasseert elke brief en meldt u de datums die niet in uw agenda staan.',
+  text: 'AI klasseert elke brief en waarschuwt u als een datum niet in uw agenda staat.',
   tryIt: 'Probeer het',
   stage: {
     title: 'Drie brieven, vanmorgen',
-    steps: { arrives: 'Er komt iets binnen', prepares: 'AI bereidt voor', decides: 'U beslist' },
-    again: 'Opnieuw beginnen',
-    note: 'Fictieve voorbeelden',
+    again: 'Opnieuw',
+    tag: 'Fictief voorbeeld',
     items: [
       {
-        tab: 'Een termijn glipt erdoor',
+        tab: 'Een termijn wordt over het hoofd gezien',
         from: 'Griffie van de rechtbank',
         meta: '9.02 u.',
         text: 'Meester, <mark>uw conclusie wordt uiterlijk op {{53|full}} verwacht</mark>.',
@@ -30,8 +29,8 @@ const lawyers: Lawyers = {
         ask: 'In de agenda zetten?',
         yes: 'Ja',
         no: 'Nee',
-        doneYes: 'Ingeschreven, met een herinnering.',
-        doneNo: 'Er is niets ingeschreven.',
+        doneYes: 'Staat erin, met een herinnering.',
+        doneNo: 'Er is niets toegevoegd.',
       },
       {
         tab: 'Een stuk ontbreekt',
@@ -42,12 +41,12 @@ const lawyers: Lawyers = {
           { text: 'Dossier Lemaire', bad: false },
           { text: 'Stuk 9 is niet bijgevoegd', bad: true },
         ],
-        draft: 'Waarde confrater, stuk 9 ontbreekt in uw zending.',
+        draft: 'Waarde confrater, stuk 9 zat niet bij uw zending.',
         ask: 'Het opvragen?',
         yes: 'Ja',
         no: 'Nee',
         doneYes: 'Vraag verstuurd.',
-        doneNo: 'Er is niets vertrokken.',
+        doneNo: 'Er is niets verstuurd.',
       },
       {
         tab: 'Twee afspraken botsen',
@@ -63,7 +62,7 @@ const lawyers: Lawyers = {
         yes: 'Ja',
         no: 'Nee',
         doneYes: 'Vraag verstuurd.',
-        doneNo: 'Er is niets vertrokken.',
+        doneNo: 'Er is niets verstuurd.',
       },
     ],
   },
@@ -72,13 +71,13 @@ const lawyers: Lawyers = {
     title: 'Wat AI hier nooit doet',
     items: [
       { name: 'Advies geven', text: 'Het recht blijft uw vak.' },
-      { name: 'Zelf versturen', text: 'Niets vertrekt zonder uw akkoord.' },
+      { name: 'Zelf versturen', text: 'Er gaat niets de deur uit zonder uw akkoord.' },
       { name: 'Verwijderen', text: 'Er wordt geen enkele brief gewist.' },
     ],
   },
   pilot: {
-    title: 'Doe mee aan de piloot',
-    text: 'De prijs, de duur en de verwerking van uw gegevens liggen schriftelijk vast voor er toegang is tot een dossier.',
+    title: 'Doe mee aan het pilootprogramma',
+    text: 'De prijs, de duur en de verwerking van uw gegevens leggen we op papier vast, voor we ook maar één dossier zien.',
   },
 };
 export default lawyers;

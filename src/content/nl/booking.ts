@@ -4,10 +4,10 @@ const booking: Booking = {
   meta: {
     title: 'Plan een gesprek van 30 minuten - Codelli',
     description:
-      'Dertig minuten met de oprichter om te weten of AI u kan helpen. Gratis, in het Nederlands, het Frans of het Engels.',
+      'Een halfuur met de oprichter, om te weten of AI u kan helpen. Gratis, in het Nederlands, het Frans of het Engels.',
   },
-  title: '30 minuten om erover te praten',
-  text: 'U vertelt wat u veel geld kost. Cem zegt of AI kan helpen, en tegen welke prijs.',
+  title: 'Een halfuur om erover te praten',
+  text: 'U vertelt wat u veel geld kost. Cem zegt eerlijk of AI kan helpen, en wat dat kost.',
   calendar: {
     title: 'Kies een moment',
     duration: 'Gratis, via videogesprek, in het Nederlands, het Frans of het Engels.',
@@ -27,10 +27,10 @@ const booking: Booking = {
     errors: {
       name: 'Vul uw naam in.',
       email: 'Dit e-mailadres lijkt niet volledig.',
-      message: 'Vertel het ons in één zin.',
+      message: 'Eén zin is genoeg.',
     },
     sent: 'Goed ontvangen. Cem antwoordt u persoonlijk.',
-    failed: 'Uw bericht is niet vertrokken. Probeer opnieuw, of schrijf naar tekelli.cem@outlook.com.',
+    failed: 'Uw bericht is niet verstuurd. Probeer het opnieuw, of mail naar tekelli.cem@outlook.com.',
     privacy: 'Uw gegevens',
   },
 };

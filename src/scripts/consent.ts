@@ -3,6 +3,7 @@
  * Le choix est gardé 12 mois dans le navigateur.
  */
 import { CONSENT_KEY, GTM } from '../config.ts';
+import './track.ts';
 
 type Choice = 'accepted' | 'rejected';
 const YEAR = 365 * 24 * 3600 * 1000;
@@ -28,9 +29,6 @@ const store = {
   },
 };
 
-declare global {
-  interface Window { dataLayer?: unknown[] }
-}
 const layer = (window.dataLayer ??= []);
 // GTM attend l'objet `arguments`, pas un tableau.
 function gtag(..._args: unknown[]) {

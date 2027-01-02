@@ -15,6 +15,8 @@ const articles = defineCollection({
     minutes: z.number(),
     /** Ordre dans la liste : le plus petit en premier. */
     order: z.number(),
+    /** Faux : l'article garde son adresse, mais le site n'y renvoie plus. */
+    listed: z.boolean().default(true),
   }),
 });
 export const collections = { articles };

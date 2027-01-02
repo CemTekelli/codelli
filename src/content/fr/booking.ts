@@ -25,7 +25,7 @@ const booking = {
     errors: {
       name: 'Indiquez votre nom.',
       email: 'Cette adresse e-mail semble incomplète.',
-      message: 'Dites-le nous en une phrase.',
+      message: 'Une phrase suffit.',
     },
     sent: 'Bien reçu. Cem vous répond personnellement.',
     failed: 'Votre message n’est pas parti. Réessayez, ou écrivez à tekelli.cem@outlook.com.',

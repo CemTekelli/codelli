@@ -78,6 +78,9 @@ mark { background: var(--pale); color: inherit; font-weight: 600; padding: 2px 0
 /* Les sections ont leur propre marge en haut : un lien vers l'une d'elles s'arrête à son bord. */
 .band[id] { scroll-margin-top: -72px; }
 
+/* Un exemple pas encore à l'écran attend qu'on le voie pour se jouer. */
+.wait * { animation-play-state: paused !important; }
+
 /* Bouton : le panneau et la barre. Au survol, la barre avance. */
 .btn { --b: var(--cobalt); display: inline-flex; gap: 4px; flex: none; text-decoration: none; font-weight: 600; color: #fff; white-space: nowrap; }
 .btn span { display: flex; align-items: center; height: 54px; padding: 0 20px 0 28px; border-radius: 27px 0 0 27px; background: var(--b); transition: background 0.2s; }
@@ -88,7 +91,7 @@ mark { background: var(--pale); color: inherit; font-weight: 600; padding: 2px 0
 .btn.light:hover { --b: #c4d8ff; }
 .btn.small span { height: 44px; padding: 0 16px 0 22px; }
 .btn.small::after { height: 44px; width: 7px; }
-/* Le même, en plus grand : menu du téléphone */
+/* Le même, en plus grand : entrée de l'accueil, menu du téléphone. */
 .btn.big { font-size: 20px; }
 .btn.big span { height: 66px; padding: 0 26px 0 36px; border-radius: 33px 0 0 33px; }
 .btn.big::after { height: 66px; width: 11px; }

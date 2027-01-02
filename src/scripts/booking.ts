@@ -1,7 +1,7 @@
 /** Page de rendez-vous : le calendrier se charge au clic, le formulaire s'envoie sans quitter la page. */
 import type { Booking } from '../content/fr/booking.ts';
+import { track } from './track.ts';
 
-const track = (event: string) => (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({ event });
 
 /* Calendrier */
 const link = document.getElementById('open-calendar') as HTMLAnchorElement;
@@ -50,6 +50,8 @@ form.addEventListener('submit', async (e) => {
   label.textContent = form.dataset.sending!;
   failed.hidden = true;
   try {
+    // Netlify retire cet attribut quand il gère le formulaire. S'il est encore là, le message se perdrait : on propose l'e-mail.
+    if ('netlify' in form.dataset) throw new Error('Netlify Forms inactif');
     const res = await fetch('/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },

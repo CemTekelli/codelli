@@ -11,7 +11,7 @@ const about: About = {
   job: 'Founder of Codelli',
   rows: [
     { name: 'Before Codelli', text: 'Five years at IBM, DXC Technology and RTBF.' },
-    { name: 'Alongside', text: 'Noctix, our ticketing platform, in development.' },
+    { name: 'Our own product', text: 'Noctix, an online ticketing platform, in development.' },
     { name: 'Languages', text: 'English, French, Dutch.' },
   ],
 };

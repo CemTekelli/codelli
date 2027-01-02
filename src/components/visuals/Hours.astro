@@ -4,15 +4,17 @@ import type { Lang } from '../../i18n/routes.ts';
 import { content } from '../../content/index.ts';
 
 const { lang } = Astro.props as { lang: Lang };
-const rows = content(lang).home.stage.items[1]!.rows!;
+const names = content(lang).home.visuals.hours;
+/** Les heures écrites dans l'exemple : 120 prévues, 134 prestées, 120 facturées. */
+const HOURS = [120, 134, 120];
 const MAX = 134;
 const BASE = 120;
 ---
 <ul class="hours" aria-hidden="true">
-  {rows.map((x, i) => (
+  {names.map((name, i) => (
     <li style={`--i:${i}`}>
-      <span>{x.label}</span>
-      <p><b style={`--w:${BASE / MAX}`}>{x.value}</b>{i > 0 && <i class:list={{ deal: i === 2 }} style={`--w:${(MAX - BASE) / MAX}`}>+{'\u202f'}14</i>}</p>
+      <span>{name}</span>
+      <p><b style={`--w:${BASE / MAX}`}>{HOURS[i]}</b>{i > 0 && <i class:list={{ deal: i === 2 }} style={`--w:${(MAX - BASE) / MAX}`}>+{'\u202f'}14</i>}</p>
     </li>
   ))}
 </ul>

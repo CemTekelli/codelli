@@ -12,7 +12,7 @@ const site = {
     languages: 'Langue',
   },
   book: 'Réserver un appel',
-  closing: { title: 'On parle de votre problème ?', text: '30 minutes, gratuit.', city: 'Bruxelles' },
+  closing: { title: 'Parlons de votre problème', text: '30 minutes, gratuit.', city: 'Bruxelles' },
   footer: {
     label: 'Pied de page',
     about: 'À propos',
@@ -24,10 +24,11 @@ const site = {
   },
   cookies: {
     label: 'Mesure d’audience',
-    text: 'Pouvons-nous compter votre visite ?',
-    more: 'En savoir plus',
-    accept: 'Accepter',
-    refuse: 'Refuser',
+    text: 'Pouvons-nous',
+    /** La suite de la question, et le lien vers l'explication. */
+    more: 'compter votre visite ?',
+    accept: 'Oui',
+    refuse: 'Non',
   },
   notFound: {
     title: 'Cette page n’existe plus',
@@ -38,7 +39,7 @@ const site = {
   from: 'dès',
   perMonth: '/mois',
   offers: {
-    diagnosis: { name: 'Diagnostic', short: 'Trois problèmes étudiés chez vous, chacun chiffré. Déduit si vous continuez dans les 3 mois.' },
+    diagnosis: { name: 'Diagnostic', short: 'Trois problèmes étudiés chez vous, un montant sur chacun. Déduit si vous continuez dans les 3 mois.' },
     automation: { name: 'Automatisation', short: 'Une IA pour un problème, branchée sur vos outils.' },
     system: { name: 'Système métier', short: 'Plusieurs problèmes reliés, avec votre propre écran.' },
     care: { name: 'Suivi d’une automatisation', short: 'Nous surveillons et améliorons votre IA. Utilisation de l’IA et hébergement en plus, au prix coûtant.' },

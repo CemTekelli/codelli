@@ -13,9 +13,8 @@ const lawyers: Lawyers = {
   tryIt: 'Try it',
   stage: {
     title: 'Three letters, this morning',
-    steps: { arrives: 'Something arrives', prepares: 'AI prepares', decides: 'You decide' },
     again: 'Start again',
-    note: 'Fictional examples',
+    tag: 'Fictional example',
     items: [
       {
         tab: 'A deadline slips by',

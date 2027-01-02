@@ -1,0 +1,19 @@
+---
+/** Ce qu'en dit un client. */
+import type { Lang } from '../i18n/routes.ts';
+import { content } from '../content/index.ts';
+
+const { lang } = Astro.props as { lang: Lang };
+const { proof } = content(lang).home;
+---
+<figure>
+  <blockquote>{proof.quote}</blockquote>
+  <figcaption><strong>{proof.name}</strong>, {proof.role}<br />{proof.context}</figcaption>
+</figure>
+
+<style>
+  figure { padding-left: clamp(22px, 2.6vw, 40px); border-left: 11px solid var(--ink); }
+  blockquote { max-width: 19em; font-size: clamp(25px, 2.9vw, 46px); font-weight: 500; font-stretch: 104%; line-height: 1.14; letter-spacing: -0.034em; text-wrap: balance; }
+  figcaption { margin-top: clamp(22px, 2.2vw, 34px); line-height: 1.5; color: var(--grey); }
+  strong { color: var(--ink); }
+</style>

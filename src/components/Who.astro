@@ -3,28 +3,25 @@
 import type { Lang } from '../i18n/routes.ts';
 import { url } from '../i18n/routes.ts';
 import { content } from '../content/index.ts';
+import Portrait from './Portrait.astro';
+import Proof from './Proof.astro';
 
 const { lang } = Astro.props as { lang: Lang };
-const { who, proof } = content(lang).home;
+const { who } = content(lang).home;
 ---
 <section class="band">
   <div>
     <h2>{who.title}</h2>
+    <Portrait />
     <p><strong>{who.name}</strong> {who.text}</p>
     <a class="link" href={url('about', lang)}>{who.more}</a>
   </div>
-  <figure>
-    <blockquote>{proof.quote}</blockquote>
-    <figcaption><strong>{proof.name}</strong>, {proof.role}<br />{proof.context}</figcaption>
-  </figure>
+  <Proof lang={lang} />
 </section>
 
 <style>
-  section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 56px clamp(40px, 7vw, 112px); padding-top: clamp(20px, 3vw, 48px); }
+  section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 56px clamp(40px, 7vw, 112px); align-items: start; padding-top: clamp(20px, 3vw, 48px); }
+  div > :global(.portrait) { max-width: 300px; margin-top: clamp(24px, 2.4vw, 36px); }
   p { margin: clamp(18px, 1.7vw, 26px) 0 8px; max-width: 24em; font-size: clamp(18px, 1.35vw, 21px); line-height: 1.42; letter-spacing: -0.01em; }
-  figure { padding-left: clamp(22px, 2.6vw, 40px); border-left: 11px solid var(--ink); }
-  blockquote { max-width: 19em; font-size: clamp(26px, 2.9vw, 46px); font-weight: 500; font-stretch: 104%; line-height: 1.14; letter-spacing: -0.034em; text-wrap: pretty; }
-  figcaption { margin-top: clamp(22px, 2.2vw, 34px); line-height: 1.5; color: var(--grey); }
-  figcaption strong { color: var(--ink); }
   @media (max-width: 900px) { section { grid-template-columns: minmax(0, 1fr); } }
 </style>

@@ -5,7 +5,7 @@ description: 'Chatbot of AI-agent, welke taak u kiest, wat u begroot, wat de GDP
 published: 2026-04-15
 updated: 2026-12-30
 minutes: 6
-order: 1
+order: 2
 ---
 
 Veel bedrijven vragen eerst om een chatbot. Dat is vaak de verkeerde eerste vraag. De juiste is eenvoudiger: welke taak kost uw team elke week tijd, zonder dat er veel denkwerk bij komt kijken?
@@ -52,7 +52,7 @@ Meet voor u begint: hoeveel keer per week, en hoeveel minuten per keer. Zonder d
 
 ## Wat begroot u?
 
-Bij Codelli kost een diagnose € 1.500, afgetrokken als u binnen 3 maanden verdergaat. Een automatisering begint bij € 6.000, daarna € 250 per maand voor de opvolging. Een volledig bedrijfssysteem begint bij € 20.000, daarna € 500 per maand. Al deze prijzen zijn exclusief btw. AI-gebruik en hosting komen erbij, tegen kostprijs. Andere leveranciers hebben andere prijzen. Belangrijk is dat u offertes vergelijkt die hetzelfde bevatten.
+Bij Codelli kost een doorlichting € 1.500, afgetrokken als u binnen 3 maanden verdergaat. Een automatisering begint bij € 6.000, daarna € 250 per maand voor de opvolging. Een systeem op maat begint bij € 20.000, daarna € 500 per maand. Al deze prijzen zijn exclusief btw. AI-gebruik en hosting komen erbij, tegen kostprijs. Andere leveranciers hebben andere prijzen. Belangrijk is dat u offertes vergelijkt die hetzelfde bevatten.
 
 Vraag altijd deze drie bedragen op papier:
 

@@ -3,9 +3,8 @@ import type { Stage } from '../types.ts';
 
 const stage: Stage = {
   title: 'Trois courriers, ce matin',
-  steps: { arrives: 'Ça arrive', prepares: 'L’IA prépare', decides: 'Vous décidez' },
   again: 'Recommencer',
-  note: 'Exemples fictifs',
+  tag: 'Exemple fictif',
   items: [
     {
       tab: 'Un délai passe inaperçu',

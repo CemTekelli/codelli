@@ -6,6 +6,7 @@ published: 2026-04-14
 updated: 2026-12-30
 minutes: 13
 order: 2
+listed: false
 ---
 
 ## Context 2026: waarom deze keuze anders is dan 2 jaar geleden

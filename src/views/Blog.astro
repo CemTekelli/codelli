@@ -13,6 +13,7 @@ const { lang } = Astro.props as { lang: Lang };
 const { blog: c } = content(lang);
 const list = (await Promise.all((Object.keys(ARTICLES) as ArticleKey[]).map(async (k) => ({ path: articlePaths(k)[lang], ...(await getEntry('articles', `${lang}/${ARTICLES[k][lang]}`))!.data }))))
   .map((a) => ({ ...a, ...typography({ title: a.title, description: a.description }, lang) }))
+  .filter((a) => a.listed)
   .sort((a, b) => a.order - b.order);
 const date = new Intl.DateTimeFormat(HTML_LANG[lang] === 'en' ? 'en-GB' : HTML_LANG[lang], { dateStyle: 'long', timeZone: 'UTC' });
 ---

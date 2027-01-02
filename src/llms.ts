@@ -22,8 +22,8 @@ const pages = (lang: Lang) => {
 const articles = async (lang: Lang) =>
   (await Promise.all((Object.keys(ARTICLES) as ArticleKey[]).map(async (k) => {
     const { data } = (await getEntry('articles', `${lang}/${ARTICLES[k][lang]}`))!;
-    return `- [${data.title}](${SITE}${articlePaths(k)[lang]}): ${data.description}`;
-  }))).join('\n');
+    return data.listed && `- [${data.title}](${SITE}${articlePaths(k)[lang]}): ${data.description}`;
+  }))).filter(Boolean).join('\n');
 
 const contact = `- ${COMPANY.email}\n- ${COMPANY.phone}\n- ${SITE}${url('booking', 'fr')}\n- ${COMPANY.linkedin}`;
 
@@ -51,16 +51,16 @@ ${contact}
 export async function full(): Promise<string> {
   const parts = LANGS.map((lang) => {
     const { site, home, lawyers, about, booking } = content(lang);
-    const example = (x: (typeof home.stage.items)[number]) => `${x.tab} : ${x.checks.map((c) => c.text).join(', ')}. ${x.ask}`;
+    const example = (x: (typeof home.cost.items)[number]) => `${x.tab}. ${x.text} ${x.draft} ${x.ask}`;
     return `# ${plain(home.hero.title)} (${NAMES[lang]})
 
 ${plain(home.hero.text)}
 
-## ${plain(home.stage.title)}
+## ${plain(home.cost.title)}
 
-${list(home.stage.items.map(example))}
+${list(home.cost.items.map(example))}
 
-${plain(home.stage.note)}
+${plain(home.cost.note)}
 
 ## ${plain(home.path.title)}
 

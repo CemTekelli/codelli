@@ -1,5 +1,6 @@
 /** Le problème choisi : son exemple se joue. */
 import { replay } from './decide.ts';
+import { whenSeen } from './seen.ts';
 
 const section = document.getElementById('problemes')!;
 const scenes = [...section.querySelectorAll<HTMLElement>('.decision')];
@@ -23,8 +24,4 @@ radios.forEach((r, i) =>
 /** Le premier exemple attend qu'on arrive à lui pour se jouer. */
 const first = scenes[radios.findIndex((r) => r.checked)]!;
 first.classList.add('play', 'wait');
-new IntersectionObserver((entries, io) => {
-  if (!entries.some((x) => x.isIntersecting)) return;
-  io.disconnect();
-  first.classList.remove('wait');
-}, { threshold: 0.4 }).observe(first);
+whenSeen(first, 0.4, () => first.classList.remove('wait'));

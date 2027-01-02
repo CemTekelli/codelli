@@ -22,6 +22,11 @@ export type PageKey = keyof typeof PAGES;
 
 /** Articles : la clé est l'identifiant commun, la valeur le nom du fichier Markdown dans src/articles/<langue>/. */
 export const ARTICLES = {
+  hours: {
+    fr: 'heures-jamais-facturees',
+    nl: 'vergeten-uren-factureren',
+    en: 'unbilled-hours',
+  },
   agent: {
     fr: 'integrer-chatbot-ia-pme-belgique',
     nl: 'integrer-chatbot-ia-pme-belgique-nl',

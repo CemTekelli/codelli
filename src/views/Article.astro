@@ -20,8 +20,9 @@ const html = (entry.rendered?.html ?? '')
   .replace(/<table>/g, () => `<div class="scroll" tabindex="0" role="region" aria-label="${{ fr: 'Tableau', nl: 'Tabel', en: 'Table' }[lang]} ${++n}"><table>`)
   .replace(/<\/table>/g, '</table></div>');
 const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : HTML_LANG[lang], { dateStyle: 'long', timeZone: 'UTC' });
-const other = (Object.keys(ARTICLES) as ArticleKey[]).find((k) => k !== article)!;
-const next = typography({ title: (await getEntry('articles', `${lang}/${ARTICLES[other][lang]}`))!.data.title }, lang);
+const all = await Promise.all((Object.keys(ARTICLES) as ArticleKey[]).map(async (k) => ({ k, ...(await getEntry('articles', `${lang}/${ARTICLES[k][lang]}`))!.data })));
+const other = all.find((x) => x.k !== article && x.listed)!;
+const next = typography({ title: other.title }, lang);
 ---
 <Base
   lang={lang}
@@ -47,7 +48,7 @@ const next = typography({ title: (await getEntry('articles', `${lang}/${ARTICLES
     </div>
     <aside>
       <p>{c.others}</p>
-      <h2><a href={articlePaths(other)[lang]}>{next.title}</a></h2>
+      <h2><a href={articlePaths(other.k)[lang]}>{next.title}</a></h2>
       <div class="actions"><a class="link" href={url('blog', lang)}>{c.back}</a><a class="link" href={url('booking', lang)}>{site.book}</a></div>
     </aside>
   </div>

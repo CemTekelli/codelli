@@ -6,6 +6,8 @@ import { COMPANY } from '../config.ts';
 import { breadcrumb, organization, person } from '../schema.ts';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import Portrait from '../components/Portrait.astro';
+import Proof from '../components/Proof.astro';
 
 const { lang } = Astro.props as { lang: Lang };
 const { site, about: c } = content(lang);
@@ -13,8 +15,10 @@ const { site, about: c } = content(lang);
 <Base lang={lang} paths={PAGES.about} page="about" {...c.meta} data={[organization(lang), { ...person(lang), sameAs: [COMPANY.linkedin] }, breadcrumb(lang, site.footer.about, url('about', lang))]}>
   <PageHead title={c.title} text={c.text} />
   <section class="band white">
+    <Portrait />
     <dl>{c.rows.map((x) => <div><dt>{x.name}</dt><dd>{x.text}</dd></div>)}</dl>
   </section>
+  <section class="band said"><Proof lang={lang} /></section>
 </Base>
 
 <style>
@@ -22,5 +26,14 @@ const { site, about: c } = content(lang);
   dl div { display: grid; grid-template-columns: var(--thirds); gap: 4px var(--gap); align-items: baseline; padding: clamp(20px, 2.2vw, 32px) 0; border-top: 1px solid var(--line); }
   dt { font-size: 18px; color: var(--grey); }
   dd { grid-column: span 2; font-size: clamp(22px, 2.1vw, 32px); font-weight: 500; letter-spacing: -0.028em; line-height: 1.18; text-wrap: balance; }
+  section > :global(.portrait) { margin-bottom: 36px; }
+  /* Avec la photo : elle prend le premier tiers, les trois lignes se rangent à côté. */
+  @media (min-width: 761px) {
+    section:has(> :global(.portrait)) { display: grid; grid-template-columns: var(--thirds); gap: 0 clamp(32px, 5vw, 80px); align-items: end; }
+    section:has(> :global(.portrait)) dl { grid-column: span 2; }
+    section:has(> :global(.portrait)) dl div { grid-template-columns: minmax(0, 1fr); }
+    section > :global(.portrait) { margin: 0; }
+  }
+  .said { padding-top: 0; }
   @media (max-width: 760px) { dl div { grid-template-columns: minmax(0, 1fr); } dd { grid-column: auto; } }
 </style>
