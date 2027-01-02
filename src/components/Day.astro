@@ -148,7 +148,7 @@ const start = (i: number) => SPAN.hero + i * SPAN.hour + 0.16;
     .open .photo, .shown > .photo { opacity: 1; }
     /* La lumière tombe du côté du texte : la photo reste nette là où il se passe quelque chose. */
     .shade { z-index: 2; display: block; pointer-events: none; background: linear-gradient(90deg, rgb(23 25 28 / 0.78), rgb(23 25 28 / 0.56) 32%, rgb(23 25 28 / 0) 60%), linear-gradient(0deg, rgb(23 25 28 / 0.75), rgb(23 25 28 / 0) 14%); }
-    .words { position: absolute; z-index: 3; left: var(--side); bottom: clamp(88px, 30vh - 76px, 230px); width: min(44vw, 800px); opacity: 0; pointer-events: none; transform: translateY(-20px); transition: opacity 0.2s, transform 0.3s var(--ease); }
+    .words { position: absolute; z-index: 3; left: var(--side); bottom: clamp(88px, 30vh - 76px, 230px); width: min(44vw, 800px); opacity: 0; pointer-events: none; transform: translateY(-20px); transition: opacity 0.12s, transform 0.3s var(--ease); }
     .later .words { transform: translateY(26px); }
     .now .words { opacity: 1; pointer-events: auto; transform: none; transition: opacity 0.35s, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
     .open .words { width: min(66vw, 1040px); }
@@ -186,7 +186,7 @@ const start = (i: number) => SPAN.hero + i * SPAN.hour + 0.16;
 
     /* La réponse, en grand, quand le bleu a pris tout l'écran. */
     .said { position: absolute; z-index: 4; inset: 0; display: flex; align-items: center; margin: 0; padding: 0 var(--side); max-width: min(1240px, 90vw); font-size: clamp(42px, min(7vw, 13vh), 124px); font-weight: 650; font-stretch: 110%; line-height: 0.98; letter-spacing: -0.046em; text-wrap: balance; visibility: hidden; opacity: 0; transition: opacity 0.16s; pointer-events: none; }
-    .hour.says .said { visibility: visible; opacity: 1; }
+    .hour.says .said { visibility: visible; opacity: 1; transition: opacity 0.2s 0.14s; } /* après l'ancien texte, jamais dessus */
 
     .rail { position: absolute; z-index: 5; left: var(--side); right: var(--side); bottom: clamp(8px, 2vh, 20px); display: flex; align-items: center; gap: clamp(16px, 2vw, 32px); }
     .clock { flex: none; min-width: 4.1em; font-size: clamp(22px, 2vw, 30px); font-weight: 640; font-stretch: 108%; letter-spacing: -0.03em; font-feature-settings: 'tnum'; }
