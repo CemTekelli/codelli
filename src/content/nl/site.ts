@@ -27,15 +27,15 @@ const site: Site = {
     label: 'Bezoekersmeting',
     text: 'Mogen we uw bezoek meetellen?',
     more: 'Meer weten',
-    accept: 'Ja',
-    refuse: 'Nee',
+    accept: 'Accepteren',
+    refuse: 'Weigeren',
   },
   notFound: {
     title: 'Deze pagina bestaat niet meer',
     text: 'De site is veranderd, deze pagina ook.',
     back: 'Naar de startpagina',
   },
-  share: { alt: 'Een rij zwart-witte dossiers, één ervan is blauw' },
+  share: { alt: 'Een sleutelbord in het donker, één label is blauw' },
   from: 'vanaf',
   perMonth: '/maand',
   offers: {

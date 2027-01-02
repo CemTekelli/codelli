@@ -36,12 +36,13 @@ src/
   i18n/routes.ts     LA table des adresses (pages et articles, 3 langues)
   i18n/text.ts       espaces insécables, écriture des prix
   i18n/dates.ts      dates des démonstrations
+  day.ts             la journée de l'accueil : heures, photos, repères sur les objets
   content/{fr,nl,en} textes, un fichier par page
   content/types.ts   forme des exemples à essayer
   articles/{fr,nl,en} articles en Markdown
   pages/             un fichier par type de page : il donne ses 3 adresses
   views/             une vue par page, commune aux 3 langues
-  components/        sections (HeroFilm, Problems, Cost, Path, Who, Trio) et photos (Thing)
+  components/        sections (Day, Problems, Cost, Path, Who, Trio) et photos (Photo, Thing)
   scripts/           tout le JavaScript du navigateur
   layouts/Base.astro la seule mise en page (head, en-tête, pied, cookies)
   cost.ts            hypothèses du calcul de l'accueil
@@ -55,11 +56,18 @@ src/
 
 **Prix.** Uniquement dans `config.ts`. Attention, l'article `integrer-chatbot-ia-pme-belgique` les cite en toutes lettres. Le diagnostic est déduit si le client continue dans les 3 mois. L'utilisation de l'IA et l'hébergement sont facturés en plus, au prix coûtant.
 
-**Problèmes.** `Problems.astro` sert à l'accueil et à la page avocats. Une ligne : le problème dit par le client, ce qui arrive, deux contrôles, un brouillon, une question, oui ou non. Ce sont des boutons radio, le choix marche sans JavaScript (`:has()`). Chaque problème a sa photo (`things`, dans le même ordre) : sur ordinateur elle tient dans la moitié gauche du panneau et les fiches dans la moitié droite, rien n'est caché. Sur téléphone, l'exemple s'ouvre sous la réponse choisie. Tout est visible dès l'arrivée : ne jamais cacher un contenu en attendant une animation.
+**La journée.** `Day.astro` est tout le haut de l'accueil : le visiteur est le patron, de 6 h 42 à la nuit. La photo reste à l'écran, le défilement est l'heure. Cinq fois : ça arrive, l'IA prépare (deux contrôles accrochés aux objets de la photo), vous décidez. Répondre fait partir le bleu de l'objet à décider, puis l'heure suivante s'ouvre dans la forme du logo. À la fin, le même tableau de clés qu'au début, en plein jour. Le temps affiché à la fin est le vrai temps de réponse du visiteur.
+- `src/day.ts` : l'ordre est celui de `home.stage.items` et de `cost.ts`. Changer l'ordre se fait dans les trois.
+- `scripts/day.ts` : ce qu'on lit et quand. Chaque étiquette choisit seule un côté libre (`arrange`) : ne pas la placer à la main.
+- `scripts/relief.ts` : la photo est une nappe tendue sur sa carte de relief, en WebGL 2, sans bibliothèque. Sans WebGL, les photos fixes se remplacent sous un fondu bleu.
+- Photos et reliefs : `scripts/jour.py`. Un film `src/assets/jour/NOM.mp4` est facultatif : il ne contient que ce qui bouge (vapeur, phares), autour d'un gris moyen, et se pose sur la photo nette.
+- Mouvement réduit, sans JavaScript, téléphone couché, écran de moins de 350 px : mêmes photos et mêmes textes, l'un sous l'autre. La condition est écrite deux fois, dans `Day.astro` et dans `LIVE` : les garder identiques.
 
-**Le fil de l'accueil.** Les titres se répondent, à garder dans cet ordre : quel problème vous coûte le plus cher ? combien vous coûte-t-il ? comment on le règle, qui s'en occupe ? on parle de votre problème ? Le problème choisi en haut est repris par le calcul.
+**Problèmes.** `Problems.astro` sert à la page avocats. Une ligne : le problème dit par le client, ce qui arrive, deux contrôles, un brouillon, une question, oui ou non. Ce sont des boutons radio, le choix marche sans JavaScript (`:has()`). Chaque problème a sa photo (`things`, dans le même ordre) : sur ordinateur elle tient dans la moitié gauche du panneau et les fiches dans la moitié droite, rien n'est caché. Sur téléphone, l'exemple s'ouvre sous la réponse choisie.
 
-**Calcul.** `cost.ts` : deux curseurs par problème, dans l'ordre de `stage.items`, les libellés sont dans `home.cost.items`. 48 € de l'heure est le coût horaire moyen en Belgique (Eurostat, 2024, à mettre à jour avec la note des trois `home.ts`), les autres valeurs de départ sont des exemples et la page le dit. Le calcul montre ce que le problème coûte, jamais ce que l'IA rapporterait. On compare une année à une année : la perte, et le prix de la première année (une automatisation, diagnostic déduit, et douze mois de suivi). Si la perte est plus petite, il dit que l'IA ne se justifie pas : à garder.
+**Le fil de l'accueil.** Une journée, cinq décisions, puis les titres se répondent, à garder dans cet ordre : quel problème vous coûte le plus cher ? combien vous coûte-t-il ? comment on le règle, qui s'en occupe ? on parle de votre problème ?
+
+**Calcul.** Le visiteur choisit son problème parmi les cinq photos de la journée. `cost.ts` : deux curseurs par problème, dans l'ordre de `stage.items`, les libellés sont dans `home.cost.items`. 48 € de l'heure est le coût horaire moyen en Belgique (Eurostat, 2024, à mettre à jour avec la note des trois `home.ts`), les autres valeurs de départ sont des exemples et la page le dit. Le calcul montre ce que le problème coûte, jamais ce que l'IA rapporterait. On compare une année à une année : la perte, et le prix de la première année (une automatisation, diagnostic déduit, et douze mois de suivi). Si la perte est plus petite, il dit que l'IA ne se justifie pas : à garder.
 
 **Dates des démonstrations.** `{{53|long}}` veut dire 53 jours après le lundi de la semaine en cours. Écrit à la construction, remis à jour à la visite. Aucune date de démonstration en dur.
 
@@ -69,12 +77,12 @@ src/
 
 Deux formes, celles du logo : le panneau arrondi à gauche (C) et la barre (l). Barre noire : c'est réglé. **Barre cobalt : c'est à vous de décider.** Le cobalt ne sert qu'aux décisions et aux liens.
 
-- Jetons en haut de `styles/base.css`. Le calcul est la seule section noire de l'accueil : c'est la perte. Les quatre volets des prix forment le C et la barre. Coins droits partout, sauf le C. Pas de dégradé, pas d'ombre décorative, pas de capitales pour les étiquettes, pas d'apparition en fondu à chaque section.
-- **Les photos d'objets** (`src/assets/objets`) : les objets du métier de l'exemple, rangés, vus exactement du dessus, lumière dure venue d'en haut à gauche, et **une seule chose cobalt, ce qui reste à décider** (l'étiquette de prix, la fiche des heures, le troisième trousseau, le joint neuf, la fiche la plus récente). Seuls des chiffres et des unités s'y lisent : la même image sert aux trois langues. Aucune marque. Rendus carrés (3:2 pour `qui`), fond déjà calé sur `--ground` ; `scripts/objets.py` ajoute une marge de fond, éteint les ombres au bord et signale un objet coupé. À poser sur un fond `--ground`, en `object-fit: contain`.
+- Jetons en haut de `styles/base.css`. La journée et le calcul sont noirs, la suite est claire : d'abord le problème, puis la réponse. Les quatre volets des prix forment le C et la barre. Coins droits partout, sauf le C. Pas de dégradé, pas d'ombre décorative, pas de capitales pour les étiquettes, pas d'apparition en fondu à chaque section.
+- **Les photos de la journée** (`src/assets/jour`) : des lieux de travail vides, lumière du moment, couleurs neutres, et là aussi une seule chose cobalt. Personne, aucune marque, rien de lisible. Elles sont créées avec l'IA, et la page le dit : à garder.
+- **Les photos d'objets** (`src/assets/objets`, pages avocats et à propos) : les objets du métier de l'exemple, rangés, vus exactement du dessus, lumière dure venue d'en haut à gauche, et **une seule chose cobalt, ce qui reste à décider** (l'étiquette de clé, l'étiquette du châssis, la fiche la plus récente, le bon d'heures, la vanne). Seuls des chiffres et des unités s'y lisent : la même image sert aux trois langues. Aucune marque. Rendus carrés (3:2 pour `qui`), fond déjà calé sur `--ground` ; `scripts/objets.py` ajoute une marge de fond, éteint les ombres au bord et signale un objet coupé. À poser sur un fond `--ground`, en `object-fit: contain`.
 - Pas d'image quand elle ne dit rien : le blog et la page de rendez-vous n'en ont pas.
-- Le mouvement montre un changement. Il démarre tout de suite et dure moins d'une demi-seconde, sauf le film. Une seule courbe, `--ease`. Les ouvertures de section suivent le défilement en CSS (`animation-timeline`), sans script : un navigateur qui ne connaît pas voit la version ouverte.
+- Le mouvement montre un changement. Il démarre tout de suite et dure moins d'une demi-seconde. Dans la journée, il suit le défilement ; seuls deux films tournent seuls, et seulement quand on les voit. Une seule courbe, `--ease`. Les ouvertures de section suivent le défilement en CSS (`animation-timeline`), sans script : un navigateur qui ne connaît pas voit la version ouverte.
 - `prefers-reduced-motion` coupe tout. Sans JavaScript (`@media (scripting: none)`), chaque page reste lisible.
-- Le film de l'accueil : douze papiers et outils en vrac et une page bleue dessous ; tout se range en grille, la page bleue à signer se pose à part, en dernier. Vue du dessus, même studio que les photos d'objets, aucun objet n'en traverse un autre. `scripts/film.py` prépare les deux images (`depart`, `fin`), le film (720 px, 30 images par seconde, moins de 300 ko) et `reperes.json`, la place et l'opacité des cinq étiquettes image par image (elles suivent leur objet sans jamais se recouvrir et s'effacent une à une quand il se pose) : si le film change, le recalculer. Le nombre de départ, 13, est le nombre de choses dans l'image. La marge de droite de l'image est réservée au compteur et aux étiquettes rangées. Aucun numéro de jour lisible : les dates des textes changent. Sans JavaScript ou en mouvement réduit, la première image suffit.
 - Police : `codelli-sans.woff2` est une version allégée de Mona Sans (licence OFL, renommée comme elle l'exige). Graisses 400 à 650, largeurs 100 à 110 %, alphabet latin.
 
 ## Netlify, mesure et sécurité

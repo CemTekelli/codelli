@@ -26,15 +26,15 @@ const site = {
     label: 'Mesure d’audience',
     text: 'Pouvons-nous compter votre visite ?',
     more: 'En savoir plus',
-    accept: 'Oui',
-    refuse: 'Non',
+    accept: 'Accepter',
+    refuse: 'Refuser',
   },
   notFound: {
     title: 'Cette page n’existe plus',
     text: 'Le site a changé, elle aussi.',
     back: 'Retour à l’accueil',
   },
-  share: { alt: 'Une rangée de dossiers noirs et blancs, un seul est bleu' },
+  share: { alt: 'Un tableau de clés dans l’ombre, une seule étiquette est bleue' },
   from: 'dès',
   perMonth: '/mois',
   offers: {

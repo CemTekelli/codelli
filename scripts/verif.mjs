@@ -69,7 +69,7 @@ for (const [u, s] of pages) {
       else if (!redirections.includes(chemin)) err(u, `lien mort : ${chemin}`);
     } else if (a && pages.has(chemin) && !pages.get(chemin).includes(`id="${a}"`)) err(u, `ancre morte : ${chemin}#${a}`);
   }
-  for (const [img] of s.matchAll(/<img\b[^>]*>/g)) if (!/\salt=/.test(img)) err(u, `image sans alt : ${img.slice(0, 80)}`);
+  for (const [img] of s.matchAll(/<img\b[^>]*>/g)) if (!/\salt(=|[\s>])/.test(img)) err(u, `image sans alt : ${img.slice(0, 80)}`);
 
   // appels à des tiers écrits en dur, donc avant tout consentement
   for (const [, h] of s.matchAll(/(https:\/\/(?:fonts\.googleapis|fonts\.gstatic|api\.fontshare|cdn\.fontshare|cdn\.jsdelivr|cdnjs\.cloudflare)[^"'\s)]*)/g)) { alerte(u, `ressource tierce : ${h.slice(0, 70)}`); break; }

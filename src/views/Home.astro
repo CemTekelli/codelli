@@ -1,48 +1,22 @@
 ---
 import type { Lang } from '../i18n/routes.ts';
-import { PAGES, url } from '../i18n/routes.ts';
-import { atComma } from '../i18n/text.ts';
+import { PAGES } from '../i18n/routes.ts';
 import { content } from '../content/index.ts';
 import { offers, organization, person, website } from '../schema.ts';
 import Base from '../layouts/Base.astro';
-import HeroFilm from '../components/HeroFilm.astro';
-import Problems from '../components/Problems.astro';
+import Day from '../components/Day.astro';
 import Cost from '../components/Cost.astro';
 import Path from '../components/Path.astro';
 import Who from '../components/Who.astro';
 
 const { lang } = Astro.props as { lang: Lang };
-const { site, home } = content(lang);
-const { hero } = home;
+const { home } = content(lang);
 ---
-<Base lang={lang} paths={PAGES.home} page="home" {...home.meta} data={[organization(lang), website(lang), person(lang), ...offers(lang)]}>
-  <section class="hero">
-    <div class="words">
-      <h1 set:html={atComma(hero.title)} />
-      <p>{hero.text}</p>
-      <div class="actions"><a class="btn big" href={url('booking', lang)}><span>{site.book}</span></a><a class="link" href="#problemes">{hero.see}</a></div>
-    </div>
-    <HeroFilm lang={lang} />
-  </section>
-
-  <Problems lang={lang} stage={home.stage} things={['devis', 'facture', 'planning', 'panne', 'savoir']} />
+<Base lang={lang} paths={PAGES.home} page="home" darkTop {...home.meta} data={[organization(lang), website(lang), person(lang), ...offers(lang)]}>
+  <Day lang={lang} />
   <Cost lang={lang} />
   <Path lang={lang} />
 
   <Who lang={lang} />
 </Base>
 
-<style>
-  .hero { position: relative; min-height: min(100svh, 1100px); padding: clamp(150px, 25vh, 250px) var(--side) 60px; overflow: clip; }
-  .words { position: relative; z-index: 1; width: min(52vw, 860px); }
-  h1 { font-size: clamp(46px, min(7vw, 13vh), 124px); }
-  .words p { margin: clamp(22px, 3.4vh, 36px) 0 clamp(26px, 4vh, 42px); max-width: 23em; font-size: clamp(19px, 1.6vw, 25px); line-height: 1.38; letter-spacing: -0.012em; }
-  @media (max-width: 900px) {
-    .hero { min-height: 0; padding: 116px var(--side) 0; }
-    .words { width: auto; }
-    .link { display: none; } /* les exemples sont juste en dessous */
-    h1 { font-size: min(14.2vw, 84px); }
-    h1:lang(nl) { font-size: min(12.6vw, 84px); }
-  }
-  @media (max-width: 600px) { .hero { padding-top: 100px; } }
-</style>

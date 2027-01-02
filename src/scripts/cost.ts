@@ -1,4 +1,4 @@
-/** Le calcul suit le problème choisi dans la section précédente, et les deux curseurs. */
+/** Le calcul suit le problème choisi et les deux curseurs. */
 import type { Lang } from '../i18n/routes.ts';
 import type { Cost } from '../cost.ts';
 import { price } from '../i18n/text.ts';
@@ -6,7 +6,6 @@ import { yearly } from '../cost.ts';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const form = $<HTMLFormElement>('cost');
-const which = $<HTMLSelectElement>('which');
 const amount = $<HTMLInputElement>('amount');
 const value = $<HTMLInputElement>('value');
 const lang = form.dataset.lang as Lang;
@@ -17,8 +16,9 @@ const radios = [...document.querySelectorAll<HTMLInputElement>('[name=probleme]'
 const [lostBar, fixBar] = [...form.querySelectorAll<HTMLElement>('i')] as [HTMLElement, HTMLElement];
 const verdict = $('verdict');
 
+let chosen = 0;
 const update = () => {
-  const item = items[Number(which.value)]!;
+  const item = items[chosen]!;
   const [a, v] = [Number(amount.value), Number(value.value)];
   const shown = item.hours ? `${a}\u00a0${words.h}` : String(a);
   form.querySelector('output[for=amount]')!.textContent = shown;
@@ -37,7 +37,7 @@ const update = () => {
 /** Chaque problème a ses deux curseurs. */
 const choose = (i: number) => {
   const item = items[i]!;
-  which.value = String(i);
+  chosen = i;
   for (const [input, s, label] of [[amount, item.amount, item.amountLabel], [value, item.value, item.valueLabel]] as const) {
     input.min = String(s.min);
     input.max = String(s.max);
@@ -49,10 +49,5 @@ const choose = (i: number) => {
   update();
 };
 radios.forEach((r, i) => r.addEventListener('change', () => choose(i)));
-which.addEventListener('change', () => {
-  const r = radios[Number(which.value)]!;
-  r.checked = true;
-  r.dispatchEvent(new Event('change'));
-});
 for (const input of [amount, value]) input.addEventListener('input', update);
 form.addEventListener('submit', (e) => e.preventDefault());

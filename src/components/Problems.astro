@@ -1,8 +1,8 @@
 ---
 /**
  * Une question et ses réponses : le visiteur choisit son problème, l'exemple montre ce qui arrive,
- * ce que l'IA prépare, et la décision. Le choix est fait de boutons radio : il marche sans JavaScript,
- * et le calcul de l'accueil (Cost.astro) suit la même réponse. Chaque problème a sa photo : les objets du métier, et en bleu ce qui reste à décider.
+ * ce que l'IA prépare, et la décision. Le choix est fait de boutons radio : il marche sans JavaScript.
+ * Chaque problème a sa photo : les objets du métier, et en bleu ce qui reste à décider.
  * Sur téléphone, l'exemple s'ouvre sous la réponse choisie.
  */
 import type { Lang } from '../i18n/routes.ts';
@@ -28,7 +28,7 @@ const html = (t: string) => withDates(t, lang);
   <div class="scenes demo" id="scenes">
     {s.items.map((x, i) => (
       <div class="scene" style={`--i:${i}`}>
-        <div class:list={['thing', things[i] === 'devis' && 'edge']}><Thing name={things[i]!} sizes="(max-width: 1000px) 100vw, 33vw" /></div>
+        <div class="thing"><Thing name={things[i]!} sizes="(max-width: 1000px) 100vw, 33vw" /></div>
         <div class="cards">
           <div class="sheet">
             <h3>{s.steps.arrives}{x.trade && <span>{' '}{x.trade}</span>}</h3>
@@ -120,7 +120,6 @@ const html = (t: string) => withDates(t, lang);
     label { padding-block: 17px; font-size: clamp(20px, 5.7vw, 32px); transition: none; }
     .thing { position: static; width: auto; height: min(82vw, 480px); }
     .thing :global(img) { object-position: 50% 50%; }
-    .thing.edge :global(img) { object-position: 0 50%; } /* le châssis sort par le bord de l'écran */
     .cards { grid-column: 1; padding: 0 var(--side) 22px; }
     .cards > div { padding: 20px; }
     .call { flex-direction: column; align-items: stretch; padding: 24px var(--side) 26px; }

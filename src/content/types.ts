@@ -5,7 +5,7 @@ export type Example = {
   /** Où ça se passe. Se lit après « Ça arrive ». */
   trade?: string;
   from: string;
-  meta: string;
+  meta?: string;
   /** Ce qui arrive : un message ou des lignes de chiffres. */
   text?: string;
   rows?: { label: string; value: string; mark: boolean }[];

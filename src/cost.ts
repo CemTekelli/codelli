@@ -10,11 +10,11 @@ export type Cost = { amount: Slider; hours: boolean; value: Slider; every: 'mont
 
 const HOUR: Slider = { min: 25, max: 90, step: 1, start: 48 };
 export const COSTS: Cost[] = [
-  { amount: { min: 1, max: 20, step: 1, start: 1 }, hours: false, value: { min: 500, max: 20000, step: 500, start: 2000 }, every: 'month' },
-  { amount: { min: 1, max: 100, step: 1, start: 20 }, hours: true, value: { min: 30, max: 150, step: 5, start: 65 }, every: 'month' },
   { amount: { min: 1, max: 60, step: 1, start: 8 }, hours: true, value: HOUR, every: 'week' },
-  { amount: { min: 1, max: 40, step: 1, start: 4 }, hours: true, value: { min: 100, max: 5000, step: 100, start: 500 }, every: 'month' },
+  { amount: { min: 1, max: 20, step: 1, start: 1 }, hours: false, value: { min: 500, max: 20000, step: 500, start: 2000 }, every: 'month' },
   { amount: { min: 1, max: 60, step: 1, start: 12 }, hours: true, value: HOUR, every: 'week' },
+  { amount: { min: 1, max: 100, step: 1, start: 20 }, hours: true, value: { min: 30, max: 150, step: 5, start: 65 }, every: 'month' },
+  { amount: { min: 1, max: 40, step: 1, start: 4 }, hours: true, value: { min: 100, max: 5000, step: 100, start: 500 }, every: 'month' },
 ];
 /** 52 semaines, moins 4 de congé légal et 2 de jours fériés. */
 export const TIMES = { month: 12, week: 46 } as const;

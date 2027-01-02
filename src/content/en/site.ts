@@ -27,15 +27,15 @@ const site: Site = {
     label: 'Visitor statistics',
     text: 'May we count your visit?',
     more: 'Find out more',
-    accept: 'Yes',
-    refuse: 'No',
+    accept: 'Accept',
+    refuse: 'Decline',
   },
   notFound: {
     title: 'This page no longer exists',
     text: 'The site has changed, and so has this page.',
     back: 'Back to the home page',
   },
-  share: { alt: 'A row of black and white files, one of them blue' },
+  share: { alt: 'A key board in the dark, a single tag is blue' },
   from: 'from',
   perMonth: '/month',
   offers: {
